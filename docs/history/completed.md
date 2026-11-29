@@ -10,3 +10,4 @@ Auto-archived from 實作進度.md by docs/archive-done.ps1.
 | A 初步結果（2025 年消費趨勢調查） | `scripts/a_indicators.py`、`面向/A_讀者偏好與消費/A_初步結果_20261125.md`、`data_raw/taicca/` | 核對報告數字一致；文學圖書讀者的臺灣創作者閱讀比例不能回答網路小說問題；小說相關平台使用 146 人（全體 7.3%）；2025 年資料沒有文學題材偏好題，2022 年跨域報告可參考。 |
 | E 可行性查核第一輪與樣本設計改為飽和取樣 | `面向/E_網路討論/E_可行性查核_20261125.md`、規劃書 6.1／8.1／2.4、一頁大綱、簡報 E 列 | PTT 與 Dcard 小說板可用瀏覽器開啟；近 12 個月談臺灣網路小說的討論很少，12 個月標準未通過，建議延長窗口並做排除最大串的敏感度檢查。 |
 | 網路討論留言彙整（9 個來源） | `面向/E_網路討論/E_留言彙整_v1.docx` | 讀 PTT 6 篇、Dcard 2 篇長文與志祺七七影片（官方字幕）的改述整理，附連結、日期與跨串歸納；3 個 C_Chat 串 404 讀不到。留言裡的數字全部未驗證。 |
+| 建立待辦、進度與歸檔機制 | `實作進度.md`、`docs/plan-research-flow.md`、`docs/plan-quarto-report.md`、`docs/archive-done.ps1`、`sources/collection_log.csv`、`CLAUDE.md`、`AGENTS.md` | 比照使用者 `C:\Portfolio` 專案的做法：本檔記目前狀態、最新完成與待辦；計畫一律寫成 `docs/plan-*.md`；最新完成超過 5 筆由歸檔腳本移到 `docs/history/completed.md`；新增蒐集日誌，每次蒐集先寫要回答哪個子問題，避免找資料失焦。 |
