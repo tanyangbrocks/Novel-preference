@@ -35,6 +35,7 @@ M = [
     ("D4 嘎啦", "Dcard", [1, 0, 0, 0, 1, 0, 0]), ("D5 丹小雙", "Dcard", [1, 0, 0, 0, 1, 0, 0]),
     ("D6 留言者2025", "Dcard", [1, 0, 0, 0, 0, 0, 0]), ("D7 慕容紫煙", "Dcard", [1, 0, 0, 0, 0, 0, 0]),
     ("D8 莎菲娜", "Dcard", [0, 0, 0, 0, 1, 0, 0]),
+    ("D9 沒有養貓", "Dcard", [0, 1, 1, 1, 0, 1, 0]), ("D10 中興發文者", "Dcard", [0, 0, 1, 0, 0, 1, 0]),
     ("N1 斑斕之野", "作者自述文", [0, 0, 1, 1, 1, 1, 0]), ("N2 Maggie媽", "作者自述文", [0, 0, 1, 1, 0, 0, 0]),
     ("N3 匿名作者", "作者自述文", [0, 0, 0, 1, 1, 0, 0]),
 ]
@@ -43,7 +44,7 @@ with open(P("面向", "B_創作者想法", "B_想法矩陣.csv"), "w", encoding=
     w.writerow(["編號與來源", "來源類型"] + THEMES + ["備註"])
     for n, s, v in M:
         w.writerow([n, s] + v + ["研究者初判，依各筆改述重點；跨來源可能同一人；待核對"])
-fig, ax = plt.subplots(figsize=(11, 9))
+fig, ax = plt.subplots(figsize=(11, 9.6))
 for i, (n, s, v) in enumerate(M):
     for j, x in enumerate(v):
         ax.add_patch(plt.Rectangle((j, len(M) - 1 - i), 0.92, 0.9, color="#4c72b0" if x else "#eeeeee"))
@@ -59,8 +60,8 @@ for j in range(len(THEMES)):
     ax.text(j + 0.46, -0.6, f"{sum(m[2][j] for m in M)}／{len(M)}", ha="center", fontsize=9, color="#333")
 for sp in ax.spines.values():
     sp.set_visible(False)
-fig.suptitle("圖 2　創作者公開說法：談到哪些主題（至多 23 筆；研究者初判）", fontsize=12, y=0.99)
-fig.text(0.01, 0.01, "最右欄為 0／23：沒有任何一筆明確談『臺灣缺乏本土平台』。來源：網頁 8、PTT 4、Dcard 8、作者自述文 3；跨來源可能重複；公開說法偏向談盜文與稿酬，不代表全體創作者。", fontsize=8, color="#555")
+fig.suptitle("圖 2　創作者公開說法：談到哪些主題（至多 25 筆；研究者初判）", fontsize=12, y=0.99)
+fig.text(0.01, 0.01, "最右欄為 0／25：沒有任何一筆明確談『臺灣缺乏本土平台』。來源：網頁 8、PTT 4、Dcard 10、作者自述文 3；跨來源可能重複；公開說法偏向談盜文與稿酬，不代表全體創作者。", fontsize=8, color="#555")
 fig.tight_layout(rect=[0, 0.03, 1, 0.96])
 fig.savefig(P("report", "figures", "fig2_creators.png"), dpi=160)
 plt.close(fig)
