@@ -113,7 +113,7 @@ def cmd_search(a):
     os.makedirs(RAW, exist_ok=True)
     hits = {}
     if os.path.exists(HITS):
-        for r in csv.DictReader(open(HITS, encoding="utf-8")):
+        for r in csv.DictReader(open(HITS, encoding="utf-8-sig")):
             hits[r["url"]] = r
     n0 = len(hits)
     for b in a.boards:
