@@ -22,13 +22,14 @@ book:
     - appendix.qmd
 
 lang: zh-Hant
+language: _language-zh-Hant.yml
 number-sections: true
 
 format:
   html:
     theme: cosmo
-    toc: true
   typst:
+    include-in-header: typst-header.typ
     mainfont: "Microsoft JhengHei"
   docx: default
 

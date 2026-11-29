@@ -24,3 +24,4 @@
 16. **每次找完資料，立刻記錄在對應位置，沒記錄就不算完成**（使用者 2026-11-29 指示，避免白工）。依序：①原始資料存 `data_raw/` 並更新 `data_raw/manifest.csv`（來源、日期、數量；第三方原始內容不進 git）；②新來源補 `sources/source_register.csv`；③`sources/collection_log.csv` 補一列（做了什麼、回答了什麼、沒回答什麼、下一步）；④更新 `面向/<面向>/` 裡對應的統整或進度文件；⑤更新 `實作進度.md`；⑥commit 並推送。腳本產生的資料（例如 `scripts/collect_ptt.py`）會自動寫 manifest 與蒐集日誌，但「回答了什麼」的判讀仍要人工補。
 
 新使用者指示優先；若與交接內容不一致，將確定的新決策同步寫回主檔。
+17. **嚴禁簡體字**（使用者 2026-11-29 指示）：所有文件、程式註解、報告輸出一律繁體中文。產出後執行 `python scripts/check_simplified.py`（掃專案檔與 `report/_output`），要求「總計 0」且無「輸出含簡體」。Quarto 預設繁體介面字串會回退簡體，已用 `report/_language-zh-Hant.yml` 與 `report/typst-header.typ` 處理，不要刪除。
