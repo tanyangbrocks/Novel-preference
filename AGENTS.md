@@ -25,3 +25,5 @@
 
 新使用者指示優先；若與交接內容不一致，將確定的新決策同步寫回主檔。
 17. **嚴禁簡體字**（使用者 2026-11-29 指示）：所有文件、程式註解、報告輸出一律繁體中文。產出後執行 `python scripts/check_simplified.py`（掃專案檔與 `report/_output`），要求「總計 0」且無「輸出含簡體」。Quarto 預設繁體介面字串會回退簡體，已用 `report/_language-zh-Hant.yml` 與 `report/typst-header.typ` 處理，不要刪除。
+
+- **資料地圖**：寫報告前先讀 `docs/data-map.md`（各章資料來源、欄位、限制）；新增或搬移資料檔時同步更新。

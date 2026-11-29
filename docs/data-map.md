@@ -1,0 +1,51 @@
+# 資料地圖：報告每一章從哪裡抓資料
+
+*建立：2026-11-30。寫報告前先看這份；每次新增或搬移資料檔，同一個 commit 更新這裡。*
+路徑都相對於專案根目錄。標「不進 git」的檔案只在本機（`.gitignore` 排除），換電腦要重新跑腳本或重新取得。
+
+## 一、層次與總索引
+| 層 | 位置 | 內容 |
+|---|---|---|
+| 原始資料 | `data_raw/`（不進 git，只有 README 與 `manifest.csv` 進 git） | 官方調查原檔、PTT 原始 JSON；Dcard 只存說明（`data_raw/dcard/README.txt`），原文未另存 |
+| 處理後資料 | `data_processed/`（不進 git） | 指標表、PTT 整理留言表、AI 初分、斷詞抽樣 |
+| 面向成果 | `面向/A…E/`（進 git） | 各面向的整理表、彙整與進度說明；**報告引用的主要來源** |
+| 來源與日誌 | `sources/source_register.csv`、`sources/collection_log.csv`、`sources/leads.md`、`data_raw/manifest.csv` | 資料集登錄、每次蒐集的日誌（做了什麼、回答與沒回答什麼）、檔案清單 |
+| 腳本 | `scripts/` | 可重現的程式（見第四節） |
+| 圖 | `report/figures/fig1–fig5_*.png`（強制加入 git） | 圖 1–5 初稿；圖 6 未做 |
+| 進度與規則 | `實作進度.md`、`docs/plan-*.md`、`AGENTS.md` | 狀態、計畫與規則 |
+
+## 二、逐章對照
+| 章 | 要回答 | 資料檔（主要） | 欄位與口徑 | 限制與缺口（寫報告必須提） |
+|---|---|---|---|---|
+| 摘要、01 動機 | 為什麼做、研究問題 | `docs/plan-research-flow.md`、規劃書 DOCX | 一條主線與五面向 | 「機會」是待驗證假說 |
+| 02 資料與方法 | 資料來源、方法、查核四態 | `sources/source_register.csv`、`sources/collection_log.csv`、`data_raw/manifest.csv`、`docs/plan-risk-checks.md` | 四態：已確認提供／已確認未提供／資訊不足／不適用 | 各面向限制見下；E 的原文不再散布 |
+| 03 讀者（A） | 讀者想看什麼、怎麼看臺灣作者、付費 | `data_processed/A_indicators.csv`（17 列：人數、分母、比例）；`面向/A_讀者偏好與消費/A_2022_題材表.csv`；`A_初步結果_20261125.md`；圖 1 `report/figures/fig1_readers.png` | 2025 調查 n=2,000、未加權；2022 報告小說／網路小說讀者 N=894、前 10 題材 | **兩次調查不能合併**；「文學圖書」不等於網路小說；2025 分不出臺灣原創網路小說，只能用平台使用率代理（POPO 8.4%、鏡文學 12.5%、CxC 4.0%，分母電子圖書讀者 694）；2022 第二組題材未抄 |
+| 04 創作者（B） | 在不在意沒有平台、選平台原因、困難收益 | `面向/B_創作者想法/`：`B_創作者公開說法_20261129.csv`（8）、`B_PTT創作者發言_20261130.csv`（4）、`B_Dcard創作者發言_20261130.csv`（8）、`B_補查_作者自述文章_20261130.csv`（3）、`B_想法矩陣.csv`（圖 2 資料，初判）；圖 2 | 每筆含身份依據、涉及平台、對應問題、改述、自述數字、信心 | **B1 沒有任何人明確表達**（維持原 B1，結論寫「未見」＋來源偏誤）；累計至多 23 筆、跨來源可能同一人；稿酬數字只有零星自述；Dcard、巴哈創作區部分被擋，見 `B_待人工開啟清單.md` |
+| 05 平台（C） | 各平台功能、制度、營運 | `面向/C_平台供給與制度/C_平台查核表.csv`（臺灣 4 平台＋Penana，88 列）、`C_平台查核表_補充_海外_20261129.csv`（6 平台，102 列）、`C_平台查核彙整_v1.docx`；圖 3 | 17 個固定項目，四態＋說明＋網址＋查核日 | POPO 官網維護中（資訊不足）；海外平台說明多為工具摘要未逐字核對；Royal Road、Webnovel／起點、晉江被擋，灰色＝資訊不足，不可寫成未提供；6 個海外平台皆未公開分潤百分比 |
+| 06 商業（D） | 收入、分潤、市場規模、營運公司 | `面向/D_商業環境/D_公開資料彙整_20261129.csv`（30 列）；營運公司商工登記與名單比對見 `docs/plan-risk-checks.md` 第 8 節；圖 4 | 每列標一手或二手、年度、來源網址 | **一手只有閱文集團 FY2025 新聞稿 3 列**，其餘二手須核對；臺灣網路小說專項市場規模查無；POPO 與 70/30、KadoKado 70% 皆非官方現行條款；臺灣 4 平台營運公司均無公開財報；不推估營收獲利 |
+| 07 網路討論（E） | 讀者與創作者怎麼談、為何不看 | `data_processed/ptt_comments.csv`（18,456 則，帳號假名）、`e_coding_firstpass.csv`（AI 初分）；`面向/E_網路討論/E_編碼手冊_v0.1.md`、`E_編碼初分結果.md`、`E_斷詞試跑結果.md`、`E_蒐集進度.md`、`E_Dcard候選清單_20261130.csv`（40 筆）、`E_留言彙整_v1.docx`（改述）；圖 5 | 留言為記錄單位、討論串為情境單位；主題 9 類、原因類別 R1–R8 | **嚴格相關僅 170 則、12 串、117 人，最大串占 62%，未達 20 串／300 則**；初分未經人工核對、引述未去除；只有 PTT＋少量 Dcard；巴哈姆特未查；原文不公開散布，報告只放改述與短引述（15 字內） |
+| 08 整合 | 需求是否被平台回應 | `面向/整合比對/README.md`（空）；各面向成果 | 證據對照表（圖 6）未做 | 圖 6 與建議待做；機會與挑戰都是待驗證假說 |
+| 09 建議、10 限制 | 要不要做、怎麼做；不能說什麼 | 各章限制彙整、`docs/plan-risk-checks.md` | | 見各列限制欄 |
+| 附錄 | 來源與重現說明 | `sources/`、`scripts/`、`reference/`、`report/_quarto.yml` | | |
+
+## 三、參考資料
+`reference/`：`stop_words.txt`（含否定與轉折詞，使用前須先移除）、`ntu-pos-mac.txt`、`ntu-neg-mac.txt`（NTUSD，涵蓋不足）、README。
+
+## 四、腳本與可重現順序
+| 腳本 | 輸入 → 輸出 |
+|---|---|
+| `scripts/extract_codebook.py` | 2025 調查 xlsx → `data_processed/A_candidate_variables.csv` |
+| `scripts/a_indicators.py` | xlsx → `data_processed/A_indicators.csv` |
+| `scripts/a_fig1.py` | A_indicators.csv ＋ 2022 題材（程式內人工抄錄）→ 圖 1、`A_2022_題材表.csv` |
+| `scripts/collect_ptt.py` search／fetch／build／stats | PTT → `data_raw/ptt/`、`data_processed/ptt_comments.csv`、`面向/E_網路討論/E_蒐集進度.md`；自動寫 manifest 與日誌 |
+| `scripts/e_code_first_pass.py` | ptt_comments.csv → `e_coding_firstpass.csv`、`E_編碼初分結果.md` |
+| `scripts/e_segment.py` | 初分 Y 的留言 → `e_tokens_sample.csv`、`E_斷詞試跑結果.md` |
+| `scripts/make_figures.py` | B、C CSV 與初分 → 圖 2–5、`B_想法矩陣.csv` |
+| `scripts/render_report.ps1` | `report/` → `report/_output`（html／docx／typst） |
+| `scripts/check_simplified.py` | 掃專案與輸出的簡體字，要求總計 0 |
+
+## 五、已知問題與使用規則
+- 引用數字前確認「分母」與「未加權」；網路討論只能寫「在選定場域的討論中」。
+- 子代理蒐集的 C 補充、D、B 補查資料多為搜尋摘要，標「待核對」者在報告中須先人工開原頁再引用。
+- 被擋的頁面與需人工處理的 PDF 集中在 `面向/B_創作者想法/B_待人工開啟清單.md`。
+- 帳號只用 HMAC 假名；原始 PTT／Dcard 文字不進 git、不放報告。
