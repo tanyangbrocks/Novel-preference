@@ -4,8 +4,8 @@ project:
 
 book:
   title: "小說偏好分析與原創小說平台決策"
-  author: "（待填）"
-  date: "2026-11-25"
+  author: "譚揚勳（臺師大企管 117）"
+  date: today
   chapters:
     - index.qmd
     - 01-motivation.qmd
