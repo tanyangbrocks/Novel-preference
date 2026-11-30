@@ -44,30 +44,38 @@ sys.path.insert(0, sys_path)
 from fig_style import theme_report, MAIN, ACCENT
 
 vals = [pick(p) for _, p in A]
-L = "2025 年消費趨勢調查（n=2,000，網路樣本）"
-R = "2022 年跨域閱聽調查：讀者的題材（N=894，前 10 項）"
+# 依分母分成四個子圖：全體、文學圖書讀者、電子圖書讀者、2022 年小說／網路小說讀者
+PANELS = [
+    ("分母：全體受訪者 2,000 人（2025）", [0], MAIN),
+    ("分母：文學圖書讀者 923 人（2025）", [1, 2], MAIN),
+    ("分母：電子圖書讀者 694 人（2025）", [3, 4, 5, 6, 7], MAIN),
+]
+P22 = "2022 年：小說／網路小說讀者 894 人，題材前 10 項"
 rows = []
-for (lab, _), v in zip(A, vals):
-    rows.append({"panel": L, "label": lab.replace(chr(10), "").replace("　", ""), "value": v[0], "text": f"{v[0]:.1f}%（{v[1]}／{v[2]:,}）"})
+for name, idxs, color in PANELS:
+    for i in idxs:
+        lab = A[i][0].replace(chr(10), "").replace("　", "")
+        lab = lab.replace("（占文學圖書讀者）", "").replace("（占電子圖書讀者）", "").replace("（全體）", "").replace("（含非文學）", "（含非文學）")
+        v = vals[i]
+        rows.append({"panel": name, "label": lab, "value": v[0], "text": f"{v[0]:.1f}%（{v[1]}／{v[2]:,}）", "fill": color})
 for n, v in T2022[:10]:
-    rows.append({"panel": R, "label": n, "value": float(v), "text": f"{v}%"})
+    rows.append({"panel": P22, "label": n, "value": float(v), "text": f"{v}%", "fill": ACCENT})
 df = pd.DataFrame(rows)
 order = []
-for panel in (L, R):
-    order += list(df[df.panel == panel]["label"])[::-1]
+for name in [x[0] for x in PANELS] + [P22]:
+    order += list(df[df.panel == name]["label"])[::-1]
 df["label"] = pd.Categorical(df["label"], categories=order, ordered=True)
-df["panel"] = pd.Categorical(df["panel"], categories=[L, R], ordered=True)
-df["fill"] = df["panel"].map({L: MAIN, R: ACCENT}).astype(str)
+df["panel"] = pd.Categorical(df["panel"], categories=[x[0] for x in PANELS] + [P22], ordered=True)
 p = (ggplot(df, aes("label", "value", fill="fill"))
      + geom_col(width=0.7)
      + geom_text(aes(label="text"), ha="left", nudge_y=1.5, size=8.5)
      + scale_fill_identity()
      + coord_flip()
      + facet_wrap("~panel", scales="free", ncol=2)
-     + scale_y_continuous(expand=(0, 0, 0.55, 0))
+     + scale_y_continuous(expand=(0, 0, 0.6, 0))
      + labs(title="圖 1　讀者偏好、付費與態度", x="", y="%（2025 年未加權；括號為人數／分母）",
-            caption="資料：文策院 2025 年消費趨勢調查原始資料（本專案計算，未加權）；文策院 2022 年跨域閱聽調查報告第 15 頁。兩次調查不同母體，不可合併。" + chr(10) + "「文學圖書」與「小說／網路小說」不等於臺灣原創網路小說。")
-     + theme_report((13, 6.2))
+            caption="資料：文策院 2025 年消費趨勢調查原始資料（本專案計算，未加權）；文策院 2022 年跨域閱聽調查報告第 15 頁。兩次調查不同母體，不可合併。" + chr(10) + "每個子圖的比例各有不同分母，不能跨子圖比較；「文學圖書」與「小說／網路小說」不等於臺灣原創網路小說。")
+     + theme_report((13, 7.4))
      + theme(legend_position="none", plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 out = os.path.join(ROOT, "report", "figures", "fig1_readers.png")
 p.save(out, dpi=160, verbose=False)

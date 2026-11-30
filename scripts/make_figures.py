@@ -56,23 +56,19 @@ with open(P("面向", "B_創作者想法", "B_想法矩陣.csv"), "w", encoding=
     w.writerow(["編號與來源", "來源類型"] + THEMES + ["備註"])
     for n, s, v in M:
         w.writerow([n, s] + v + ["研究者初判，依各筆改述重點；跨來源可能同一人；待核對"])
-rows2 = []
-for i, (n, src, v) in enumerate(M):
-    for j, x in enumerate(v):
-        rows2.append({"label": f"{n}（{src}）", "theme": THEMES[j], "val": "談到" if x else "未談"})
-d2 = pd.DataFrame(rows2)
-cnt = {t: sum(m[2][j] for m in M) for j, t in enumerate(THEMES)}
-tl = [f"{t}" + NL_ + f"{cnt[t]}／{len(M)}" for t in THEMES]
-d2["theme"] = pd.Categorical(d2["theme"].map(dict(zip(THEMES, tl))), categories=tl, ordered=True)
-d2["label"] = pd.Categorical(d2["label"], categories=[f"{n}（{s_}）" for n, s_, _ in M][::-1], ordered=True)
-p2 = (ggplot(d2, aes("theme", "label", fill="val"))
-      + geom_tile(color="white", size=0.6)
-      + scale_fill_manual(values={"談到": MAIN, "未談": LIGHT})
-      + labs(title="圖 2　創作者公開說法談到哪些主題（至多 29 筆；研究者初判）", x="", y="",
-             caption="最右欄 0／29：沒有任何一筆明確談「臺灣缺乏本土平台」。" + NL_ + "來源：網頁 8、PTT 4、Dcard 10、作者自述文 4、媒體專訪 1、巴哈置頂串 2；跨來源可能重複。" + NL_ + "公開說法偏向談盜文與稿酬，不代表全體創作者。")
-      + theme_report((9.5, 11))
-      + theme(axis_text_x=element_text(size=9, ha="right", rotation=30), legend_position="none",
-              plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
+cnt2 = [(t, sum(m[2][j] for m in M)) for j, t in enumerate(THEMES)]
+cnt2.sort(key=lambda x: (x[0].startswith("明確談"), -x[1]))
+d2 = pd.DataFrame(cnt2, columns=["主題", "筆數"])
+d2["主題"] = d2["主題"].str.replace("『", "「").str.replace("』", "」")
+d2["標"] = d2["筆數"].astype(str) + "／" + str(len(M))
+d2["fill"] = [ACCENT if t.startswith("明確談") else MAIN for t in d2["主題"]]
+d2["主題"] = pd.Categorical(d2["主題"], categories=list(d2["主題"])[::-1], ordered=True)
+p2 = (ggplot(d2, aes("主題", "筆數", fill="fill")) + geom_col(width=0.7) + scale_fill_identity()
+      + geom_text(aes(label="標"), ha="left", nudge_y=0.3, size=9)
+      + coord_flip() + scale_y_continuous(expand=(0, 0, 0.12, 0))
+      + labs(title=f"圖 2　創作者公開說法談到哪些主題（至多 {len(M)} 筆；研究者初判）", x="", y="談到該主題的筆數",
+             caption="最下方是研究的核心問題：沒有任何一筆明確談「臺灣缺乏本土平台」（0 筆，故沒有長條）。" + NL_ + "來源：網頁 8、PTT 4、Dcard 10、作者自述文 4、媒體專訪 1、巴哈置頂串 2；跨來源可能重複；每筆可談多個主題。" + NL_ + "公開說法偏向談盜文與稿酬，不代表全體創作者；逐筆主題勾選見資料檔 B_想法矩陣.csv。")
+      + theme_report((9.5, 5)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p2.save(P("report", "figures", "fig2_creators.png"), dpi=160, verbose=False)
 
 # ---------------- 圖 3

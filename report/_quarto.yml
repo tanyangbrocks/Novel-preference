@@ -63,12 +63,10 @@ website:
             href: index.html#ch03-s2
           - text: "3.3　2022 年調查結果"
             href: index.html#ch03-s3
-          - text: "3.4　決策意涵"
+          - text: "3.4　決策意涵與限制"
             href: index.html#ch03-s4
-          - text: "3.5　限制"
+          - text: "3.5　小結"
             href: index.html#ch03-s5
-          - text: "3.6　小結"
-            href: index.html#ch03-s6
       - section: "4　創作者想法"
         href: index.html#ch04
         contents:
@@ -95,12 +93,10 @@ website:
             href: index.html#ch05-s3
           - text: "5.4　海外對照"
             href: index.html#ch05-s4
-          - text: "5.5　決策意涵"
+          - text: "5.5　決策意涵與限制"
             href: index.html#ch05-s5
-          - text: "5.6　限制"
+          - text: "5.6　小結"
             href: index.html#ch05-s6
-          - text: "5.7　小結"
-            href: index.html#ch05-s7
       - section: "6　商業環境"
         href: index.html#ch06
         contents:
@@ -112,12 +108,10 @@ website:
             href: index.html#ch06-s3
           - text: "6.4　分潤與誘因"
             href: index.html#ch06-s4
-          - text: "6.5　決策意涵"
+          - text: "6.5　決策意涵與限制"
             href: index.html#ch06-s5
-          - text: "6.6　限制"
+          - text: "6.6　小結"
             href: index.html#ch06-s6
-          - text: "6.7　小結"
-            href: index.html#ch06-s7
       - section: "7　網路討論"
         href: index.html#ch07
         contents:
