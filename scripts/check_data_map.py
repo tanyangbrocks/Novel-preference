@@ -74,7 +74,7 @@ if FIX and fixes:
 elif FIX:
     print("沒有需要修正的筆數")
 
-mentioned = set(re.findall(r"[\w\-．.（）\u4e00-\u9fff]+\.(?:md|csv|py|ps1|png|docx|qmd|txt|yml|typ)", text))
+mentioned = set(re.findall(r"[\w\-．.（）\u4e00-\u9fff]+\.(?:md|csv|py|ps1|png|docx|qmd|txt|yml|typ|scss|html)", text))
 for f in FILES:
     top = f.split("/")[0]
     if top in ("面向", "scripts", "docs", "report") or f.startswith("report/figures/"):
