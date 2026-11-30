@@ -55,6 +55,7 @@
 | `scripts/make_figures.py` | B、C CSV 與初分 → 圖 2–5、`B_想法矩陣.csv` |
 | `scripts/render_report.ps1` | `report/` → `report/_output`（html／docx／typst） |
 | `scripts/check_simplified.py` | 掃專案與輸出的簡體字，要求總計 0 |
+| `scripts/check_manual_todo.py` | 檢查待人工清單格式、列出待處理數量，並掃蒐集日誌提醒尚未登錄到清單的被擋項目 |
 | `scripts/check_data_map.py` | 檢查本文件的路徑與 CSV 筆數是否與實際一致；`--fix` 自動修正筆數 |
 
 ## 五、維護與檢查
@@ -64,5 +65,5 @@
 ## 六、已知問題與使用規則
 - 引用數字前確認「分母」與「未加權」；網路討論只能寫「在選定場域的討論中」。
 - 子代理蒐集的 C 補充、D、B 補查資料多為搜尋摘要，標「待核對」者在報告中須先人工開原頁再引用。
-- 被擋的頁面、需人工處理的 PDF 與需你判斷的項目，**全部集中在 `docs/manual-todo.md`**（附完整連結、原因、要做什麼、優先度、狀態）；新發現的一律補在那裡。
+- 被擋的頁面、需人工處理的 PDF 與需你判斷的項目，**全部集中在 `docs/manual-todo.md`**（附完整連結、原因、要做什麼、優先度、狀態）；新發現的一律補在那裡（規則見 AGENTS.md／CLAUDE.md 第 19 條，由 `scripts/check_manual_todo.py` 檢查）。
 - 帳號只用 HMAC 假名；原始 PTT／Dcard 文字不進 git、不放報告。
