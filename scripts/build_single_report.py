@@ -1,21 +1,18 @@
-"""產生「單頁連續捲動」的 HTML 版報告（外觀仿 Quarto book：左側章節清單、點擊跳到該章、右側本頁目錄）。
-各章 .qmd（report/*.qmd）仍是唯一的內容來源；DOCX、PDF 仍由 report/ 的 book 專案渲染，格式不變。
-本腳本把各章合併成 report/single/index.qmd，產生側邊欄清單 report/single/_quarto.yml，並複製圖片與樣式檔。
-report/single/ 整個資料夾是產物，不進 git，不要直接修改。
-用法：python scripts/build_single_report.py　（scripts/render_report.ps1 渲染 html 時會先執行它）
+"""產生「單頁連續捲動」的 HTML 報告（Quarto website 專案，外觀仿 book：左側章節清單、點擊跳到該章、右側本頁目錄）。
+專案就在原本的 report/ 資料夾，輸出仍是 report/_output/index.html。
+各章 .qmd（report/*.qmd）是內容來源；本腳本把它們合併成 report/main.qmd（產物，不進 git），
+並依章節產生 report/_quarto.yml（含左側章節清單）。
+用法：python scripts/build_single_report.py　（scripts/render_report.ps1 渲染前會自動執行）
 """
 import os
 import re
-import shutil
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORT = os.path.join(ROOT, "report")
-OUT = os.path.join(REPORT, "single")
 ORDER = ["index.qmd", "01-motivation.qmd", "02-data-methods.qmd", "03-readers.qmd", "04-creators.qmd", "05-platforms.qmd",
          "06-business.qmd", "07-discussion.qmd", "08-integration.qmd", "09-recommendation.qmd", "10-limits.qmd", "appendix.qmd"]
-os.makedirs(OUT, exist_ok=True)
 
 HEAD = """---
 title: "小說偏好分析與原創小說平台決策"
@@ -52,12 +49,15 @@ for name in ORDER:
         parts.append(f"# {title} {{#{cid}}}\n\n{body.rstrip()}\n\n")
         sidebar.append((f"{n}　{title}", cid))
 
-open(os.path.join(OUT, "index.qmd"), "w", encoding="utf-8", newline="\n").write("".join(parts))
+open(os.path.join(REPORT, "main.qmd"), "w", encoding="utf-8", newline="\n").write("".join(parts))
 
 contents = "\n".join(f'      - text: "{t}"\n        href: index.html#{i}' for t, i in sidebar)
-yml = f"""project:
+yml = f"""# 本檔由 scripts/build_single_report.py 依章節自動產生（左側章節清單）；其餘設定請改 scripts/build_single_report.py 內的範本。
+project:
   type: website
   output-dir: _output
+  render:
+    - main.qmd
 
 website:
   title: "小說偏好分析與原創小說平台決策"
@@ -73,6 +73,7 @@ number-sections: true
 
 format:
   html:
+    output-file: index.html
     theme: [cosmo, custom.scss]
     toc: true
     toc-depth: 2
@@ -85,13 +86,5 @@ execute:
   echo: false
   warning: false
 """
-open(os.path.join(OUT, "_quarto.yml"), "w", encoding="utf-8", newline="\n").write(yml)
-
-# 複製圖片與樣式檔（單頁專案是獨立資料夾，需要自己的一份）
-for f in ("custom.scss", "reveal.html", "_language-zh-Hant.yml"):
-    shutil.copy2(os.path.join(REPORT, f), os.path.join(OUT, f))
-fig_src, fig_dst = os.path.join(REPORT, "figures"), os.path.join(OUT, "figures")
-os.makedirs(fig_dst, exist_ok=True)
-for f in os.listdir(fig_src):
-    shutil.copy2(os.path.join(fig_src, f), os.path.join(fig_dst, f))
-print(f"已產生 {OUT}（{len(ORDER)} 個檔案合併，側邊欄 {len(sidebar)} 項）")
+open(os.path.join(REPORT, "_quarto.yml"), "w", encoding="utf-8", newline="\n").write(yml)
+print(f"已產生 report/main.qmd 與 report/_quarto.yml（{len(ORDER)} 個檔案合併，側邊欄 {len(sidebar)} 項）")

@@ -1,25 +1,40 @@
+# 本檔由 scripts/build_single_report.py 依章節自動產生（左側章節清單）；其餘設定請改 scripts/build_single_report.py 內的範本。
 project:
-  type: book
+  type: website
   output-dir: _output
+  render:
+    - main.qmd
 
-book:
+website:
   title: "小說偏好分析與原創小說平台決策"
-  author: "譚揚勳（臺師大企管 117）"
-  date: today
-  chapters:
-    - index.qmd
-    - 01-motivation.qmd
-    - 02-data-methods.qmd
-    - 03-readers.qmd
-    - 04-creators.qmd
-    - 05-platforms.qmd
-    - 06-business.qmd
-    - 07-discussion.qmd
-    - 08-integration.qmd
-    - 09-recommendation.qmd
-    - 10-limits.qmd
-  appendices:
-    - appendix.qmd
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - text: "摘要"
+        href: index.html#ch00
+      - text: "1　研究動機與問題"
+        href: index.html#ch01
+      - text: "2　資料與方法"
+        href: index.html#ch02
+      - text: "3　讀者偏好與消費"
+        href: index.html#ch03
+      - text: "4　創作者想法"
+        href: index.html#ch04
+      - text: "5　平台供給與制度"
+        href: index.html#ch05
+      - text: "6　商業環境"
+        href: index.html#ch06
+      - text: "7　網路討論"
+        href: index.html#ch07
+      - text: "8　證據對照與整合"
+        href: index.html#ch08
+      - text: "9　建議與待驗證假說"
+        href: index.html#ch09
+      - text: "10　限制與後續"
+        href: index.html#ch10
+      - text: "附錄　來源與重現說明"
+        href: index.html#chA
 
 lang: zh-Hant
 language: _language-zh-Hant.yml
@@ -27,13 +42,13 @@ number-sections: true
 
 format:
   html:
+    output-file: index.html
     theme: [cosmo, custom.scss]
     toc: true
+    toc-depth: 2
+    toc-title: "本頁目錄"
     include-in-header: reveal.html
-  typst:
-    include-in-header: typst-header.typ
-    mainfont: "Microsoft JhengHei"
-  docx: default
+    smooth-scroll: true
 
 jupyter: python3
 execute:

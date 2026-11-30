@@ -53,8 +53,8 @@
 | `scripts/e_second_pass_report.py` | 初分抽樣 110 則的獨立第二次判讀（判讀記在腳本內）→ `data_processed/e_second_pass_sample.csv`、`E_初分第二次判讀結果.md`、`E_串內脈絡回覆.md`（另蒐集的串內回覆 2,680 則，不計入嚴格相關；逐則表 `data_processed/e_context_replies.csv` 本機） |
 | `scripts/e_segment.py` | 初分 Y 的留言 → `e_tokens_sample.csv`、`E_斷詞試跑結果.md` |
 | `scripts/make_figures.py` | B、C CSV 與初分 → 圖 2–5、`B_想法矩陣.csv` |
-| `scripts/build_single_report.py` | 把 `report/` 的各章 .qmd 合併成 `report/single/`（單頁連續捲動的 HTML 專案；外觀仿 book：左側章節清單點擊跳章、右側本頁目錄）。各章檔才是內容來源，`report/single/` 整個是產物、不進 git |
-| `scripts/render_report.ps1` | 渲染報告：html 先合併再渲染成單頁（輸出在 report/single/_output 的 index.html）；docx、typst（PDF）仍由 report 的 book 專案渲染，格式不變（輸出在 report/_output，檔名為報告標題）；`-To html`、`-To docx`、`-To typst`，預設全部（docx 與 typst 之間自動不互相清掉） |
+| `scripts/build_single_report.py` | 把 `report/` 的各章 .qmd 合併成 `report/main.qmd`，並產生 `report/_quarto.yml`（Quarto website 專案，單頁連續捲動；外觀仿 book：左側章節清單點擊跳章、右側本頁目錄）。各章檔才是內容來源；main.qmd 是產物、不進 git |
+| `scripts/render_report.ps1` | 先合併再渲染；輸出在 report/_output 的 index.html（專案位置不變）。DOCX、PDF 目前不輸出（待辦：最後一次輸出），需要時用 `-To docx` 或 `-To typst` |
 | `scripts/check_simplified.py` | 掃專案與輸出的簡體字，要求總計 0 |
 | `scripts/check_manual_todo.py` | 檢查待人工清單格式、列出待處理數量，並掃蒐集日誌提醒尚未登錄到清單的被擋項目 |
 | `scripts/check_data_map.py` | 檢查本文件的路徑與 CSV 筆數是否與實際一致；`--fix` 自動修正筆數 |

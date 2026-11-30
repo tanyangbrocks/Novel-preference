@@ -4,17 +4,15 @@
 # 會因 CP950 編碼錯誤失敗（recoverEncode: cannot encode character '\65533'）。
 # 做法：只對這次渲染的行程把 TEMP/TMP 指到純英文路徑，不更動系統設定。
 #
-# 輸出：
-#   html  -> 單頁連續捲動版（外觀仿 book：左側章節清單、點擊跳章、右側本頁目錄）。
-#            先由 scripts\build_single_report.py 把各章合併到 report\single，再渲染；輸出在 report\single\_output\index.html
-#   docx、typst（PDF） -> 仍用 report 的 book 專案渲染，格式與先前相同；輸出在 report\_output
+# 專案是 report\ 的 Quarto website（單頁連續捲動，外觀仿 book）。渲染前先執行 scripts\build_single_report.py，
+# 把各章合併成 report\main.qmd 並產生 report\_quarto.yml。輸出：report\_output\index.html
+# DOCX、PDF 目前不輸出（列入待辦，內容定案後最後再一次輸出）；需要時用 -To docx 或 -To typst。
 #
 # 用法（在專案根目錄）：
-#   powershell -ExecutionPolicy Bypass -File scripts\render_report.ps1 [-To html|docx|typst|all]
-#   不指定 -To 等同 all；all 會依序渲染三種（docx、typst 之間自動加 --no-clean，避免互相清掉）。
+#   powershell -ExecutionPolicy Bypass -File scripts\render_report.ps1 [-To html|docx|typst]   （預設 html）
 
 param(
-    [string]$To = "all"
+    [string]$To = "html"
 )
 
 $quarto = "C:\Program Files\Quarto\bin\quarto.exe"
@@ -29,20 +27,8 @@ $env:PYTHONIOENCODING = "utf-8"
 $root = Split-Path $PSScriptRoot -Parent
 Push-Location $root
 try {
-    $rc = 0
-    if ($To -eq "html" -or $To -eq "all") {
-        python (Join-Path $PSScriptRoot "build_single_report.py")
-        if ($LASTEXITCODE -ne 0) { Write-Host "[render] 合併章節失敗"; exit 1 }
-        & $quarto render "report\single" --to html
-        if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }
-    }
-    if ($To -eq "docx" -or $To -eq "all") {
-        & $quarto render "report" --to docx --no-clean
-        if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }
-    }
-    if ($To -eq "typst" -or $To -eq "all") {
-        & $quarto render "report" --to typst --no-clean
-        if ($LASTEXITCODE -ne 0) { $rc = $LASTEXITCODE }
-    }
-    exit $rc
+    python (Join-Path $PSScriptRoot "build_single_report.py")
+    if ($LASTEXITCODE -ne 0) { Write-Host "[render] 合併章節失敗"; exit 1 }
+    & $quarto render "report" --to $To
+    exit $LASTEXITCODE
 } finally { Pop-Location }
