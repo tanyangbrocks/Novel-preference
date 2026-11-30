@@ -5,5 +5,4 @@ _output/
 *.quarto_ipynb
 
 **/*.quarto_ipynb
-main.qmd
 single/
