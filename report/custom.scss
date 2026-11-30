@@ -57,6 +57,14 @@ a { text-underline-offset: 2px; }
 .callout-caution.callout { border-left-color: #8a6a1f !important; }
 .callout .callout-icon::before { filter: sepia(1) saturate(1.8) hue-rotate(-12deg) brightness(0.62); }
 
+
+// 每章結尾的「上一章｜下一章」按鈕（錨點跳轉；不做陰影或上浮）
+.chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin: 2.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid #E3D7B5; }
+.chapter-nav .nav-next { margin-left: auto; text-align: right; }
+.chapter-nav p { margin: 0; }
+.chapter-nav a { display: inline-block; padding: 0.55rem 1rem; border: 1px solid #E3D7B5; border-radius: 0.625rem; background: #EFE5C8; color: #1f1c14; text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease; }
+.chapter-nav a:hover { border-color: #7E6725; color: #7E6725; }
+
 // 表格：透明底、細線、標題列以醒目色分隔（不做上浮或陰影）
 table { border-radius: 0.625rem; }
 .table > :not(caption) > * > * { background-color: transparent; }
