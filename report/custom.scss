@@ -133,7 +133,8 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 // 為按鈕預留空間，避免蓋住側欄的標題與目錄標題
 @media (min-width: 992px) {
   #quarto-sidebar .sidebar-header, #quarto-sidebar .sidebar-title { padding-top: 0.3rem; }
-  #quarto-sidebar .sidebar-header { margin-top: 4.7rem; }
+  // 側欄標題區帶有 Bootstrap 的 mt-2（!important），所以這裡也要 !important 才會生效；目標是與右側「本章小節」標題同高
+  #quarto-sidebar .sidebar-header { margin-top: 2.4rem !important; }
   #TOC { margin-top: 2.6rem; }
 }
 @media (max-width: 991.98px) { .rs-toggle { display: none; } }
