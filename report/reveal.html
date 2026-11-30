@@ -142,33 +142,69 @@ document.addEventListener("DOMContentLoaded", function () {
     updateBar();
   }
 
-  // ---------- 2d. 左右側欄收合（狀態記在瀏覽器；儲存被擋時退回預設展開） ----------
+  // ---------- 2d. 左右側欄收合（滑出／滑入動畫；狀態記在瀏覽器，儲存被擋時退回預設展開） ----------
   (function () {
     var st = {
       get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
       set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
     };
-    var leftOff = st.get("rs-left-off") === "1", rightOff = st.get("rs-right-off") === "1";
-    var bl = document.createElement("button"), br = document.createElement("button");
-    bl.type = br.type = "button";
-    bl.className = br.className = "rs-toggle";
-    bl.id = "rs-toggle-left"; br.id = "rs-toggle-right";
+    var off = { left: st.get("rs-left-off") === "1", right: st.get("rs-right-off") === "1" };
+    var els = { left: document.querySelector("#quarto-sidebar"), right: document.querySelector("#quarto-margin-sidebar") };
     var ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-    bl.innerHTML = br.innerHTML = ICON;
-    document.body.appendChild(bl); document.body.appendChild(br);
-    function apply() {
-      document.body.classList.toggle("rs-left-off", leftOff);
-      document.body.classList.toggle("rs-right-off", rightOff);
-      bl.setAttribute("aria-label", leftOff ? "展開左側章節清單" : "收合左側章節清單");
-      br.setAttribute("aria-label", rightOff ? "展開右側本章小節" : "收合右側本章小節");
-      bl.setAttribute("aria-expanded", leftOff ? "false" : "true");
-      br.setAttribute("aria-expanded", rightOff ? "false" : "true");
-      // 版面改變後，等瀏覽器重排再重新定位按鈕與底部橫幅
-      window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { window.dispatchEvent(new Event("resize")); }); });
+    var btn = { left: document.createElement("button"), right: document.createElement("button") };
+    ["left", "right"].forEach(function (s) {
+      btn[s].type = "button"; btn[s].className = "rs-toggle"; btn[s].id = "rs-toggle-" + s; btn[s].innerHTML = ICON;
+      document.body.appendChild(btn[s]);
+    });
+    var busy = false;
+    function paint() {
+      document.body.classList.toggle("rs-left-off", off.left);
+      document.body.classList.toggle("rs-right-off", off.right);
+      var name = { left: "左側章節清單", right: "右側本章小節" };
+      ["left", "right"].forEach(function (s) {
+        btn[s].setAttribute("aria-label", (off[s] ? "展開" : "收合") + name[s]);
+        btn[s].setAttribute("aria-expanded", off[s] ? "false" : "true");
+      });
     }
-    bl.addEventListener("click", function () { leftOff = !leftOff; st.set("rs-left-off", leftOff ? "1" : "0"); apply(); });
-    br.addEventListener("click", function () { rightOff = !rightOff; st.set("rs-right-off", rightOff ? "1" : "0"); apply(); });
-    apply();
+    // 中間內文因版面改變而位移或變寬時，讓它從舊位置滑到新位置（FLIP）
+    function flip(mutate) {
+      var a = root.getBoundingClientRect();
+      mutate();
+      var b = root.getBoundingClientRect();
+      var dx = a.left - b.left;
+      if (!dx || reduce) return;
+      root.style.transition = "none";
+      root.style.transform = "translateX(" + dx + "px)";
+      root.getBoundingClientRect();
+      root.style.transition = "transform 0.28s ease";
+      root.style.transform = "";
+      setTimeout(function () { root.style.transition = ""; window.dispatchEvent(new Event("resize")); }, 320);
+    }
+    function after() { window.dispatchEvent(new Event("resize")); }
+    function toggle(side) {
+      if (busy) return;
+      var el = els[side], cls = "rs-slide-" + side;
+      busy = true;
+      if (!off[side]) {
+        // 收合：先把側欄滑出畫面，再改版面並讓內文滑到新位置
+        off[side] = true; st.set("rs-" + side + "-off", "1");
+        if (reduce || !el) { paint(); after(); busy = false; return; }
+        el.classList.add(cls);
+        setTimeout(function () { flip(function () { paint(); }); el.classList.remove(cls); after(); busy = false; }, 290);
+      } else {
+        // 展開：先改版面（側欄停在畫面外），內文滑到新位置，再讓側欄滑進來
+        off[side] = false; st.set("rs-" + side + "-off", "0");
+        if (reduce || !el) { paint(); after(); busy = false; return; }
+        flip(function () { el.classList.add(cls); paint(); });
+        window.requestAnimationFrame(function () { window.requestAnimationFrame(function () {
+          el.classList.remove(cls);
+          setTimeout(function () { after(); busy = false; }, 300);
+        }); });
+      }
+    }
+    btn.left.addEventListener("click", function () { toggle("left"); });
+    btn.right.addEventListener("click", function () { toggle("right"); });
+    paint();
   })();
 
   // ---------- 3. 離線搜尋 ----------

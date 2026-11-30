@@ -151,3 +151,9 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
   body.docked.rs-left-off { --rsA: 0px; --rsO1: 0px; --rsO2: 0px; }
   body.docked.rs-right-off { --rsB: 0px; --rsO3: 0px; --rsO4: 0px; }
 }
+
+// 收合動畫：側欄以滑動＋淡出離開／進入；內文由 reveal.html 以位移動畫接續
+#quarto-sidebar, #quarto-margin-sidebar { transition: transform 0.28s ease, opacity 0.28s ease; }
+.rs-slide-left { transform: translateX(-105%) !important; opacity: 0; }
+.rs-slide-right { transform: translateX(105%) !important; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { #quarto-sidebar, #quarto-margin-sidebar { transition: none; } }
