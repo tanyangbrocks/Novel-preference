@@ -64,6 +64,7 @@
 | `scripts/a_genre_index.py` | 題材類型化程度（網路小說與文學的操作型區別）→ `面向/A_讀者偏好與消費/A_類型化指數_20261130.csv` |
 | `scripts/d_decision_analysis.py` | 決策分析（損益兩平、決策樹與 EVPI、敏感度）→ `面向/D_商業環境/D_決策分析_20261130.csv`、`面向/D_商業環境/D_決策分析_20261130.md`、`report/figures/fig13_breakeven.png` |
 | `docs/decision-tools.md` | 決策工具清單（策略管理與作業管理的資料型決策工具、來源、與本專案的對應） |
+| `scripts/make_manual_checklist.py` | 由 `docs/manual-todo.md` 的待處理項目自動產生 Word 檢核清單 → `人工核對資料/人工核對清單_第<版本>版.docx`（本機，不進 git） |
 | `scripts/check_report_numbers.py` | 核對報告關鍵數字（嚴格相關、串數、發言者、最大串占比、創作者人數、PTT 總則數）與資料檔一致，並找已知過時字串 |
 | `scripts/check_ai_patterns.py` | 掃 report/*.qmd 的 AI 寫作痕跡用語與句型（清單與處理紀錄見 `docs/ai-writing-patterns.md`），只提示、不改檔 |
 | `scripts/check_manual_todo.py` | 檢查待人工清單格式、列出待處理數量，並掃蒐集日誌提醒尚未登錄到清單的被擋項目 |
