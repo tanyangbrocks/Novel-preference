@@ -167,3 +167,11 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 #quarto-sidebar .sidebar-item-toggle .bi-chevron-right { transition: transform 0.25s ease; }
 #quarto-sidebar .sidebar-item-toggle:not(.collapsed) .bi-chevron-right { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { #quarto-sidebar .sidebar-item-toggle .bi-chevron-right { transition: none; } }
+
+// 標題字級：內文 1rem（約 12pt）；章標題約 1.7 倍，往下逐級縮小，比預設（約 2.5 倍）更接近論文的比例
+#quarto-document-content h1 { font-size: 1.7rem; }
+#quarto-document-content h2 { font-size: 1.4rem; }
+#quarto-document-content h3 { font-size: 1.2rem; }
+#quarto-document-content h4 { font-size: 1.05rem; }
+#quarto-document-content h1.title { font-size: 2.1rem; }
+#quarto-document-content .subtitle { font-size: 1.1rem; }
