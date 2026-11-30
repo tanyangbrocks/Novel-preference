@@ -55,10 +55,10 @@
 | `scripts/make_figures.py` | B、C CSV 與初分 → 圖 2–5、`B_想法矩陣.csv` |
 | `scripts/render_report.ps1` | `report/` → `report/_output`（html／docx／typst） |
 | `scripts/check_simplified.py` | 掃專案與輸出的簡體字，要求總計 0 |
-| `scripts/check_data_map.py` | 檢查本文件的路徑與 CSV 筆數是否與實際一致 |
+| `scripts/check_data_map.py` | 檢查本文件的路徑與 CSV 筆數是否與實際一致；`--fix` 自動修正筆數 |
 
 ## 五、維護與檢查
-- 執行 `python scripts/check_data_map.py`：檢查本文件列出的路徑是否存在、`檔名（N 列）` 的筆數是否等於 CSV 實際列數，並列出尚未被本文件提到的檔案。**寫法規定**：CSV 的筆數一律寫成 `` `檔名.csv`（N 列） ``，檢查腳本才讀得到。
+- 執行 `python scripts/check_data_map.py`（加 `--fix` 會自動把筆數改成實際列數並列出每一處修改；只修這一種數字）：檢查本文件列出的路徑是否存在、`檔名（N 列）` 的筆數是否等於 CSV 實際列數，並列出尚未被本文件提到的檔案。**寫法規定**：CSV 的筆數一律寫成 `` `檔名.csv`（N 列） ``，檢查腳本才讀得到。
 - 每次新增、搬移、改名資料檔，或資料筆數改變，在同一個 commit 更新本文件並執行檢查腳本。
 
 ## 六、已知問題與使用規則

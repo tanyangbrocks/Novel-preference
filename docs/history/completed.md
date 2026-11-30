@@ -25,3 +25,4 @@ Auto-archived from 實作進度.md by docs/archive-done.ps1.
 | 圖 2、3、4、5 初稿與 Dcard 擴搜 | `scripts/make_figures.py`、`report/figures/fig2–fig5`、`面向/B_創作者想法/B_想法矩陣.csv` | 四張圖初稿（待核對）；Dcard 再讀 3 篇、B 增 5 筆（至多 23）；巴哈姆特試查失敗列入待人工 |
 | 資料地圖 | `docs/data-map.md` | 報告各章對應資料檔、欄位、限制與腳本順序；AGENTS／CLAUDE／HANDOFF 加入必讀提示 |
 | Quarto 正文初稿與規劃書、一頁大綱同步 | `report/*.qmd`（摘要＋01–10＋附錄）、規劃書附錄 D、一頁大綱 | 全部章節初稿寫成並渲染 HTML；圖 6 以第 8 章表格呈現；建議為「先驗證再投入」＋5 個待驗證假說；規劃書與一頁大綱加入執行現況（簡報已交出，不再同步） |
+| E 擴大蒐集 | `scripts/collect_ptt.py`（再搜 5 板 25 關鍵字）、`scripts/e_code_first_pass.py`（核心串 20 類）、Dcard 再讀 5 篇、B 增 2 筆（至多 25） | PTT 增至 222 串／20,910 則；嚴格相關 294 則、23 串、183 人，最大串占 36%；新增「臺灣平台能否吸引中國作者」討論；報告 02、04、07–10、index 同步 |

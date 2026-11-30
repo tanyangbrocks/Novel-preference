@@ -3,6 +3,8 @@
 2. 寫成 `檔名.csv`（N 列） 的筆數是否等於 CSV 實際資料列數（不一致報錯）。
 3. 列出面向資料夾、scripts、docs、report/figures 裡尚未被本文件提到的檔案（只警告）。
 用法：python scripts/check_data_map.py　　發現錯誤時結束碼為 1。
+      python scripts/check_data_map.py --fix　自動把「`檔名.csv`（N 列」的 N 改成實際列數並存檔，列出每一處修改；
+      只修這一種機械式數字，其他錯誤（路徑不存在、未登錄的檔案）仍只報錯，不會動內容。
 data_raw、data_processed 只在本機；檔案不存在時，對這兩個資料夾只警告不報錯。
 """
 import csv
@@ -39,7 +41,8 @@ def resolve(token):
     return None
 
 
-errors, warns = [], []
+FIX = "--fix" in sys.argv
+errors, warns, fixes = [], [], []
 EXT = (".md", ".csv", ".py", ".ps1", ".png", ".docx", ".qmd", ".yml", ".txt", ".pkl", ".xlsx", ".pdf")
 for tok in sorted(set(re.findall(r"`([^`\n]+)`", text))):
     if any(c in tok for c in " *（）{}<>|") or "…" in tok or "–" in tok:
@@ -57,7 +60,19 @@ for m in re.finditer(r"`([^`\n]+\.csv)`（([\d,]+) 列", text):
     with open(os.path.join(ROOT, r), encoding="utf-8-sig", newline="") as f:
         actual = sum(1 for _ in csv.reader(f)) - 1
     if actual != n:
-        errors.append(f"筆數不符：{path} 文件寫 {n}，實際 {actual}")
+        if FIX:
+            old_s, new_s = m.group(0), m.group(0).replace(m.group(2), f"{actual:,}" if "," in m.group(2) or actual >= 1000 else str(actual), 1)
+            fixes.append((old_s, new_s, path, n, actual))
+        else:
+            errors.append(f"筆數不符：{path} 文件寫 {n}，實際 {actual}")
+
+if FIX and fixes:
+    for old_s, new_s, path, n, actual in fixes:
+        text = text.replace(old_s, new_s)
+        print(f"已修正：{path}  {n} → {actual}")
+    open(os.path.join(ROOT, "docs", "data-map.md"), "w", encoding="utf-8").write(text)
+elif FIX:
+    print("沒有需要修正的筆數")
 
 mentioned = set(re.findall(r"[\w\-．.（）\u4e00-\u9fff]+\.(?:md|csv|py|ps1|png|docx|qmd|txt|yml|typ)", text))
 for f in FILES:
