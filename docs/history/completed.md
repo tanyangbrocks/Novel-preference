@@ -22,3 +22,4 @@ Auto-archived from 實作進度.md by docs/archive-done.ps1.
 | 消除簡體字 | `report/_quarto.yml`、`report/_language-zh-Hant.yml`、`report/typst-header.typ`、`scripts/check_simplified.py`、`reference/ntu-neg-mac.txt` | Quarto 繁體介面字串覆寫，HTML、DOCX、PDF 輸出掃描皆為 0；NTUSD 兩筆簡體詞改繁體；「嚴禁簡體字」寫入 AGENTS／CLAUDE／HANDOFF |
 | 蒐集與統合第一輪（B、C、D、E） | `面向/B_創作者想法/B_創作者公開說法_20261129.csv`、`面向/C_平台供給與制度/C_平台查核表_補充_海外_20261129.csv`、`面向/D_商業環境/D_公開資料彙整_20261129.csv`、`data_processed/ptt_comments.csv`、`面向/E_網路討論/E_蒐集進度.md` | 新增「面向進度總表」；PTT 完整蒐集（176 串、18,456 則）；B 8 位創作者；C 海外 6 平台；D 30 筆公開數據（一手僅閱文）；修 collect_ptt.py 讀候選清單的 BOM 錯誤 |
 | A 圖 1、E 編碼與斷詞、B 補查、Dcard | `scripts/a_fig1.py`、`scripts/e_code_first_pass.py`、`scripts/e_segment.py`、`面向/E_網路討論/E_編碼手冊_v0.1.md`、`面向/B_創作者想法/` 新增 3 份 | 圖 1 與 2022 題材表；編碼手冊 v0.1 與 AI 初分；jieba 試跑；B 補到至多 25 筆；Dcard 候選 29 筆 |
+| 圖 2、3、4、5 初稿與 Dcard 擴搜 | `scripts/make_figures.py`、`report/figures/fig2–fig5`、`面向/B_創作者想法/B_想法矩陣.csv` | 四張圖初稿（待核對）；Dcard 再讀 3 篇、B 增 5 筆（至多 23）；巴哈姆特試查失敗列入待人工 |
