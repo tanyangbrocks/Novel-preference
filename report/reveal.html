@@ -1,21 +1,20 @@
 <script>
-// 輕度動畫：頁面內「所有內容物件」（標題、段落、清單、表格、圖片、提示框、引用、程式碼）滑到畫面內時各淡入一次。
-// 不支援或使用者要求減少動態效果時完全不動作；腳本失敗時內容照常顯示。圖片另有滑過上浮。
-// 單頁報告另外負責側邊欄章節清單的「目前所在章節」標示（所有連結都指向同一頁，Quarto 內建的 active 會全部亮起）。
+// 1) 輕度動畫：頁面內「所有內容物件」（標題、段落、清單、表格、圖片、提示框、引用、程式碼）滑到畫面內時各淡入一次；
+//    不支援或使用者要求減少動態效果時不動作；腳本失敗時內容照常顯示。圖片另有滑過上浮。
+// 2) 左側章節清單：依捲動位置標示目前章節與小節，並自動展開目前章節的小節。
+// 3) 離線搜尋：Quarto 內建搜尋在直接開檔案時無法使用，這裡在側邊欄放一個不需要伺服器的搜尋框。
 document.addEventListener("DOMContentLoaded", function () {
   var root = document.querySelector("#quarto-document-content") || document.querySelector("main");
   if (!root) return;
+
+  // ---------- 1. 淡入 ----------
   var sel = "h1, h2, h3, h4, p, ul, ol, table, figure, .quarto-figure, .callout, blockquote, pre, hr";
-  var all = Array.prototype.slice.call(root.querySelectorAll(sel));
-  var targets = all.filter(function (el) {
+  var targets = Array.prototype.slice.call(root.querySelectorAll(sel)).filter(function (el) {
     if (el.closest("header#title-block-header")) return false;
     var p = el.parentElement;
-    // 只對最外層物件做：在提示框、表格、圖片、清單、引用裡面的元素跟著外層一起動
     return !(p && p.closest(".callout, table, figure, .quarto-figure, ul, ol, blockquote, pre"));
   });
-  targets.forEach(function (el) {
-    if (el.matches("figure, .quarto-figure")) el.classList.add("lift");
-  });
+  targets.forEach(function (el) { if (el.matches("figure, .quarto-figure")) el.classList.add("lift"); });
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce && "IntersectionObserver" in window) {
     document.documentElement.classList.add("js-reveal-ready");
@@ -25,22 +24,87 @@ document.addEventListener("DOMContentLoaded", function () {
     targets.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
   }
 
+  // ---------- 2. 側邊欄：目前章節標示與自動展開 ----------
   var links = Array.prototype.slice.call(document.querySelectorAll("#quarto-sidebar .sidebar-item a[href*='#']"));
-  if (!links.length) return;
   var map = {};
   links.forEach(function (a) {
     var id = (a.getAttribute("href").split("#")[1] || "");
-    if (id) map[id] = a;
+    if (id) { (map[id] = map[id] || []).push(a); }
     a.classList.remove("active");
   });
   var heads = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var lastChapter = null;
+  function setSection(ul, open) {
+    if (!ul) return;
+    var container = ul.previousElementSibling; // .sidebar-item-container
+    var toggle = container && container.querySelector(".sidebar-item-toggle");
+    ul.classList.toggle("show", open);
+    if (toggle) { toggle.classList.toggle("collapsed", !open); toggle.setAttribute("aria-expanded", open ? "true" : "false"); }
+  }
   function update() {
     var cur = null, y = window.scrollY + 120;
     heads.forEach(function (h) { if (h.getBoundingClientRect().top + window.scrollY <= y) cur = h; });
     links.forEach(function (a) { a.classList.remove("in-view"); a.classList.remove("active"); });
-    if (cur && map[cur.id]) map[cur.id].classList.add("in-view");
+    if (!cur) return;
+    (map[cur.id] || []).forEach(function (a) { a.classList.add("in-view"); });
+    var chap = cur.id.split("-")[0]; // ch03-s2 -> ch03
+    (map[chap] || []).forEach(function (a) { a.classList.add("in-view"); });
+    if (chap !== lastChapter) {
+      document.querySelectorAll("#quarto-sidebar ul.sidebar-section").forEach(function (ul) { setSection(ul, false); });
+      (map[chap] || []).forEach(function (a) {
+        var item = a.closest("li.sidebar-item-section");
+        if (item) setSection(item.querySelector(":scope > ul.sidebar-section"), true);
+      });
+      lastChapter = chap;
+    }
   }
-  window.addEventListener("scroll", update, { passive: true });
-  update();
+  if (links.length) { window.addEventListener("scroll", update, { passive: true }); update(); }
+
+  // ---------- 3. 離線搜尋 ----------
+  var menu = document.querySelector("#quarto-sidebar .sidebar-menu-container");
+  if (!menu) return;
+  var box = document.createElement("div");
+  box.id = "rsearch";
+  box.innerHTML = '<input type="search" placeholder="搜尋本報告" aria-label="搜尋本報告" autocomplete="off"><div id="rsearch-results" role="listbox"></div>';
+  menu.parentNode.insertBefore(box, menu);
+  var input = box.querySelector("input"), out = box.querySelector("#rsearch-results");
+  var items = Array.prototype.slice.call(root.querySelectorAll("h1, h2, h3, p, li, td, th, blockquote, figcaption"))
+    .filter(function (el) { return !el.closest("header#title-block-header"); })
+    .map(function (el) {
+      var sec = el.closest("section.level2, section.level1");
+      var h = sec ? sec.querySelector("h1, h2") : null;
+      return { el: el, text: el.textContent.replace(/\s+/g, " ").trim(), where: h ? h.textContent.replace(/\s+/g, " ").trim() : "" };
+    }).filter(function (x) { return x.text.length > 1; });
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  var timer = null;
+  function run() {
+    var q = input.value.trim().toLowerCase();
+    out.innerHTML = "";
+    if (!q) { out.style.display = "none"; return; }
+    var hits = [];
+    for (var i = 0; i < items.length && hits.length < 12; i++) {
+      var pos = items[i].text.toLowerCase().indexOf(q);
+      if (pos >= 0) hits.push({ it: items[i], pos: pos });
+    }
+    out.style.display = "block";
+    if (!hits.length) { out.innerHTML = '<div class="rs-none">沒有結果</div>'; return; }
+    hits.forEach(function (h) {
+      var t = h.it.text, s = Math.max(0, h.pos - 18), e = Math.min(t.length, h.pos + q.length + 40);
+      var snip = (s > 0 ? "…" : "") + esc(t.slice(s, h.pos)) + "<mark>" + esc(t.slice(h.pos, h.pos + q.length)) + "</mark>" + esc(t.slice(h.pos + q.length, e)) + (e < t.length ? "…" : "");
+      var d = document.createElement("div");
+      d.className = "rs-hit"; d.setAttribute("role", "option");
+      d.innerHTML = '<div class="rs-where">' + esc(h.it.where) + "</div><div>" + snip + "</div>";
+      d.addEventListener("click", function () {
+        h.it.el.classList.add("in");
+        h.it.el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        h.it.el.classList.add("search-hit");
+        setTimeout(function () { h.it.el.classList.remove("search-hit"); }, 2200);
+        out.style.display = "none";
+      });
+      out.appendChild(d);
+    });
+  }
+  input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
+  input.addEventListener("keydown", function (e) { if (e.key === "Escape") { input.value = ""; run(); } });
 });
 </script>

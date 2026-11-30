@@ -9,32 +9,166 @@ website:
   title: "小說偏好分析與原創小說平台決策"
   sidebar:
     style: docked
-    search: true
+    search: false          # 內建搜尋在 file:// 無法使用，改用 reveal.html 內的離線搜尋
+    collapse-level: 1
+    header: "譚揚勳（臺師大企管 117）"
     contents:
-      - text: "摘要"
+      - section: "摘要"
         href: index.html#ch00
-      - text: "1　研究動機與問題"
+        contents:
+          - text: "這份報告回答什麼"
+            href: index.html#ch00-s1
+          - text: "主要發現"
+            href: index.html#ch00-s2
+          - text: "建議"
+            href: index.html#ch00-s3
+          - text: "重要提醒"
+            href: index.html#ch00-s4
+      - section: "1　研究動機與問題"
         href: index.html#ch01
-      - text: "2　資料與方法"
+        contents:
+          - text: "1.1　動機"
+            href: index.html#ch01-s1
+          - text: "1.2　相關研究與背景（簡短）"
+            href: index.html#ch01-s2
+          - text: "1.3　怎樣算有答案：成功標準"
+            href: index.html#ch01-s3
+          - text: "1.4　主問題與三個核心疑問"
+            href: index.html#ch01-s4
+          - text: "1.5　五個面向"
+            href: index.html#ch01-s5
+          - text: "1.6　範圍與不做的事"
+            href: index.html#ch01-s6
+          - text: "1.7　閱讀本報告的提醒"
+            href: index.html#ch01-s7
+      - section: "2　資料與方法"
         href: index.html#ch02
-      - text: "3　讀者偏好與消費"
+        contents:
+          - text: "2.1　資料來源總覽"
+            href: index.html#ch02-s1
+          - text: "2.2　方法"
+            href: index.html#ch02-s2
+          - text: "2.3　資料取得的界線"
+            href: index.html#ch02-s3
+          - text: "2.4　限制"
+            href: index.html#ch02-s4
+      - section: "3　讀者偏好與消費"
         href: index.html#ch03
-      - text: "4　創作者想法"
+        contents:
+          - text: "3.1　能用的資料與它的界線"
+            href: index.html#ch03-s1
+          - text: "3.2　2025 年：能說的"
+            href: index.html#ch03-s2
+          - text: "3.3　2022 年：能說的"
+            href: index.html#ch03-s3
+          - text: "3.4　這些資料對決策的意思"
+            href: index.html#ch03-s4
+          - text: "3.5　限制"
+            href: index.html#ch03-s5
+      - section: "4　創作者想法"
         href: index.html#ch04
-      - text: "5　平台供給與制度"
+        contents:
+          - text: "4.1　資料"
+            href: index.html#ch04-s1
+          - text: "4.2　結果"
+            href: index.html#ch04-s2
+          - text: "4.3　核心疑問：創作者在不在意臺灣沒有平台？"
+            href: index.html#ch04-s3
+          - text: "4.4　選平台的原因與困難（B2、B3）"
+            href: index.html#ch04-s4
+          - text: "4.5　限制"
+            href: index.html#ch04-s5
+      - section: "5　平台供給與制度"
         href: index.html#ch05
-      - text: "6　商業環境"
+        contents:
+          - text: "5.1　查核方法"
+            href: index.html#ch05-s1
+          - text: "5.2　臺灣平台：基本功能大多具備"
+            href: index.html#ch05-s2
+          - text: "5.3　真正的差異：分潤透明度與提領條件"
+            href: index.html#ch05-s3
+          - text: "5.4　海外對照"
+            href: index.html#ch05-s4
+          - text: "5.5　對決策的意思"
+            href: index.html#ch05-s5
+          - text: "5.6　限制"
+            href: index.html#ch05-s6
+      - section: "6　商業環境"
         href: index.html#ch06
-      - text: "7　網路討論"
+        contents:
+          - text: "6.1　角色與金流"
+            href: index.html#ch06-s1
+          - text: "6.2　營運公司：沒有公開財報"
+            href: index.html#ch06-s2
+          - text: "6.3　市場規模：臺灣專項數字查無"
+            href: index.html#ch06-s3
+          - text: "6.4　分潤與誘因"
+            href: index.html#ch06-s4
+          - text: "6.5　對決策的意思"
+            href: index.html#ch06-s5
+          - text: "6.6　限制"
+            href: index.html#ch06-s6
+      - section: "7　網路討論"
         href: index.html#ch07
-      - text: "8　證據對照與整合"
+        contents:
+          - text: "7.1　資料與樣本量"
+            href: index.html#ch07-s1
+          - text: "7.2　時間分布"
+            href: index.html#ch07-s2
+          - text: "7.3　主題與原因"
+            href: index.html#ch07-s3
+          - text: "7.4　Dcard 讀者角度：臺灣作品供給存在，但被拿來和中國作品比較"
+            href: index.html#ch07-s4
+          - text: "7.5　「再建一個臺灣平台」被怎麼討論"
+            href: index.html#ch07-s5
+          - text: "7.6　與創作者說法的對照"
+            href: index.html#ch07-s6
+          - text: "7.7　限制"
+            href: index.html#ch07-s7
+      - section: "8　證據對照與整合"
         href: index.html#ch08
-      - text: "9　建議與待驗證假說"
+        contents:
+          - text: "8.1　圖 6　證據對照表"
+            href: index.html#ch08-s1
+          - text: "8.2　整合後的觀察"
+            href: index.html#ch08-s2
+          - text: "8.3　缺口清單"
+            href: index.html#ch08-s3
+      - section: "9　建議與待驗證假說"
         href: index.html#ch09
-      - text: "10　限制與後續"
+        contents:
+          - text: "9.1　對主問題的回答"
+            href: index.html#ch09-s1
+          - text: "9.2　挑戰（資料較有依據）"
+            href: index.html#ch09-s2
+          - text: "9.3　機會（待驗證假說）"
+            href: index.html#ch09-s3
+          - text: "9.4　建議的做法"
+            href: index.html#ch09-s4
+          - text: "9.5　這份建議不能說什麼"
+            href: index.html#ch09-s5
+      - section: "10　限制與後續"
         href: index.html#ch10
-      - text: "附錄　來源與重現說明"
+        contents:
+          - text: "10.1　不能說什麼"
+            href: index.html#ch10-s1
+          - text: "10.2　資料與方法的限制"
+            href: index.html#ch10-s2
+          - text: "10.3　之後可以做的"
+            href: index.html#ch10-s3
+      - section: "附錄　來源與重現說明"
         href: index.html#chA
+        contents:
+          - text: "資料與來源登錄"
+            href: index.html#chA-s1
+          - text: "程式與重現順序"
+            href: index.html#chA-s2
+          - text: "不進公開版本的資料"
+            href: index.html#chA-s3
+          - text: "編碼手冊"
+            href: index.html#chA-s4
+          - text: "待補與已知問題"
+            href: index.html#chA-s5
 
 lang: zh-Hant
 language: _language-zh-Hant.yml
@@ -47,6 +181,7 @@ format:
     toc: true
     toc-depth: 2
     toc-title: "本頁目錄"
+    toc-expand: true
     include-in-header: reveal.html
     smooth-scroll: true
 

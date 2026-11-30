@@ -26,6 +26,26 @@ h1, h2, h3, .title { color: #7E6725; }
 a { text-underline-offset: 2px; }
 .text-muted, .quarto-title-meta, .figure-caption, figcaption, .caption, .subtitle { color: #5f5638 !important; }
 
+
+// 右側「本頁目錄」：一律展開（不依賴 Quarto 的捲動腳本，直接開檔案時也看得到）
+#TOC ul.collapse { display: block !important; }
+#TOC { font-size: 0.85rem; }
+#TOC > ul > li > a { font-weight: 600; }
+#TOC ul ul { margin-bottom: 0.4rem; }
+
+// 左側離線搜尋框與結果清單
+#rsearch { position: relative; margin: 0.5rem 0 1rem; }
+#rsearch input { width: 100%; padding: 0.4rem 0.7rem; border: 1px solid #E3D7B5; border-radius: 0.5rem; background: #FBF3DC; color: #1f1c14; }
+#rsearch input:focus { outline: 2px solid #7E6725; outline-offset: 0; }
+#rsearch-results { display: none; position: absolute; z-index: 1050; left: 0; right: 0; max-height: 60vh; overflow-y: auto; margin-top: 4px;
+  background: #FBF3DC; border: 1px solid #E3D7B5; border-radius: 0.5rem; box-shadow: 0 8px 22px rgba(80, 62, 18, 0.18); }
+#rsearch-results .rs-hit { padding: 0.45rem 0.7rem; cursor: pointer; font-size: 0.85rem; border-bottom: 1px solid #E3D7B5; }
+#rsearch-results .rs-hit:hover { background: #EFE5C8; }
+#rsearch-results .rs-where { color: #7E6725; font-weight: 600; font-size: 0.75rem; }
+#rsearch-results .rs-none { padding: 0.6rem 0.7rem; font-size: 0.85rem; color: #5f5638; }
+#rsearch-results mark { background: #EAD9A0; color: inherit; padding: 0 1px; }
+.search-hit { background: #EAD9A0; outline: 3px solid #EAD9A0; border-radius: 4px; transition: background 0.6s ease; }
+
 // 提示框：全部換成主題色系（奶油底、細邊框、深金色標題列）；各類型只用同色系的深淺區分
 .callout.callout { border-radius: 0.625rem; background: #F4EBD0; border: 1px solid #E3D7B5; border-left-width: 0.3rem; box-shadow: none; }
 .callout.callout-style-default .callout-body { background: transparent; }
