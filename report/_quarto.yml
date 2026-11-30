@@ -22,8 +22,6 @@ website:
             href: index.html#ch00-s2
           - text: "建議"
             href: index.html#ch00-s3
-          - text: "解讀限制"
-            href: index.html#ch00-s4
       - section: "1　研究動機與問題"
         href: index.html#ch01
         contents:
@@ -39,10 +37,8 @@ website:
             href: index.html#ch01-s5
           - text: "1.6　研究範圍與排除項目"
             href: index.html#ch01-s6
-          - text: "1.7　解讀注意事項"
+          - text: "1.7　小結"
             href: index.html#ch01-s7
-          - text: "1.8　小結"
-            href: index.html#ch01-s8
       - section: "2　資料與方法"
         href: index.html#ch02
         contents:
@@ -86,10 +82,8 @@ website:
             href: index.html#ch04-s3
           - text: "4.4　平台選擇原因與創作困難"
             href: index.html#ch04-s4
-          - text: "4.5　限制"
+          - text: "4.5　小結"
             href: index.html#ch04-s5
-          - text: "4.6　小結"
-            href: index.html#ch04-s6
       - section: "5　平台供給與制度"
         href: index.html#ch05
         contents:
@@ -143,10 +137,8 @@ website:
             href: index.html#ch07-s8
           - text: "7.9　與創作者說法的對照"
             href: index.html#ch07-s9
-          - text: "7.10　限制"
+          - text: "7.10　小結"
             href: index.html#ch07-s10
-          - text: "7.11　小結"
-            href: index.html#ch07-s11
       - section: "8　證據對照與整合"
         href: index.html#ch08
         contents:
@@ -177,10 +169,8 @@ website:
             href: index.html#ch09-s6
           - text: "9.7　最終建議"
             href: index.html#ch09-s7
-          - text: "9.8　建議的適用限制"
+          - text: "9.8　小結"
             href: index.html#ch09-s8
-          - text: "9.9　小結"
-            href: index.html#ch09-s9
       - section: "10　限制與後續"
         href: index.html#ch10
         contents:
