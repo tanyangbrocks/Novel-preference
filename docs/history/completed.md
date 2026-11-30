@@ -24,3 +24,4 @@ Auto-archived from 實作進度.md by docs/archive-done.ps1.
 | A 圖 1、E 編碼與斷詞、B 補查、Dcard | `scripts/a_fig1.py`、`scripts/e_code_first_pass.py`、`scripts/e_segment.py`、`面向/E_網路討論/E_編碼手冊_v0.1.md`、`面向/B_創作者想法/` 新增 3 份 | 圖 1 與 2022 題材表；編碼手冊 v0.1 與 AI 初分；jieba 試跑；B 補到至多 25 筆；Dcard 候選 29 筆 |
 | 圖 2、3、4、5 初稿與 Dcard 擴搜 | `scripts/make_figures.py`、`report/figures/fig2–fig5`、`面向/B_創作者想法/B_想法矩陣.csv` | 四張圖初稿（待核對）；Dcard 再讀 3 篇、B 增 5 筆（至多 23）；巴哈姆特試查失敗列入待人工 |
 | 資料地圖 | `docs/data-map.md` | 報告各章對應資料檔、欄位、限制與腳本順序；AGENTS／CLAUDE／HANDOFF 加入必讀提示 |
+| Quarto 正文初稿與規劃書、一頁大綱同步 | `report/*.qmd`（摘要＋01–10＋附錄）、規劃書附錄 D、一頁大綱 | 全部章節初稿寫成並渲染 HTML；圖 6 以第 8 章表格呈現；建議為「先驗證再投入」＋5 個待驗證假說；規劃書與一頁大綱加入執行現況（簡報已交出，不再同步） |
