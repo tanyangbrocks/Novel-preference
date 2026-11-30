@@ -1,0 +1,53 @@
+/*-- scss:defaults --*/
+// 奶油色主題（取自 C:\Portfolio：底 #FBF3DC、卡片 #EFE5C8、邊框 #E3D7B5、醒目色 #7E6725，對底色對比 4.92:1）
+$body-bg: #FBF3DC;
+$body-color: #1f1c14;
+$primary: #7E6725;
+$link-color: #7E6725;
+$link-hover-color: #5d4a17;
+$headings-color: #7E6725;
+$border-color: #E3D7B5;
+$code-bg: #EFE5C8;
+$table-border-color: #E3D7B5;
+$navbar-bg: #EFE5C8;
+$navbar-fg: #1f1c14;
+$navbar-hl: #7E6725;
+
+/*-- scss:rules --*/
+body { background: #FBF3DC; }
+#quarto-sidebar, .sidebar, #quarto-margin-sidebar { background-color: #EFE5C8; }
+#quarto-sidebar { border-right: 1px solid #E3D7B5; }
+.sidebar-navigation .sidebar-item a.active { color: #7E6725; font-weight: 600; }
+h1, h2, h3, .title { color: #7E6725; }
+a { text-underline-offset: 2px; }
+.text-muted, .quarto-title-meta, .figure-caption, figcaption, .caption { color: #5f5638 !important; }
+
+// 提示框：卡片底色、圓角、細邊框
+.callout { border-radius: 0.625rem; background: #EFE5C8; border: 1px solid #E3D7B5; box-shadow: none; }
+.callout.callout-style-default .callout-body { background: transparent; }
+.callout.callout-style-default .callout-title { border-top-left-radius: 0.625rem; border-top-right-radius: 0.625rem; }
+
+// 表格：透明底、細線、標題列以醒目色分隔
+table { border-radius: 0.625rem; }
+.table > :not(caption) > * > * { background-color: transparent; }
+table thead th { border-bottom: 2px solid #7E6725; color: #1f1c14; }
+table tbody tr:hover { background-color: rgba(126, 103, 37, 0.07); }
+
+// 圖片與表格：圓角、輕度上浮
+figure img, .quarto-figure img { border-radius: 0.625rem; }
+.lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.lift:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(80, 62, 18, 0.18); }
+
+// 進入畫面淡入：只有 JavaScript 啟動後才隱藏，避免腳本失敗時內容消失
+.js-reveal-ready .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.4s ease, transform 0.4s ease; }
+.js-reveal-ready .reveal.in { opacity: 1; transform: none; }
+
+// 尊重「減少動態效果」設定，並且列印與 PDF 一律不套用動畫
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
+  .lift, .lift:hover { transition: none; transform: none; box-shadow: none; }
+}
+@media print {
+  .js-reveal-ready .reveal { opacity: 1 !important; transform: none !important; }
+  .lift:hover { transform: none; box-shadow: none; }
+}

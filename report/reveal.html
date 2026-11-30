@@ -1,0 +1,16 @@
+<script>
+// 輕度動畫：把圖片、表格、提示框標成可淡入與上浮；滑到畫面內才淡入一次。不支援或使用者要求減少動態時完全不動作。
+document.addEventListener("DOMContentLoaded", function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets = document.querySelectorAll("main figure, main .quarto-figure, main table, main .callout, main h2");
+  targets.forEach(function (el) {
+    if (el.matches("figure, .quarto-figure, table, .callout")) el.classList.add("lift");
+  });
+  if (reduce || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js-reveal-ready");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  targets.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+});
+</script>

@@ -27,7 +27,9 @@ number-sections: true
 
 format:
   html:
-    theme: cosmo
+    theme: [cosmo, custom.scss]
+    toc: true
+    include-in-header: reveal.html
   typst:
     include-in-header: typst-header.typ
     mainfont: "Microsoft JhengHei"

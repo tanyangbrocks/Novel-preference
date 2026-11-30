@@ -19,6 +19,9 @@ def P(*a):
 
 plt.rcParams["font.sans-serif"] = ["Microsoft JhengHei", "PMingLiU", "sans-serif"]
 plt.rcParams["axes.unicode_minus"] = False
+plt.rcParams["figure.facecolor"] = "#FBF3DC"
+plt.rcParams["axes.facecolor"] = "#FBF3DC"
+plt.rcParams["savefig.facecolor"] = "#FBF3DC"
 os.makedirs(P("report", "figures"), exist_ok=True)
 
 # ---------------- 圖 2

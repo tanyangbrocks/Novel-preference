@@ -13,6 +13,9 @@ from matplotlib import font_manager
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 plt.rcParams["font.sans-serif"] = ["Microsoft JhengHei", "PMingLiU", "sans-serif"]
 plt.rcParams["axes.unicode_minus"] = False
+plt.rcParams["figure.facecolor"] = "#FBF3DC"
+plt.rcParams["axes.facecolor"] = "#FBF3DC"
+plt.rcParams["savefig.facecolor"] = "#FBF3DC"
 
 ind = pd.read_csv(os.path.join(ROOT, "data_processed", "A_indicators.csv"), encoding="utf-8-sig")
 def pick(prefix):
