@@ -33,7 +33,7 @@
 | 04 創作者（B） | 在不在意沒有平台、選平台原因、困難收益 | `面向/B_創作者想法/`：`B_創作者公開說法_20261129.csv`（8 列）、`B_PTT創作者發言_20261130.csv`（4 列）、`B_Dcard創作者發言_20261130.csv`（10 列）、`B_補查_作者自述文章_20261130.csv`（3 列）、`B_想法矩陣.csv`（25 列；圖 2 資料，初判）；圖 2 | 每筆含身份依據、涉及平台、對應問題、改述、自述數字、信心 | **B1 沒有任何人明確表達**（維持原 B1，結論寫「未見」＋來源偏誤）；累計至多 25 筆、跨來源可能同一人；稿酬數字只有零星自述；Dcard、巴哈創作區部分被擋，見 `B_待人工開啟清單.md` |
 | 05 平台（C） | 各平台功能、制度、營運 | `面向/C_平台供給與制度/C_平台查核表.csv`（臺灣 4 平台＋Penana，88 列）、`C_平台查核表_補充_海外_20261129.csv`（6 平台，102 列）、`C_平台查核彙整_v1.docx`；圖 3 | 17 個固定項目，四態＋說明＋網址＋查核日 | POPO 官網維護中（資訊不足）；海外平台說明多為工具摘要未逐字核對；Royal Road、Webnovel／起點、晉江被擋，灰色＝資訊不足，不可寫成未提供；6 個海外平台皆未公開分潤百分比 |
 | 06 商業（D） | 收入、分潤、市場規模、營運公司 | `面向/D_商業環境/D_公開資料彙整_20261129.csv`（30 列）；營運公司商工登記與名單比對見 `docs/plan-risk-checks.md` 第 8 節；圖 4 | 每列標一手或二手、年度、來源網址 | **一手只有閱文集團 FY2025 新聞稿 3 列**，其餘二手須核對；臺灣網路小說專項市場規模查無；POPO 的 70/30 仍是搜尋摘要未核實；KadoKado 實收銷售額 70％與 Penana 70：30（文件標示 2 年前更新）已在 C 表由官方頁面確認；臺灣 4 平台營運公司均無公開財報；不推估營收獲利 |
-| 07 網路討論（E） | 讀者與創作者怎麼談、為何不看 | `data_processed/ptt_comments.csv`（20,910 列＝則，帳號假名）、`e_coding_firstpass.csv`（AI 初分）；`面向/E_網路討論/E_編碼手冊_v0.1.md`、`E_編碼初分結果.md`、`E_初分第二次判讀結果.md`（抽樣 110 則：初分 Y 約 87% 同意，原因類別一致約 67%）、`E_可行性查核_20261125.md`、`E_斷詞試跑結果.md`、`E_蒐集進度.md`、`E_Dcard候選清單_20261130.csv`（41 列）、`E_Dcard留言閱讀紀錄_20261130.csv`（16 列；已讀 16 串的留言與判斷）、`E_留言彙整_v1.docx`（改述）；圖 5 | 留言為記錄單位、討論串為情境單位；主題 9 類、原因類別 R1–R8 | **PTT 嚴格相關 294 則、23 串、183 人，最大串占 36%（AI 初分）；加 Dcard 人工閱讀約 57 則、13 串，合計約 350 則、36 串，達原訂目標但待人工核對**；初分未經人工核對、引述未去除；只有 PTT（5 板）＋少量 Dcard；巴哈姆特未查；原文不公開散布，報告只放改述與短引述（15 字內） |
+| 07 網路討論（E） | 讀者與創作者怎麼談、為何不看 | `data_processed/ptt_comments.csv`（20,910 列＝則，帳號假名）、`e_coding_firstpass.csv`（AI 初分）；`面向/E_網路討論/E_編碼手冊_v0.1.md`、`E_編碼初分結果.md`、`E_初分第二次判讀結果.md`、`E_串內脈絡回覆.md`（另蒐集的串內回覆 2,680 則，不計入嚴格相關；逐則表 `data_processed/e_context_replies.csv` 本機）（抽樣 110 則：初分 Y 約 87% 同意，原因類別一致約 67%）、`E_可行性查核_20261125.md`、`E_斷詞試跑結果.md`、`E_蒐集進度.md`、`E_Dcard候選清單_20261130.csv`（41 列）、`E_Dcard留言閱讀紀錄_20261130.csv`（16 列；已讀 16 串的留言與判斷）、`E_留言彙整_v1.docx`（改述）；圖 5 | 留言為記錄單位、討論串為情境單位；主題 9 類、原因類別 R1–R8 | **相關留言標準維持嚴格（使用者 2026-11-30 決定），串內脈絡回覆另蒐集、不併入統計**；PTT 嚴格相關 294 則、23 串、183 人，最大串占 36%（AI 初分）；加 Dcard 人工閱讀約 57 則、13 串，合計約 350 則、36 串，達原訂目標但待人工核對**；初分未經人工核對、引述未去除；只有 PTT（5 板）＋少量 Dcard；巴哈姆特未查；原文不公開散布，報告只放改述與短引述（15 字內） |
 | 08 整合 | 需求是否被平台回應 | `report/08-integration.qmd`（圖 6 以表格呈現）；各面向成果；`面向/整合比對/README.md`（空） | 每列：需求、證據（來源面向）、平台是否回應、證據強度 | 回應判斷是研究者初判；核心疑問 1、2 與市場規模證據不足；機會與挑戰都是待驗證假說 |
 | 09 建議、10 限制 | 要不要做、怎麼做；不能說什麼 | `report/09-recommendation.qmd`、`report/10-limits.qmd`、`docs/plan-risk-checks.md` | 建議為「先驗證再投入」＋待驗證假說 H1–H5 | 見各列限制欄 |
 | 附錄 | 來源與重現說明 | `sources/`、`scripts/`、`reference/`、`report/_quarto.yml` | | |
@@ -49,7 +49,7 @@
 | `scripts/a_fig1.py` | A_indicators.csv ＋ 2022 題材（程式內人工抄錄）→ 圖 1、`A_2022_題材表.csv` |
 | `scripts/collect_ptt.py` search／fetch／build／stats | PTT → `data_raw/ptt/`、`data_processed/ptt_comments.csv`、`面向/E_網路討論/E_蒐集進度.md`；自動寫 manifest 與日誌 |
 | `scripts/e_code_first_pass.py` | ptt_comments.csv → `e_coding_firstpass.csv`、`E_編碼初分結果.md` |
-| `scripts/e_second_pass_report.py` | 初分抽樣 110 則的獨立第二次判讀（判讀記在腳本內）→ `data_processed/e_second_pass_sample.csv`、`E_初分第二次判讀結果.md` |
+| `scripts/e_second_pass_report.py` | 初分抽樣 110 則的獨立第二次判讀（判讀記在腳本內）→ `data_processed/e_second_pass_sample.csv`、`E_初分第二次判讀結果.md`、`E_串內脈絡回覆.md`（另蒐集的串內回覆 2,680 則，不計入嚴格相關；逐則表 `data_processed/e_context_replies.csv` 本機） |
 | `scripts/e_segment.py` | 初分 Y 的留言 → `e_tokens_sample.csv`、`E_斷詞試跑結果.md` |
 | `scripts/make_figures.py` | B、C CSV 與初分 → 圖 2–5、`B_想法矩陣.csv` |
 | `scripts/render_report.ps1` | `report/` → `report/_output`（html／docx／typst） |
