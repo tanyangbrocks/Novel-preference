@@ -24,7 +24,7 @@ title: "來源與重現說明"
 | `scripts/collect_ptt.py` | E：PTT 搜尋、下載、整理、統計（含帳號假名化） |
 | `scripts/e_code_first_pass.py`、`e_segment.py` | E：編碼初分、斷詞試跑 |
 | `scripts/make_figures.py` | 圖 2 到圖 5 |
-| `scripts/render_report.ps1` | 渲染報告（HTML、DOCX、PDF） |
+| `scripts/build_single_report.py`、`scripts/render_report.ps1` | 合併各章成單頁並渲染報告（HTML、DOCX、PDF） |
 | `scripts/check_simplified.py` | 檢查簡體字 |
 
 ## 不進公開版本的資料

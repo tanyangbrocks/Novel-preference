@@ -53,7 +53,8 @@
 | `scripts/e_second_pass_report.py` | 初分抽樣 110 則的獨立第二次判讀（判讀記在腳本內）→ `data_processed/e_second_pass_sample.csv`、`E_初分第二次判讀結果.md`、`E_串內脈絡回覆.md`（另蒐集的串內回覆 2,680 則，不計入嚴格相關；逐則表 `data_processed/e_context_replies.csv` 本機） |
 | `scripts/e_segment.py` | 初分 Y 的留言 → `e_tokens_sample.csv`、`E_斷詞試跑結果.md` |
 | `scripts/make_figures.py` | B、C CSV 與初分 → 圖 2–5、`B_想法矩陣.csv` |
-| `scripts/render_report.ps1` | `report/` → `report/_output`（html／docx／typst） |
+| `scripts/build_single_report.py` | 把 `report/` 的各章 .qmd 合併成 `report/main.qmd`（單頁連續捲動，左側目錄跳章；各章檔才是內容來源，main.qmd 是產物、不進 git） |
+| `scripts/render_report.ps1` | 先執行合併，再渲染成 `report/_output`（html 為 `index.html`、`main.docx`、`main.pdf`）；加 `-To html\|docx\|typst`；渲染多種格式時加 `-NoClean` 避免互相清掉 |
 | `scripts/check_simplified.py` | 掃專案與輸出的簡體字，要求總計 0 |
 | `scripts/check_manual_todo.py` | 檢查待人工清單格式、列出待處理數量，並掃蒐集日誌提醒尚未登錄到清單的被擋項目 |
 | `scripts/check_data_map.py` | 檢查本文件的路徑與 CSV 筆數是否與實際一致；`--fix` 自動修正筆數 |

@@ -31,3 +31,4 @@ Auto-archived from 實作進度.md by docs/archive-done.ps1.
 | E 串內脈絡回覆蒐集 | `scripts/e_code_first_pass.py`（新增 context_reply 欄）、`面向/E_網路討論/E_串內脈絡回覆.md`、`data_processed/e_context_replies.csv`（本機） | 使用者決定標準維持嚴格、串內回覆另蒐集：2,680 則、19 串、580 人，抽樣約 63% 脈絡相關；不併入達標統計；嚴格相關仍 294 |
 | 待人工處理總清單 | `docs/manual-todo.md`、`面向/E_網路討論/E_Dcard候選清單_20261130.csv`（網址補到 35／41） | 合併 B、C、D、E、A 所有需使用者開啟或判斷的項目（約 30 項，附連結、原因、要做什麼、優先度）；B 舊清單改為指標 |
 | 資料地圖自動修正 | `scripts/check_data_map.py --fix` | 筆數不符時自動改成 CSV 實際列數並列出修改（故意改錯一處驗證，修回後與原文一致）；路徑與未登錄檔案仍只報錯 |
+| 待人工清單維護機制 | `scripts/check_manual_todo.py`、AGENTS／CLAUDE 第 19 條、`sources/collection_log.csv`（13 列標註已列入清單） | 規則（被擋或待人工必須同 commit 登錄並在日誌下一步標註）；檢查格式、統計待處理（高 6、中 7、低 11）、掃日誌提醒漏登；故意製造漏登與格式錯誤驗證會警告與報錯 |
