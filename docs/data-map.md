@@ -63,6 +63,9 @@
 | `scripts/e_platform_stance.py` | 提到平台的 105 則留言的態度歸類（AI 判讀）→ `面向/E_網路討論/E_對臺灣平台的態度_20261130.md`、`report/figures/fig12_stance.png` |
 | `scripts/a_genre_index.py` | 題材類型化程度（網路小說與文學的操作型區別）→ `面向/A_讀者偏好與消費/A_類型化指數_20261130.csv` |
 | `scripts/d_decision_analysis.py` | 決策分析（損益兩平、決策樹與 EVPI、敏感度）→ `面向/D_商業環境/D_決策分析_20261130.csv`、`面向/D_商業環境/D_決策分析_20261130.md`、`report/figures/fig13_breakeven.png` |
+| `scripts/a_logit.py` | 邏輯迴歸（誰是小說平台使用者與付費者；numpy IRLS）→ `面向/A_讀者偏好與消費/A_邏輯迴歸_20261130.csv`、`面向/A_讀者偏好與消費/A_邏輯迴歸_20261130.md` |
+| `scripts/d_monte_carlo.py` | 蒙地卡羅模擬（SAM、SOM、損益兩平機率、EVPI，四種假設變體）→ `面向/D_商業環境/D_蒙地卡羅_20261130.csv`、`面向/D_商業環境/D_蒙地卡羅_20261130.md`、`report/figures/fig14_montecarlo.png` |
+| `docs/course-usage-log.md` | 報告使用的課堂內容紀錄（用了什麼、怎麼用、刻意不用的理由） |
 | `docs/decision-tools.md` | 決策工具清單（策略管理與作業管理的資料型決策工具、來源、與本專案的對應） |
 | `scripts/make_manual_checklist.py` | 由 `docs/manual-todo.md` 的待處理項目自動產生 Word 檢核清單 → `人工核對資料/人工核對清單_第<版本>版.docx`（本機，不進 git） |
 | `scripts/check_report_numbers.py` | 核對報告關鍵數字（嚴格相關、串數、發言者、最大串占比、創作者人數、PTT 總則數）與資料檔一致，並找已知過時字串 |

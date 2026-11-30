@@ -69,10 +69,12 @@ website:
             href: index.html#ch03-s3
           - text: "3.4　網路小說的操作型定義"
             href: index.html#ch03-s4
-          - text: "3.5　決策意涵與限制"
+          - text: "3.5　誰是小說平台使用者與付費者"
             href: index.html#ch03-s5
-          - text: "3.6　小結"
+          - text: "3.6　決策意涵與限制"
             href: index.html#ch03-s6
+          - text: "3.7　小結"
+            href: index.html#ch03-s7
       - section: "4　創作者想法"
         href: index.html#ch04
         contents:

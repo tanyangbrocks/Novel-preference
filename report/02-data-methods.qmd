@@ -36,8 +36,8 @@ E：網路討論的蒐集與編碼。 留言為記錄單位、討論串為情境
 | 平台與公司查核 | 17 個固定項目的四態查核；商工登記與公開發行名單以統一編號比對 | 人工讀頁面、輔助工具 | 資料檔 |
 | 編碼 | 關鍵字規則做初分，再做獨立的第二次判讀；相關性採嚴格標準 | Python、AI 輔助 | `e_code_first_pass.py`、`e_second_pass_report.py` |
 | 文字分析 | 斷詞、停用詞、詞頻、對數概似比的關鍵詞、各討論串的 TF-IDF、相鄰二詞與 PMI、主題指標（提及率、負評比例、討論串提及率） | jieba（繁體詞典與自訂詞典）、pandas | `e_text_analysis.py` |
-| 自建指標 | 以小說平台使用者代理網路小說讀者；題材類型化程度區別網路小說與文學；留言對臺灣平台的態度歸類 | Python、AI 輔助判讀 | `a_genre_index.py`、`e_platform_stance.py` |
-| 市場推估 | TAM、SAM、SOM 由人口、調查比例與金額組距推導；低、中、高三情境、敏感度、與獨立資料交叉比較 | Python | `d_market_estimate.py` |
+| 自建指標與模型 | 以小說平台使用者代理網路小說讀者；題材類型化程度區別網路小說與文學；留言對臺灣平台的態度歸類；邏輯迴歸（誰是小說平台使用者與付費者） | Python（numpy 自行實作邏輯迴歸，scipy 在這台電腦被封鎖）、AI 輔助判讀 | `a_genre_index.py`、`e_platform_stance.py`、`a_logit.py` |
+| 市場推估 | TAM、SAM、SOM 由人口、調查比例與金額組距推導；低、中、高三情境、敏感度、與獨立資料交叉比較；蒙地卡羅模擬（參數抽樣 5 萬次，自助法與三角分布） | Python（numpy） | `d_market_estimate.py`、`d_monte_carlo.py` |
 | 決策分析 | PESTEL、五力、雙邊平台、損益兩平、決策樹與完全資訊的價值（EVPI）、藍海的剔除減少增加創造 | Python、教科書方法 | `d_decision_analysis.py`；工具清單見 `docs/decision-tools.md` |
 | 繪圖與報告 | ggplot2 語法的圖（plotnine）、流程圖（matplotlib）；Quarto 輸出單頁 HTML | plotnine、matplotlib、Quarto 1.11.9 | `a_fig1.py`、`make_figures.py`、`render_report.ps1` |
 | 檢查 | 簡體字、資料地圖、報告數字與資料檔是否一致 | Python | `check_*.py` |
