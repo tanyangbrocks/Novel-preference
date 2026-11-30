@@ -80,9 +80,14 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.appendChild(bar);
     var cbPrev = bar.querySelector(".cb-prev"), cbNext = bar.querySelector(".cb-next"), cbCur = bar.querySelector(".cb-cur");
     function placeBar() {
-      var m = root.getBoundingClientRect();
-      bar.style.left = Math.max(0, m.left) + "px";
-      bar.style.width = Math.min(m.width, window.innerWidth - Math.max(0, m.left)) + "px";
+      // 填滿「兩側欄之間」的整個中間區域：左邊接左側欄右緣，右邊接右側目錄左緣（側欄收合時改用視窗邊緣）
+      var vw = document.documentElement.clientWidth;
+      var L = 0, R = vw;
+      var left = document.querySelector("#quarto-sidebar"), right = document.querySelector("#quarto-margin-sidebar");
+      if (left) { var lr = left.getBoundingClientRect(); if (lr.width > 0 && lr.right > 0 && lr.left < vw / 2) L = lr.right; }
+      if (right) { var rr = right.getBoundingClientRect(); if (rr.width > 0 && rr.left < vw && rr.left > vw / 2) R = rr.left; }
+      bar.style.left = Math.max(0, L) + "px";
+      bar.style.width = Math.max(0, R - L) + "px";
     }
     window.addEventListener("resize", placeBar);
     function updateBar() {
