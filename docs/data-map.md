@@ -62,6 +62,8 @@
 | `scripts/d_market_estimate.py` | 市場規模推估（TAM、SAM、SOM，低中高情境與敏感度）→ `面向/D_商業環境/D_市場規模推估_20261130.csv`、`面向/D_商業環境/D_市場規模推估_20261130.md`、`report/figures/fig11_market.png` |
 | `scripts/e_platform_stance.py` | 提到平台的 105 則留言的態度歸類（AI 判讀）→ `面向/E_網路討論/E_對臺灣平台的態度_20261130.md`、`report/figures/fig12_stance.png` |
 | `scripts/a_genre_index.py` | 題材類型化程度（網路小說與文學的操作型區別）→ `面向/A_讀者偏好與消費/A_類型化指數_20261130.csv` |
+| `scripts/d_decision_analysis.py` | 決策分析（損益兩平、決策樹與 EVPI、敏感度）→ `面向/D_商業環境/D_決策分析_20261130.csv`、`面向/D_商業環境/D_決策分析_20261130.md`、`report/figures/fig13_breakeven.png` |
+| `docs/decision-tools.md` | 決策工具清單（策略管理與作業管理的資料型決策工具、來源、與本專案的對應） |
 | `scripts/check_report_numbers.py` | 核對報告關鍵數字（嚴格相關、串數、發言者、最大串占比、創作者人數、PTT 總則數）與資料檔一致，並找已知過時字串 |
 | `scripts/check_ai_patterns.py` | 掃 report/*.qmd 的 AI 寫作痕跡用語與句型（清單與處理紀錄見 `docs/ai-writing-patterns.md`），只提示、不改檔 |
 | `scripts/check_manual_todo.py` | 檢查待人工清單格式、列出待處理數量，並掃蒐集日誌提醒尚未登錄到清單的被擋項目 |
