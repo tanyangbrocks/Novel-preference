@@ -88,6 +88,7 @@ project:
 
 website:
   title: "小說偏好分析與原創小說平台決策"
+  favicon: favicon.png
   sidebar:
     style: docked
     search: false          # 內建搜尋在 file:// 無法使用，改用 reveal.html 內的離線搜尋
