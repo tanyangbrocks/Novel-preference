@@ -50,12 +50,14 @@ website:
             href: index.html#ch02-s1
           - text: "2.2　方法"
             href: index.html#ch02-s2
-          - text: "2.3　自建指標與推估"
+          - text: "2.3　使用的工具與流程"
             href: index.html#ch02-s3
-          - text: "2.4　資料取得限制"
+          - text: "2.4　自建指標與推估"
             href: index.html#ch02-s4
-          - text: "2.5　小結"
+          - text: "2.5　資料取得限制"
             href: index.html#ch02-s5
+          - text: "2.6　小結"
+            href: index.html#ch02-s6
       - section: "3　讀者偏好與消費"
         href: index.html#ch03
         contents:
