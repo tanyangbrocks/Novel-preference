@@ -2,7 +2,7 @@
 輸入：data_processed/ptt_comments.csv 與 e_coding_firstpass.csv（兩檔逐列對齊，已驗證 56,479 列）。
 詞典：data_raw/jieba/dict.txt.big（繁體詞典，不進 git）＋ reference/custom_dict.txt（自訂詞）。
 停用詞：reference/stop_words.txt 先移除否定與轉折詞；另有 PTT 雜訊詞；圖中另排除語料主題詞（reference/topic_words.txt）。
-輸出：data_processed/e_wordfreq_relevant.csv、e_keyness.csv、e_indicators.csv、e_tokens_sample.csv；
+輸出：data_processed/e_wordfreq_relevant.csv、e_keyness.csv、e_indicators.csv、e_tfidf_threads.csv、e_bigram.csv、e_tokens_sample.csv；
       面向/E_網路討論/E_文字分析結果.md；report/figures/fig7_wordfreq.png、fig8_keyness.png、fig5_trend.png
 """
 import collections
@@ -15,7 +15,7 @@ import sys
 
 import jieba
 import pandas as pd
-from plotnine import (aes, coord_flip, element_text, geom_col, geom_text, ggplot, labs, scale_y_continuous, theme)
+from plotnine import (aes, coord_flip, element_blank, element_text, facet_wrap, geom_col, geom_text, geom_tile, ggplot, labs, scale_fill_gradient, scale_y_continuous, theme)
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -153,12 +153,93 @@ p7.save(P("report", "figures", "fig8_keyness.png"), dpi=160, verbose=False)
 
 d8 = pd.DataFrame({"年": years, "留言": [yr[y] for y in years], "串": [len(yth[y]) for y in years]})
 d8["標"] = d8["留言"].astype(str) + "則／" + d8["串"].astype(str) + "串"
-p8 = (ggplot(d8, aes("年", "留言")) + geom_col(fill=MAIN, width=0.65) + geom_text(aes(label="標"), va="bottom", nudge_y=2, size=8.5)
-      + scale_y_continuous(expand=(0, 0, 0.15, 0))
-      + labs(title="圖 5　PTT 相關留言的年份分布", x="討論串發文年份", y="相關留言數",
-             caption=f"嚴格相關 {NT} 則、{len(threads)} 串（AI 初分）。2023 年起明顯減少，討論集中在 2020–2022 年。" + chr(10) + "2021 年的 121 則中有 106 則來自同一討論串（志祺七七談臺灣小說沒落），年份分布受少數大串影響。")
-      + theme_report((8.5, 5)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
-p8.save(P("report", "figures", "fig5_trend.png"), dpi=160, verbose=False)
+p8a = (ggplot(d8, aes("年", "留言")) + geom_col(fill=MAIN, width=0.65) + geom_text(aes(label="標"), va="bottom", nudge_y=2, size=8.5)
+       + scale_y_continuous(expand=(0, 0, 0.18, 0))
+       + labs(title="圖 5　PTT 相關留言的年份分布與原因類別", x="", y="相關留言數")
+       + theme_report((8.5, 3.2)))
+# 原因類別 × 年份（留言數）
+ry = collections.Counter()
+for f in R:
+    for t in f["reasons"].split("|"):
+        if t:
+            ry[(t, f["thread_date"][:4])] += 1
+rnames = [n for n, _ in collections.Counter(t for f in R for t in f["reasons"].split("|") if t).most_common()]
+d8b = pd.DataFrame([{"原因": n, "年": y, "則": ry.get((n, y), 0)} for n in rnames for y in years])
+d8b["原因"] = pd.Categorical(d8b["原因"], categories=rnames[::-1], ordered=True)
+d8b["標"] = d8b["則"].astype(str)
+p8b = (ggplot(d8b, aes("年", "原因", fill="則")) + geom_tile(color="white", size=0.6) + geom_text(aes(label="標"), size=8, color="#222222")
+       + scale_fill_gradient(low="#F4F4F4", high=MAIN) + labs(x="討論串發文年份", y="")
+       + labs(caption=f"嚴格相關 {NT} 則、{len(threads)} 串（AI 初分）；原因類別可多選。" + chr(10) + "2021 年的 121 則中有 106 則來自同一討論串（志祺七七談臺灣小說沒落），年份分布受少數大串影響。")
+       + theme_report((8.5, 3.8)) + theme(legend_position="none", plot_caption=element_text(size=8, ha="left", margin={"t": 8})))
+(p8a / p8b).save(P("report", "figures", "fig5_trend.png"), dpi=160, verbose=False)
+
+# ---------------- TF-IDF（以討論串為文件，全部 PTT 討論串作為文件集）與 bigram
+by_thread = collections.defaultdict(collections.Counter)
+for r, ts in zip(rows, toks):
+    for w in ts:
+        if len(w) >= 2:
+            by_thread[r["thread_key"]][w] += 1
+Nd = len(by_thread)
+dfreq = collections.Counter(w for c in by_thread.values() for w in c)
+rel_by_thread = collections.Counter(f["thread_key"] for f in R)
+top_threads = [k for k, _ in rel_by_thread.most_common(6)]
+tf_rows = []
+for k in top_threads:
+    c = by_thread[k]
+    tot = sum(c.values())
+    sc = [(w, (n / tot) * math.log(Nd / dfreq[w]), n) for w, n in c.items() if n >= 3 and w not in FIGSTOP]
+    sc.sort(key=lambda x: -x[1])
+    title = k.split("|", 1)[1] if "|" in k else k
+    title = re.sub(r"^\[[^\]]*\]\s*", "", title)[:16]
+    for w, v, n in sc[:6]:
+        tf_rows.append({"討論串": f"{title}（{rel_by_thread[k]} 則）", "詞": w, "TFIDF": round(v, 4), "次數": n})
+dtf = pd.DataFrame(tf_rows)
+pd.DataFrame(tf_rows).to_csv(P("data_processed", "e_tfidf_threads.csv"), index=False, encoding="utf-8-sig")
+order = []
+for t in dict.fromkeys(dtf["討論串"]):
+    sub_ = dtf[dtf["討論串"] == t].sort_values("TFIDF")
+    order += [f"{t}|{w}" for w in sub_["詞"]]
+dtf["鍵"] = dtf["討論串"] + "|" + dtf["詞"]
+dtf["鍵"] = pd.Categorical(dtf["鍵"], categories=order, ordered=True)
+dtf["討論串"] = pd.Categorical(dtf["討論串"], categories=list(dict.fromkeys(dtf["討論串"])), ordered=True)
+p9 = (ggplot(dtf, aes("鍵", "TFIDF")) + geom_col(fill=MAIN, width=0.7) + geom_text(aes(label="詞"), ha="left", nudge_y=0.0004, size=8.5)
+      + coord_flip() + facet_wrap("~討論串", scales="free", ncol=2) + scale_y_continuous(expand=(0, 0, 0.35, 0))
+      + labs(title="圖 9　相關留言最多的 6 個討論串的特有詞（TF-IDF）", x="", y="TF-IDF",
+             caption=f"文件單位是討論串（全部 {Nd} 串），詞頻除以該串總詞數，IDF 為 ln(討論串總數／含該詞的討論串數)。每串列前 6 個詞（至少出現 3 次）。" + chr(10) + "括號為該串的嚴格相關留言數；TF-IDF 描述各串用詞的差異，不代表重要性。")
+      + theme_report((10, 7)) + theme(axis_text_y=element_blank(), plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
+p9.save(P("report", "figures", "fig9_tfidf.png"), dpi=160, verbose=False)
+
+# bigram 與 PMI（相關留言；相鄰二字以上詞）
+uni = collections.Counter()
+big = collections.Counter()
+big_thr = collections.defaultdict(set)
+for ts, k, f in zip(toks, is_rel, fp):
+    if not k:
+        continue
+    seq = [w for w in ts if len(w) >= 2]
+    uni.update(seq)
+    big.update(zip(seq, seq[1:]))
+    for pr in zip(seq, seq[1:]):
+        big_thr[pr].add(f["thread_key"])
+Nu = sum(uni.values())
+Nb = sum(big.values())
+bg = []
+for (a_, b_), n in big.items():
+    if n < 4 or len(big_thr[(a_, b_)]) < 3 or (a_ in topic_words and b_ in topic_words) or a_ in KEEP or b_ in KEEP or {a_, b_} & {"台灣", "臺灣"}:
+        continue
+    pmi = math.log2((n / Nb) / ((uni[a_] / Nu) * (uni[b_] / Nu)))
+    bg.append({"詞組": a_ + " " + b_, "次數": n, "PMI": round(pmi, 2)})
+bg.sort(key=lambda x: (-x["次數"], -x["PMI"]))
+pd.DataFrame(bg).to_csv(P("data_processed", "e_bigram.csv"), index=False, encoding="utf-8-sig")
+d10 = pd.DataFrame(bg[:15])
+d10["詞組"] = pd.Categorical(d10["詞組"], categories=list(d10["詞組"])[::-1], ordered=True)
+d10["標"] = d10["次數"].astype(str) + "（PMI " + d10["PMI"].astype(str) + "）"
+p10 = (ggplot(d10, aes("詞組", "次數")) + geom_col(fill=MAIN, width=0.7) + geom_text(aes(label="標"), ha="left", nudge_y=0.15, size=8.5)
+       + coord_flip() + scale_y_continuous(expand=(0, 0, 0.3, 0))
+       + labs(title="圖 10　相關留言的高頻詞組（相鄰二詞）", x="", y="出現次數",
+              caption="範圍：嚴格相關留言，去除引述與停用詞後相鄰的二字以上詞，至少出現 4 次且分布在 3 個以上討論串；" + chr(10) + "排除含「台灣」（語料的選取條件）與兩詞皆為主題詞者。" + chr(10) + "PMI（點互資訊）愈大，表示兩詞比各自獨立出現時更常一起出現；次數少時 PMI 不穩定。")
+       + theme_report((8.5, 6.4)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
+p10.save(P("report", "figures", "fig10_bigram.png"), dpi=160, verbose=False)
 
 # ---------------- 摘要檔
 topn = "、".join(f"{w} {c}" for w, c in freq[:30])
@@ -183,6 +264,12 @@ md = f"""# E　文字分析結果（2026-11-30）
 
 ## 年份
 {'、'.join(f'{y} 年 {yr[y]} 則／{len(yth[y])} 串' for y in years)}
+
+## 各串特有詞（TF-IDF，嚴格相關留言最多的 6 串，前 6 詞）
+{'；'.join(r['討論串'] + '：' + '、'.join(dtf[dtf['討論串'] == r['討論串']]['詞']) for r in dtf.drop_duplicates('討論串').to_dict('records'))}
+
+## 高頻詞組（相鄰二詞，前 15，括號為 PMI）
+{'、'.join(f"{b['詞組']} {b['次數']}（{b['PMI']}）" for b in bg[:15])}
 
 ## 限制
 - 全部為 AI 初分，未經研究者核對；單一大討論串占 31%。

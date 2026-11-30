@@ -51,7 +51,7 @@
 | `scripts/collect_ptt.py` search／fetch／build／stats | PTT → `data_raw/ptt/`、`data_processed/ptt_comments.csv`、`面向/E_網路討論/E_蒐集進度.md`；自動寫 manifest 與日誌 |
 | `scripts/e_code_first_pass.py` | ptt_comments.csv → `e_coding_firstpass.csv`、`E_編碼初分結果.md` |
 | `scripts/e_second_pass_report.py` | 初分抽樣 110 則的獨立第二次判讀（判讀記在腳本內）→ `data_processed/e_second_pass_sample.csv`、`E_初分第二次判讀結果.md`、`E_串內脈絡回覆.md`（另蒐集的串內回覆約 3,500 則，不計入嚴格相關；逐則表 `data_processed/e_context_replies.csv` 本機） |
-| `scripts/e_text_analysis.py` | 斷詞、詞頻、關鍵詞比較（G²）與主題指標 → `data_processed/e_wordfreq_relevant.csv`、`e_keyness.csv`、`e_indicators.csv`、`e_tokens_sample.csv`、`面向/E_網路討論/E_文字分析結果.md`、`report/figures/fig5_trend.png`、`fig7_wordfreq.png`、`fig8_keyness.png` |
+| `scripts/e_text_analysis.py` | 斷詞、詞頻、關鍵詞比較（G²）與主題指標 → `data_processed/e_wordfreq_relevant.csv`、`e_keyness.csv`、`e_indicators.csv`、`e_tfidf_threads.csv`、`e_bigram.csv`、`e_tokens_sample.csv`、`面向/E_網路討論/E_文字分析結果.md`、`report/figures/fig5_trend.png`、`fig7_wordfreq.png`、`fig8_keyness.png`、`fig9_tfidf.png`、`fig10_bigram.png` |
 | `scripts/make_figures.py` | B、C CSV 與初分 → 圖 2–5、`B_想法矩陣.csv` |
 | `scripts/build_single_report.py` | 把 `report/` 的各章 .qmd 合併成 `report/main.qmd`，並產生 `report/_quarto.yml`（Quarto website 專案，單頁連續捲動；外觀仿 book：左側可展開的章節與小節清單點擊跳轉、右側本頁目錄、固定在畫面底部的章節橫幅（上一章、目前章節、下一章）；Quarto 內建搜尋在直接開檔案時不能用，改由 `report/reveal.html` 提供離線搜尋）。各章檔才是內容來源；main.qmd 是產物、不進 git |
 | `scripts/render_report.ps1` | 先合併再渲染；輸出在 report/_output 的 index.html（專案位置不變）。DOCX、PDF 目前不輸出（待辦：最後一次輸出），需要時用 `-To docx` 或 `-To typst` |
