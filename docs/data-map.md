@@ -22,7 +22,7 @@
 | 圖 | `report/figures/fig1–fig5_*.png`（強制加入 git） | 圖 1–5 初稿；圖 6 在報告第 8 章以表格呈現 |
 | 報告原稿 | `report/index.qmd`、`01-motivation.qmd`、`02-data-methods.qmd`、`03-readers.qmd`、`04-creators.qmd`、`05-platforms.qmd`、`06-business.qmd`、`07-discussion.qmd`、`08-integration.qmd`、`09-recommendation.qmd`、`10-limits.qmd`、`appendix.qmd`；設定 `_quarto.yml`、`_language-zh-Hant.yml`、`typst-header.typ` | Quarto 初稿；數字以各面向成果為準 |
 | 待人工清單 | `docs/manual-todo.md`（舊的 `面向/B_創作者想法/B_待人工開啟清單.md` 只剩指標） | 所有需要使用者開啟、貼內容或判斷的項目（B、C、D、E、A） |
-| 計畫文件 | `docs/plan-research-flow.md`、`docs/plan-quarto-report.md`、`docs/plan-platforms-check.md`、`docs/plan-risk-checks.md`；`docs/archive-done.ps1`（進度表歸檔） | 研究流程、報告大綱、平台查核計畫、風險與補查結果 |
+| 計畫文件 | `docs/plan-research-flow.md`、`docs/plan-quarto-report.md`、`docs/plan-platforms-check.md`、`docs/plan-risk-checks.md`、`docs/report-structure-review.md`（報告結構與常見寫法對照）；`docs/archive-done.ps1`（進度表歸檔） | 研究流程、報告大綱、平台查核計畫、風險與補查結果 |
 | 進度與規則 | `實作進度.md`、`docs/plan-*.md`、`AGENTS.md` | 狀態、計畫與規則 |
 
 ## 二、逐章對照
