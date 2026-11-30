@@ -57,6 +57,7 @@
 | `scripts/render_report.ps1` | 先合併再渲染；輸出在 report/_output 的 index.html（專案位置不變）。DOCX、PDF 目前不輸出（待辦：最後一次輸出），需要時用 `-To docx` 或 `-To typst` |
 | `scripts/check_simplified.py` | 掃專案與輸出的簡體字，要求總計 0 |
 | `scripts/fig_style.py` | 圖 1、2、3、5 共用的 plotnine（ggplot2 語法）樣式：白底、theme_classic、主色深藍；需 `pip install plotnine`（0.15.9）；圖 4 仍用 matplotlib 畫方塊流程圖 |
+| `docs/heading-review.md` | 報告小標題檢視：過於白話的標題與建議改法（待使用者確認後才改報告） |
 | `scripts/check_ai_patterns.py` | 掃 report/*.qmd 的 AI 寫作痕跡用語與句型（清單與處理紀錄見 `docs/ai-writing-patterns.md`），只提示、不改檔 |
 | `scripts/check_manual_todo.py` | 檢查待人工清單格式、列出待處理數量，並掃蒐集日誌提醒尚未登錄到清單的被擋項目 |
 | `scripts/check_data_map.py` | 檢查本文件的路徑與 CSV 筆數是否與實際一致；`--fix` 自動修正筆數 |
