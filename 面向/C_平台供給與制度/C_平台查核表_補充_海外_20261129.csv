@@ -1,103 +1,103 @@
-﻿平台,項目類別,項目,狀態,說明,依據網址,查核日
-小説家になろう,基本,官網可開,已確認提供,首頁可正常讀取,https://syosetu.com/,2026-11-29
-小説家になろう,基本,營運公司,已確認提供,頁尾標示 HinaProject Inc.,https://syosetu.com/,2026-11-29
-小説家になろう,基本,地區,已確認提供,頁面僅見日文，未見語言切換,https://syosetu.com/,2026-11-29
-小説家になろう,讀者端,免費閱讀,資訊不足,首頁未明示是否免費,https://syosetu.com/,2026-11-29
-小説家になろう,讀者端,付費方式,資訊不足,頁面未見讀者付費機制,https://syosetu.com/,2026-11-29
-小説家になろう,讀者端,行動裝置閱讀,資訊不足,首頁未見行動版或 App 連結,https://syosetu.com/,2026-11-29
-小説家になろう,作品發現,排行榜,已確認提供,有週間排行榜並按類型分榜,https://yomou.syosetu.com/rank/top/,2026-11-29
-小説家になろう,作品發現,題材或標籤分類,已確認提供,首頁列有戀愛、奇幻、文藝、SF 等分類，另有人氣關鍵字頁,https://yomou.syosetu.com/search/keyword/,2026-11-29
-小説家になろう,作品發現,站內搜尋,已確認提供,有作品搜尋,https://yomou.syosetu.com/search.php,2026-11-29
-小説家になろう,作者端,作者自行發表,已確認提供,有使用者註冊；指引寫明只允許符合規約定義之作品刊載（未讀到投稿步驟頁）,https://syosetu.com/site/guideline/,2026-11-29
-小説家になろう,作者端,作者收費設定,資訊不足,頁面未見作者對作品收費的設定,https://syosetu.com/site/guideline/,2026-11-29
-小説家になろう,作者端,分潤或分成比例,已確認未提供,獎勵計畫規約僅說獎勵原資來自廣告收入等一部分，未載明比例，營運方無公開計算基準義務（第 2、5 條）,https://syosetu.com/site/cheersprogramrule/,2026-11-29
-小説家になろう,作者端,提領門檻,已確認提供,"累積達 500 點可申請交換；Amazon 禮品卡每次 500 至 50,000，銀行匯款每次 3,000 至 500,000；無日圓換算比率（第 8 條）",https://syosetu.com/site/cheersprogramrule/,2026-11-29
-小説家になろう,作者端,徵文與出版機會,資訊不足,首頁未見徵文或書籍化頁面（導覽有商業化相關連結但內容未讀到）,https://syosetu.com/site/guideline/,2026-11-29
-小説家になろう,作者端,改編或 IP 授權,資訊不足,未讀到相關說明,https://syosetu.com/site/guideline/,2026-11-29
-小説家になろう,營運方式,內容規範與成人內容,已確認提供,有指引與利用規約，並有 R18 相關連結，但該頁內容未讀到,https://syosetu.com/site/guideline/,2026-11-29
-小説家になろう,營運方式,客服管道,已確認提供,有說明中心、聯絡表單、質問板,https://syosetu.com/helpcenter/top/,2026-11-29
-カクヨム,基本,官網可開,已確認提供,首頁可正常讀取,https://kakuyomu.jp/,2026-11-29
-カクヨム,基本,營運公司,已確認提供,頁面標示 KADOKAWA,https://kakuyomu.jp/,2026-11-29
-カクヨム,基本,地區,資訊不足,內容為日文，未見明確地區說明,https://kakuyomu.jp/,2026-11-29
-カクヨム,讀者端,免費閱讀,資訊不足,說明中心有閱讀說明，未明示免費範圍；加入 Next 後可讀其中作品，反映另有付費內容,https://kakuyomu.jp/next,2026-11-29
-カクヨム,讀者端,付費方式,已確認提供,カクヨムネクスト月費 980 日圓；另有支持者通行證，可每月取得贈送作家的禮物,https://kakuyomu.jp/next,2026-11-29
-カクヨム,讀者端,行動裝置閱讀,資訊不足,頁面未見行動版或 App 說明,https://kakuyomu.jp/,2026-11-29
-カクヨム,作品發現,排行榜,已確認提供,有週間排行,https://kakuyomu.jp/rankings/all/weekly?work_variation=long,2026-11-29
-カクヨム,作品發現,題材或標籤分類,已確認提供,可依類型瀏覽，如異世界奇幻,https://kakuyomu.jp/search?genre_name=fantasy,2026-11-29
-カクヨム,作品發現,站內搜尋,已確認提供,有小說搜尋,https://kakuyomu.jp/search,2026-11-29
-カクヨム,作者端,作者自行發表,已確認提供,有註冊入口；說明中心有寫作說明 15 篇（具體投稿步驟未讀到）,https://kakuyomu.jp/signup,2026-11-29
-カクヨム,作者端,作者收費設定,資訊不足,未見作者自訂定價機制；Next 為特選職業作家獨家連載，未見開放說明,https://kakuyomu.jp/next,2026-11-29
-カクヨム,作者端,分潤或分成比例,已確認未提供,忠誠計畫規約只說來源為廣告收入及付費會員贈送禮物銷售額的一部分，未載明百分比，計算標準不負公開義務,https://kakuyomu.jp/legal/loyalty_program,2026-11-29
-カクヨム,作者端,提領門檻,已確認提供,"100 點可換 BOOK☆WALKER 幣；500 換 Amazon 禮品卡；3,000 可申請現金；現金與禮品卡 1 點=1 圓；現金每次上限 1,000,000；點數 12 個月到期",https://kakuyomu.jp/legal/loyalty_program,2026-11-29
-カクヨム,作者端,徵文與出版機會,已確認提供,有競賽頁與書籍化作品展示頁（僅展示成果，未說明申請方式）,https://kakuyomu.jp/contests,2026-11-29
-カクヨム,作者端,改編或 IP 授權,已確認提供,展示頁列有電影、動畫等改編作品實例，未說明授權條件或分成,https://kakuyomu.jp/publication/,2026-11-29
-カクヨム,營運方式,內容規範與成人內容,已確認提供,指引要求性、暴力等描寫節制，建議自我分級；違規可能被修改、非公開、刪除、停權或不列排行榜,https://kakuyomu.jp/legal/guideline,2026-11-29
-カクヨム,營運方式,客服管道,已確認提供,說明中心提供客服窗口,https://kakuyomu.jp/help/,2026-11-29
-Wattpad,基本,官網可開,已確認提供,首頁可正常讀取,https://www.wattpad.com/,2026-11-29
-Wattpad,基本,營運公司,資訊不足,首頁僅見公司頁的徵才與新聞連結，未讀到營運法人名稱,https://www.wattpad.com/,2026-11-29
-Wattpad,基本,地區,已確認提供,頁尾有語言選擇器（清單未讀到）,https://www.wattpad.com/,2026-11-29
-Wattpad,讀者端,免費閱讀,資訊不足,首頁未標示免費，只見瀏覽與熱門列表,https://www.wattpad.com/,2026-11-29
-Wattpad,讀者端,付費方式,已確認提供,Premium 月費 US$4.99（含 7 天試用）及 US$7.49（含每月 200 Bonus Coins）；Coins 用於解鎖 Wattpad Originals,https://www.wattpad.com/premium/,2026-11-29
-Wattpad,讀者端,行動裝置閱讀,已確認提供,首頁有 Get the App 與應用商店連結,https://www.wattpad.com/getmobile,2026-11-29
-Wattpad,作品發現,排行榜,資訊不足,只見 Trending now 列表，未見獨立排行榜頁,https://www.wattpad.com/,2026-11-29
-Wattpad,作品發現,題材或標籤分類,已確認提供,有 Romance、Fantasy、Mystery 等類型頁,https://www.wattpad.com/stories/romance,2026-11-29
-Wattpad,作品發現,站內搜尋,已確認提供,有搜尋頁,https://www.wattpad.com/search,2026-11-29
-Wattpad,作者端,作者自行發表,已確認提供,首頁有 Write 選單與 Writers 頁,https://www.wattpad.com/writers,2026-11-29
-Wattpad,作者端,作者收費設定,資訊不足,未讀到作者自訂收費；Premium 頁只提 Originals 付費解鎖,https://www.wattpad.com/premium/,2026-11-29
-Wattpad,作者端,分潤或分成比例,資訊不足,Premium 頁未說明作者分潤，也無比例數字；幫助中心頁回 403,https://www.wattpad.com/premium/,2026-11-29
-Wattpad,作者端,提領門檻,資訊不足,未讀到,https://policies.wattpad.com/payment,2026-11-29
-Wattpad,作者端,徵文與出版機會,已確認提供,首頁有 The Wattys 與 Wattpad Originals（細則未讀到）,https://www.wattpad.com/user/TheWattys,2026-11-29
-Wattpad,作者端,改編或 IP 授權,已確認提供,首頁描述作品可走向書籍、電視與電影（授權條件未讀到）,https://www.wattpad.com/,2026-11-29
-Wattpad,營運方式,內容規範與成人內容,資訊不足,首頁只列服務條款、隱私等，未讀到內容準則與成人內容規則,https://policies.wattpad.com/terms,2026-11-29
-Wattpad,營運方式,客服管道,已確認提供,有 Help 中心連結,https://support.wattpad.com,2026-11-29
-Royal Road,基本,官網可開,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,基本,營運公司,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,基本,地區,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,讀者端,免費閱讀,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,讀者端,付費方式,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,讀者端,行動裝置閱讀,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,作品發現,排行榜,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,作品發現,題材或標籤分類,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,作品發現,站內搜尋,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,作者端,作者自行發表,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,作者端,作者收費設定,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,作者端,分潤或分成比例,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,作者端,提領門檻,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,作者端,徵文與出版機會,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,作者端,改編或 IP 授權,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,營運方式,內容規範與成人內容,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Royal Road,營運方式,客服管道,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29
-Webnovel／起點,基本,官網可開,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,基本,營運公司,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,基本,地區,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,讀者端,免費閱讀,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,讀者端,付費方式,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,讀者端,行動裝置閱讀,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,作品發現,排行榜,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,作品發現,題材或標籤分類,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,作品發現,站內搜尋,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,作者端,作者自行發表,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,作者端,作者收費設定,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,作者端,分潤或分成比例,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,作者端,提領門檻,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,作者端,徵文與出版機會,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,作者端,改編或 IP 授權,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,營運方式,內容規範與成人內容,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-Webnovel／起點,營運方式,客服管道,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29
-晉江文學城,基本,官網可開,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,基本,營運公司,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,基本,地區,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,讀者端,免費閱讀,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,讀者端,付費方式,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,讀者端,行動裝置閱讀,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,作品發現,排行榜,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,作品發現,題材或標籤分類,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,作品發現,站內搜尋,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,作者端,作者自行發表,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,作者端,作者收費設定,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,作者端,分潤或分成比例,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,作者端,提領門檻,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,作者端,徵文與出版機會,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,作者端,改編或 IP 授權,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,營運方式,內容規範與成人內容,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
-晉江文學城,營運方式,客服管道,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29
+﻿平台,項目類別,項目,狀態,說明,依據網址,查核日,核對結果（2026-11-30）
+小説家になろう,基本,官網可開,已確認提供,首頁可正常讀取,https://syosetu.com/,2026-11-29,已核對（原頁一致）
+小説家になろう,基本,營運公司,已確認提供,頁尾標示 HinaProject Inc.,https://syosetu.com/,2026-11-29,已核對（原頁一致）
+小説家になろう,基本,地區,已確認提供,頁面僅見日文，未見語言切換,https://syosetu.com/,2026-11-29,已核對（原頁一致）
+小説家になろう,讀者端,免費閱讀,資訊不足,首頁未明示是否免費,https://syosetu.com/,2026-11-29,
+小説家になろう,讀者端,付費方式,資訊不足,頁面未見讀者付費機制,https://syosetu.com/,2026-11-29,
+小説家になろう,讀者端,行動裝置閱讀,資訊不足,首頁未見行動版或 App 連結,https://syosetu.com/,2026-11-29,
+小説家になろう,作品發現,排行榜,已確認提供,綜合排行有週間；類型別排行榜原頁標示為日間（週間類型榜因頁面截斷未確認）,https://yomou.syosetu.com/rank/top/,2026-11-29,已更正（原寫週間類型榜）
+小説家になろう,作品發現,題材或標籤分類,已確認提供,首頁列有戀愛、奇幻、文藝、SF 等分類，另有人氣關鍵字頁,https://yomou.syosetu.com/search/keyword/,2026-11-29,已核對（原頁一致）
+小説家になろう,作品發現,站內搜尋,已確認提供,有作品搜尋,https://yomou.syosetu.com/search.php,2026-11-29,已核對（原頁一致）
+小説家になろう,作者端,作者自行發表,已確認提供,有使用者註冊；指引寫明只允許符合規約定義之作品刊載（未讀到投稿步驟頁）,https://syosetu.com/site/guideline/,2026-11-29,已核對（原頁一致）
+小説家になろう,作者端,作者收費設定,資訊不足,頁面未見作者對作品收費的設定,https://syosetu.com/site/guideline/,2026-11-29,
+小説家になろう,作者端,分潤或分成比例,已確認未提供,獎勵計畫規約僅說獎勵原資來自廣告收入等一部分，未載明比例，營運方無公開計算基準義務（第 2、5 條）（核對：規約 2025-10-14 施行，最新修訂 2026-06-25；「已確認未提供」指未公開比例與計算基準）,https://syosetu.com/site/cheersprogramrule/,2026-11-29,已核對
+小説家になろう,作者端,提領門檻,已確認提供,"累積達 500 點可申請交換；Amazon 禮品卡每次 500 至 50,000，銀行匯款每次 3,000 至 500,000；無日圓換算比率（第 8 條）",https://syosetu.com/site/cheersprogramrule/,2026-11-29,已核對（原頁一致）
+小説家になろう,作者端,徵文與出版機會,資訊不足,首頁未見徵文或書籍化頁面（導覽有商業化相關連結但內容未讀到）,https://syosetu.com/site/guideline/,2026-11-29,
+小説家になろう,作者端,改編或 IP 授權,資訊不足,未讀到相關說明,https://syosetu.com/site/guideline/,2026-11-29,
+小説家になろう,營運方式,內容規範與成人內容,已確認提供,有指引與利用規約，並有 R18 相關連結，但該頁內容未讀到,https://syosetu.com/site/guideline/,2026-11-29,已核對（原頁一致）
+小説家になろう,營運方式,客服管道,已確認提供,有說明中心、聯絡表單、質問板,https://syosetu.com/helpcenter/top/,2026-11-29,已核對（原頁一致）
+カクヨム,基本,官網可開,已確認提供,首頁可正常讀取,https://kakuyomu.jp/,2026-11-29,已核對（原頁一致）
+カクヨム,基本,營運公司,資訊不足,頁面標示 KADOKAWA Group 與標誌，頁尾 © カクヨム，沒有明確的營運方聲明（原寫「頁面標示 KADOKAWA」，核對後降為資訊不足）,https://kakuyomu.jp/,2026-11-29,已更正（狀態改為資訊不足）
+カクヨム,基本,地區,資訊不足,內容為日文，未見明確地區說明,https://kakuyomu.jp/,2026-11-29,
+カクヨム,讀者端,免費閱讀,資訊不足,說明中心有閱讀說明，未明示免費範圍；加入 Next 後可讀其中作品，反映另有付費內容,https://kakuyomu.jp/next,2026-11-29,
+カクヨム,讀者端,付費方式,已確認提供,カクヨムネクスト月額 980 日圓；另有「サポーターズパスポート」，訂閱者每月可贈送作家禮物（贈送給作家的禮物數依方案）,https://kakuyomu.jp/next,2026-11-29,已核對（名稱微調）
+カクヨム,讀者端,行動裝置閱讀,資訊不足,頁面未見行動版或 App 說明,https://kakuyomu.jp/,2026-11-29,
+カクヨム,作品發現,排行榜,已確認提供,有週間排行,https://kakuyomu.jp/rankings/all/weekly?work_variation=long,2026-11-29,已核對（原頁一致）
+カクヨム,作品發現,題材或標籤分類,已確認提供,可依類型瀏覽，如異世界奇幻,https://kakuyomu.jp/search?genre_name=fantasy,2026-11-29,已核對（原頁一致）
+カクヨム,作品發現,站內搜尋,已確認提供,有小說搜尋,https://kakuyomu.jp/search,2026-11-29,已核對（原頁一致）
+カクヨム,作者端,作者自行發表,已確認提供,首頁有新規登録（無料）；說明中心「小説を書く」類 15 篇（具體投稿步驟未讀到）,https://kakuyomu.jp/help/,2026-11-29,已更正依據網址（原 /signup 實為登入頁）
+カクヨム,作者端,作者收費設定,資訊不足,未見作者自訂定價機制；Next 為特選職業作家獨家連載，未見開放說明,https://kakuyomu.jp/next,2026-11-29,
+カクヨム,作者端,分潤或分成比例,已確認未提供,忠誠計畫規約只說來源為廣告收入及付費會員贈送禮物銷售額的一部分，未載明百分比，計算標準不負公開義務（核對：規約更新日 2025-02-04）,https://kakuyomu.jp/legal/loyalty_program,2026-11-29,已核對（原頁一致）
+カクヨム,作者端,提領門檻,已確認提供,"100 點可換 BOOK☆WALKER 幣 110 枚；500 點起可換 Amazon 禮品卡；3,000 點起可申請現金；1 點＝1 圓（消費稅等含）；現金每次上限 1,000,000 點；點數有效 12 個月",https://kakuyomu.jp/legal/loyalty_program,2026-11-29,已更正（原寫 100 點換 100 幣）
+カクヨム,作者端,徵文與出版機會,已確認提供,有競賽頁與書籍化作品展示頁（僅展示成果，未說明申請方式）,https://kakuyomu.jp/contests,2026-11-29,已核對（原頁一致）
+カクヨム,作者端,改編或 IP 授權,已確認提供,展示頁列有電影、動畫等改編作品實例，未說明授權條件或分成,https://kakuyomu.jp/publication/,2026-11-29,已核對（原頁一致）
+カクヨム,營運方式,內容規範與成人內容,已確認提供,指引要求性、暴力等描寫節制，建議自我分級；違規可能被修改、非公開、刪除、停權或不列排行榜,https://kakuyomu.jp/legal/guideline,2026-11-29,已核對（原頁一致）
+カクヨム,營運方式,客服管道,已確認提供,說明中心提供客服窗口,https://kakuyomu.jp/help/,2026-11-29,已核對（原頁一致）
+Wattpad,基本,官網可開,已確認提供,首頁可正常讀取,https://www.wattpad.com/,2026-11-29,已核對（原頁一致）
+Wattpad,基本,營運公司,資訊不足,首頁僅見公司頁的徵才與新聞連結，未讀到營運法人名稱,https://www.wattpad.com/,2026-11-29,
+Wattpad,基本,地區,已確認提供,頁尾有語言選擇器（清單未讀到）,https://www.wattpad.com/,2026-11-29,已核對（原頁一致）
+Wattpad,讀者端,免費閱讀,資訊不足,首頁未標示免費，只見瀏覽與熱門列表,https://www.wattpad.com/,2026-11-29,
+Wattpad,讀者端,付費方式,已確認提供,Premium 起價 US$4.99 與 US$7.49 每月（原頁為「From」起算價）；原頁區塊含 7 天試用與每月 200 Bonus Coins，但方案與價格的配對原頁未明示；Coins 用於解鎖 Wattpad Originals,https://www.wattpad.com/premium/,2026-11-29,已更正（改為起價，配對為推測已刪）
+Wattpad,讀者端,行動裝置閱讀,已確認提供,首頁有 Get the App 與應用商店連結,https://www.wattpad.com/getmobile,2026-11-29,已核對（原頁一致）
+Wattpad,作品發現,排行榜,資訊不足,只見 Trending now 列表，未見獨立排行榜頁,https://www.wattpad.com/,2026-11-29,
+Wattpad,作品發現,題材或標籤分類,已確認提供,有 Romance、Fantasy、Mystery 等類型頁,https://www.wattpad.com/stories/romance,2026-11-29,已核對（原頁一致）
+Wattpad,作品發現,站內搜尋,已確認提供,有搜尋頁,https://www.wattpad.com/search,2026-11-29,已核對（原頁一致）
+Wattpad,作者端,作者自行發表,已確認提供,首頁有 Write 選單與 Writers 頁（核對：/writers 現已轉向 creators.wattpad.com）,https://www.wattpad.com/writers,2026-11-29,已核對（依據網址已轉向）
+Wattpad,作者端,作者收費設定,資訊不足,未讀到作者自訂收費；Premium 頁只提 Originals 付費解鎖,https://www.wattpad.com/premium/,2026-11-29,
+Wattpad,作者端,分潤或分成比例,資訊不足,Premium 頁未說明作者分潤，也無比例數字；幫助中心頁回 403,https://www.wattpad.com/premium/,2026-11-29,
+Wattpad,作者端,提領門檻,資訊不足,未讀到,https://policies.wattpad.com/payment,2026-11-29,
+Wattpad,作者端,徵文與出版機會,已確認提供,首頁有 The Wattys 與 Wattpad Originals（細則未讀到）,https://www.wattpad.com/user/TheWattys,2026-11-29,已核對（原頁一致）
+Wattpad,作者端,改編或 IP 授權,已確認提供,首頁描述作品可走向書籍、電視與電影（授權條件未讀到）,https://www.wattpad.com/,2026-11-29,已核對（原頁一致）
+Wattpad,營運方式,內容規範與成人內容,資訊不足,首頁只列服務條款、隱私等，未讀到內容準則與成人內容規則,https://policies.wattpad.com/terms,2026-11-29,
+Wattpad,營運方式,客服管道,已確認提供,首頁頁尾有 Help 連結（連到 support.wattpad.com；該站本身回 403，內容未核實）,https://support.wattpad.com,2026-11-29,部分核對（說明中心打不開）
+Royal Road,基本,官網可開,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,基本,營運公司,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,基本,地區,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,讀者端,免費閱讀,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,讀者端,付費方式,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,讀者端,行動裝置閱讀,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,作品發現,排行榜,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,作品發現,題材或標籤分類,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,作品發現,站內搜尋,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,作者端,作者自行發表,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,作者端,作者收費設定,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,作者端,分潤或分成比例,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,作者端,提領門檻,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,作者端,徵文與出版機會,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,作者端,改編或 IP 授權,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,營運方式,內容規範與成人內容,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Royal Road,營運方式,客服管道,資訊不足,首頁回 HTTP 403，依規定不繞過；不可解讀為未提供,https://www.royalroad.com/,2026-11-29,
+Webnovel／起點,基本,官網可開,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,基本,營運公司,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,基本,地區,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,讀者端,免費閱讀,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,讀者端,付費方式,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,讀者端,行動裝置閱讀,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,作品發現,排行榜,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,作品發現,題材或標籤分類,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,作品發現,站內搜尋,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,作者端,作者自行發表,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,作者端,作者收費設定,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,作者端,分潤或分成比例,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,作者端,提領門檻,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,作者端,徵文與出版機會,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,作者端,改編或 IP 授權,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,營運方式,內容規範與成人內容,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,營運方式,客服管道,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+晉江文學城,基本,官網可開,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,基本,營運公司,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,基本,地區,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,讀者端,免費閱讀,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,讀者端,付費方式,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,讀者端,行動裝置閱讀,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,作品發現,排行榜,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,作品發現,題材或標籤分類,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,作品發現,站內搜尋,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,作者端,作者自行發表,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,作者端,作者收費設定,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,作者端,分潤或分成比例,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,作者端,提領門檻,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,作者端,徵文與出版機會,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,作者端,改編或 IP 授權,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,營運方式,內容規範與成人內容,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,營運方式,客服管道,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,

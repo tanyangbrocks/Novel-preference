@@ -29,3 +29,4 @@ Auto-archived from 實作進度.md by docs/archive-done.ps1.
 | Dcard 留言閱讀 | `面向/E_網路討論/E_Dcard留言閱讀紀錄_20261130.csv`、報告第 7 章 | 讀 16 串的可見留言；2020 年後 14 串共約 57 則相關；E 合計約 350 則、36 串（達標待核對）；新增 Dcard 讀者角度小節 |
 | 資料地圖檢查與 E 初分第二次判讀 | `scripts/check_data_map.py`、`scripts/e_second_pass_report.py`、`面向/E_網路討論/E_初分第二次判讀結果.md` | 地圖路徑與 CSV 筆數檢查（錯誤 0）；初分抽樣 110 則：Y 同意 87%、引述 5%、原因類別一致 67%、N 無漏標、待核約一半脈絡相關（294 為下限） |
 | E 串內脈絡回覆蒐集 | `scripts/e_code_first_pass.py`（新增 context_reply 欄）、`面向/E_網路討論/E_串內脈絡回覆.md`、`data_processed/e_context_replies.csv`（本機） | 使用者決定標準維持嚴格、串內回覆另蒐集：2,680 則、19 串、580 人，抽樣約 63% 脈絡相關；不併入達標統計；嚴格相關仍 294 |
+| 待人工處理總清單 | `docs/manual-todo.md`、`面向/E_網路討論/E_Dcard候選清單_20261130.csv`（網址補到 35／41） | 合併 B、C、D、E、A 所有需使用者開啟或判斷的項目（約 30 項，附連結、原因、要做什麼、優先度）；B 舊清單改為指標 |
