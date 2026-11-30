@@ -164,3 +164,8 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 #TOC li.toc-enter-up { animation: toc-enter-up 0.4s ease both; }
 #TOC li.toc-enter-down { animation: toc-enter-down 0.4s ease both; }
 @media (prefers-reduced-motion: reduce) { #TOC li.toc-enter-up, #TOC li.toc-enter-down { animation: none; } }
+
+// 左側章節的小節展開：箭頭旋轉動畫（高度滑動由 reveal.html 控制）
+#quarto-sidebar .sidebar-item-toggle .bi-chevron-right { transition: transform 0.25s ease; }
+#quarto-sidebar .sidebar-item-toggle:not(.collapsed) .bi-chevron-right { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { #quarto-sidebar .sidebar-item-toggle .bi-chevron-right { transition: none; } }

@@ -34,13 +34,44 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   var heads = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
   var lastChapter = null;
+  // 章節小節的展開／收合：高度滑動加淡入淡出（自己控制，不用 Bootstrap 的 collapse，才能同時支援手動點擊與捲動時自動展開）
+  function animateSection(ul, open) {
+    clearTimeout(ul._t);
+    var reset = function () { ul.style.height = ""; ul.style.transition = ""; ul.style.opacity = ""; ul.style.overflow = ""; ul._t = null; };
+    if (reduce) { ul.classList.toggle("show", open); reset(); return; }
+    ul.style.overflow = "hidden";
+    ul.style.transition = "height 0.28s ease, opacity 0.28s ease";
+    if (open) {
+      ul.classList.add("show");
+      var hgt = ul.scrollHeight;
+      ul.style.height = ul.style.height || "0px"; ul.style.opacity = ul.style.opacity || "0";
+      ul.getBoundingClientRect();
+      ul.style.height = hgt + "px"; ul.style.opacity = "1";
+      ul._t = setTimeout(reset, 300);
+    } else {
+      ul.style.height = ul.getBoundingClientRect().height + "px";
+      ul.getBoundingClientRect();
+      ul.style.height = "0px"; ul.style.opacity = "0";
+      ul._t = setTimeout(function () { ul.classList.remove("show"); reset(); }, 300);
+    }
+  }
   function setSection(ul, open) {
     if (!ul) return;
     var container = ul.previousElementSibling; // .sidebar-item-container
     var toggle = container && container.querySelector(".sidebar-item-toggle");
-    ul.classList.toggle("show", open);
     if (toggle) { toggle.classList.toggle("collapsed", !open); toggle.setAttribute("aria-expanded", open ? "true" : "false"); }
+    if (ul.classList.contains("show") === open && !ul._t) return;
+    animateSection(ul, open);
   }
+  // 手動點擊章節旁的箭頭：改由上面的函式處理（取消 Bootstrap 的 data-bs-toggle，避免兩套機制互相干擾）
+  document.querySelectorAll("#quarto-sidebar .sidebar-item-toggle").forEach(function (t) {
+    t.removeAttribute("data-bs-toggle");
+    t.addEventListener("click", function (e) {
+      e.preventDefault();
+      var c = t.closest(".sidebar-item-container"), ul = c && c.nextElementSibling;
+      if (ul && ul.classList.contains("sidebar-section")) setSection(ul, !ul.classList.contains("show"));
+    });
+  });
   function update() {
     var cur = null, y = window.scrollY + 120;
     heads.forEach(function (h) { if (h.getBoundingClientRect().top + window.scrollY <= y) cur = h; });
