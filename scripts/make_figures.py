@@ -139,7 +139,7 @@ arrow(6.0, 1.9, 6.0, 3.0, "收入", 0.0)
 ax.text(0.2, 0.2,
         "營運公司（經濟部商工登記，2026-11-29）：CxC＝創利內容（資本額 5,000 萬、2021 設立）；KadoKado＝臺灣角川（2.58 億、1999；日本 KADOKAWA 子公司）；\n"
         "鏡文學＝鏡文學股份（10 億、2017）與精鏡傳媒（16 億、2016）；POPO＝城邦原創（5,000 萬、2007）或城邦文化（8.55 億、1996），官方頁未寫清楚，未驗證。\n"
-        "以上公司均不在上市、公開發行、上櫃、興櫃名單，無年報；可比公司：閱文集團 FY2025 收入約 73.7 億人民幣（一手，新聞稿）。",
+        "四家公司均不在上市、公開發行、上櫃、興櫃名單；POPO 母集團 TOM 2025 年報：臺灣出版集團營收 7.15 億港元（含全部出版業務）；可比公司：閱文集團 FY2025 收入約 73.7 億人民幣（一手，新聞稿）。",
         fontsize=8, va="bottom")
 ax.text(6, 6.85, "圖 4　商業關係圖（角色與金流；比例與金額多未公開）", ha="center", fontsize=12)
 fig.savefig(P("report", "figures", "fig4_business.png"), dpi=160)
@@ -158,7 +158,7 @@ for a, c, ttl in [(a1, tc, "主題（可多選）"), (a2, rc, "「臺灣作者�
     a.set_title(ttl, fontsize=11)
     a.tick_params(labelsize=9)
 fig.suptitle(f"圖 5　PTT 討論主題與原因類別（AI 初分，嚴格相關 {len(fp)} 則；待研究者核對）", fontsize=12)
-fig.text(0.01, 0.01, "限制：關鍵字規則初分，引述未去除；僅 PTT；最大討論串占 62%；臺灣作者討論多集中在 2020–2021 年。", fontsize=8, color="#555")
+fig.text(0.01, 0.01, "限制：關鍵字規則初分，引述未去除；僅 PTT；最大討論串占 31%；相關留言多集中在 2020–2022 年。", fontsize=8, color="#555")
 fig.tight_layout(rect=[0, 0.04, 1, 0.94])
 fig.savefig(P("report", "figures", "fig5_discussion.png"), dpi=160)
 plt.close(fig)
