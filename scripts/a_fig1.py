@@ -35,30 +35,40 @@ A = [  # (標籤, 指標前綴)
 T2022 = [("浪漫愛情", 37), ("推理懸疑", 36), ("奇幻冒險", 32), ("校園青春成長", 23), ("心靈治癒勵志", 21),
          ("日常生活家庭", 19), ("幽默喜劇", 17), ("職場工作", 11), ("科技金融", 10), ("美食料理", 9)]
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 6), gridspec_kw={"width_ratios": [1.25, 1]})
+from plotnine import scale_fill_identity, ggplot, aes, geom_col, geom_text, facet_wrap, coord_flip, scale_y_continuous, labs, theme, element_text
+sys_path = os.path.join(ROOT, "scripts")
+import sys
+sys.path.insert(0, sys_path)
+from fig_style import theme_report, MAIN, ACCENT
+
 vals = [pick(p) for _, p in A]
-labels = [l for l, _ in A]
-y = range(len(A))[::-1]
-bars = ax1.barh(list(y), [v[0] for v in vals], color="#4c72b0")
-for yy, v in zip(y, vals):
-    ax1.text(v[0] + 1, yy, f"{v[0]:.1f}%（{v[1]}／{v[2]:,}）", va="center", fontsize=9)
-ax1.set_yticks(list(y)); ax1.set_yticklabels(labels, fontsize=9)
-ax1.set_xlim(0, 100); ax1.set_xlabel("%（未加權；括號為人數／分母）")
-ax1.set_title("2025 年消費趨勢調查（n=2,000，15–69 歲網路樣本）", fontsize=11)
-
-ax2.barh(list(range(len(T2022)))[::-1], [v for _, v in T2022], color="#dd8452")
-for yy, (_, v) in zip(range(len(T2022))[::-1], T2022):
-    ax2.text(v + 0.8, yy, f"{v}%", va="center", fontsize=9)
-ax2.set_yticks(list(range(len(T2022)))[::-1]); ax2.set_yticklabels([n for n, _ in T2022], fontsize=9)
-ax2.set_xlim(0, 50); ax2.set_xlabel("%")
-ax2.set_title("2022 年跨域閱聽調查：小說／網路小說讀者讀的題材\n（N=894，15–49 歲，前 10 項）", fontsize=11)
-
-fig.suptitle("圖 1　讀者偏好、付費與態度（官方調查；「文學圖書」與「小說／網路小說」不等於臺灣原創網路小說）", fontsize=12)
-fig.text(0.01, 0.01, "資料：文策院 2025 年臺灣文化內容消費趨勢調查原始資料（本專案計算，未加權）；文策院 2022 年跨域文化內容閱聽調查報告第 15 頁。兩次調查不同母體，不可合併。",
-         fontsize=8, color="#555")
-fig.tight_layout(rect=[0, 0.03, 1, 0.94])
+L = "2025 年消費趨勢調查（n=2,000，網路樣本）"
+R = "2022 年跨域閱聽調查：讀者的題材（N=894）"
+rows = []
+for (lab, _), v in zip(A, vals):
+    rows.append({"panel": L, "label": lab.replace(chr(10), "").replace("　", ""), "value": v[0], "text": f"{v[0]:.1f}%（{v[1]}／{v[2]:,}）"})
+for n, v in T2022:
+    rows.append({"panel": R, "label": n, "value": float(v), "text": f"{v}%"})
+df = pd.DataFrame(rows)
+order = []
+for panel in (L, R):
+    order += list(df[df.panel == panel]["label"])[::-1]
+df["label"] = pd.Categorical(df["label"], categories=order, ordered=True)
+df["panel"] = pd.Categorical(df["panel"], categories=[L, R], ordered=True)
+df["fill"] = df["panel"].map({L: MAIN, R: ACCENT}).astype(str)
+p = (ggplot(df, aes("label", "value", fill="fill"))
+     + geom_col(width=0.7)
+     + geom_text(aes(label="text"), ha="left", nudge_y=1.5, size=8.5)
+     + scale_fill_identity()
+     + coord_flip()
+     + facet_wrap("~panel", scales="free", ncol=2)
+     + scale_y_continuous(expand=(0, 0, 0.55, 0))
+     + labs(title="圖 1　讀者偏好、付費與態度", x="", y="%（2025 年未加權；括號為人數／分母）",
+            caption="資料：文策院 2025 年消費趨勢調查原始資料（本專案計算，未加權）；文策院 2022 年跨域閱聽調查報告第 15 頁。兩次調查不同母體，不可合併。" + chr(10) + "「文學圖書」與「小說／網路小說」不等於臺灣原創網路小說。")
+     + theme_report((13, 6.2))
+     + theme(legend_position="none", plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 out = os.path.join(ROOT, "report", "figures", "fig1_readers.png")
-fig.savefig(out, dpi=160)
+p.save(out, dpi=160, verbose=False)
 
 with open(os.path.join(ROOT, "面向", "A_讀者偏好與消費", "A_2022_題材表.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
