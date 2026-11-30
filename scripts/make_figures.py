@@ -1,6 +1,6 @@
 """產生圖 2、3、4、5（資料都來自專案內已整理的檔案；初稿，待核對）。
-圖 2 創作者想法矩陣（研究者初判，來源 B 面向 CSV）；圖 3 平台功能四態；圖 4 商業關係圖；圖 5 E 主題與原因類別。
-輸出 report/figures/fig{2,3,4,5}_*.png 與 面向/B_創作者想法/B_想法矩陣.csv
+圖 2 創作者想法矩陣（研究者初判，來源 B 面向 CSV）；圖 3 平台功能四態；圖 4 商業關係圖；圖 6 E 主題與原因類別。
+輸出 report/figures/fig{2,3,4,6}_*.png 與 面向/B_創作者想法/B_想法矩陣.csv
 """
 import csv
 import os
@@ -142,7 +142,7 @@ ax.text(6, 6.85, "圖 4　商業關係圖（角色與金流；比例與金額多
 fig.savefig(P("report", "figures", "fig4_business.png"), dpi=160, facecolor="white")
 plt.close(fig)
 
-# ---------------- 圖 5
+# ---------------- 圖 6（討論主題與原因類別）
 fp = [r for r in csv.DictReader(open(P("data_processed", "e_coding_firstpass.csv"), encoding="utf-8-sig")) if r["relevant_firstpass"] == "Y"]
 tc = collections.Counter(t for r in fp for t in r["topics"].split("|") if t)
 rc = collections.Counter(t for r in fp for t in r["reasons"].split("|") if t)
@@ -161,9 +161,9 @@ p5 = (ggplot(d5, aes("label", "value"))
       + coord_flip()
       + facet_wrap("~panel", scales="free", ncol=2)
       + scale_y_continuous(expand=(0, 0, 0.15, 0))
-      + labs(title=f"圖 5　PTT 討論主題與原因類別（AI 初分，嚴格相關 {len(fp)} 則；待研究者核對）", x="", y="則數",
+      + labs(title=f"圖 6　PTT 討論主題與原因類別（AI 初分，嚴格相關 {len(fp)} 則；待研究者核對）", x="", y="則數",
              caption="限制：關鍵字規則初分，引述未去除；僅 PTT；最大討論串占 31%；相關留言多集中在 2020–2022 年。")
       + theme_report((12, 5.4))
       + theme(plot_caption=element_text(size=8, ha="left", margin={"t": 10})))
-p5.save(P("report", "figures", "fig5_discussion.png"), dpi=160, verbose=False)
+p5.save(P("report", "figures", "fig6_discussion.png"), dpi=160, verbose=False)
 print("ok")

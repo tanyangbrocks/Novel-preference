@@ -19,7 +19,7 @@
 | 面向成果 | `面向/A…E/`（進 git） | 各面向的整理表、彙整與進度說明；**報告引用的主要來源** |
 | 來源與日誌 | `sources/source_register.csv`、`sources/collection_log.csv`、`sources/leads.md`、`data_raw/manifest.csv` | 資料集登錄、每次蒐集的日誌（做了什麼、回答與沒回答什麼）、檔案清單 |
 | 腳本 | `scripts/` | 可重現的程式（見第四節） |
-| 圖 | `report/figures/fig1–fig5_*.png`（強制加入 git） | 圖 1–5 初稿；圖 6 在報告第 8 章以表格呈現 |
+| 圖 | `report/figures/fig1–fig8_*.png`（強制加入 git） | 圖 1–8（圖 4 為流程圖）；證據對照表在第 8 章以表格呈現，沒有圖號 |
 | 報告原稿 | `report/index.qmd`、`01-motivation.qmd`、`02-data-methods.qmd`、`03-readers.qmd`、`04-creators.qmd`、`05-platforms.qmd`、`06-business.qmd`、`07-discussion.qmd`、`08-integration.qmd`、`09-recommendation.qmd`、`10-limits.qmd`、`appendix.qmd`；網頁圖示 `favicon.png`（來自使用者的 orange-sheep）；設定 `_quarto.yml`、`_language-zh-Hant.yml`、`typst-header.typ`；外觀 `custom.scss`（奶油色主題）、`reveal.html`（輕度動畫腳本） | Quarto 初稿；數字以各面向成果為準 |
 | 待人工清單 | `docs/manual-todo.md`（舊的 `面向/B_創作者想法/B_待人工開啟清單.md` 只剩指標） | 所有需要使用者開啟、貼內容或判斷的項目（B、C、D、E、A） |
 | 計畫文件 | `docs/plan-research-flow.md`、`docs/plan-quarto-report.md`、`docs/plan-platforms-check.md`、`docs/plan-risk-checks.md`、`docs/report-structure-review.md`（報告結構與常見寫法對照）、`docs/portfolio-style-review.md`（Portfolio 主題與動畫的評估，未套用）；`docs/archive-done.ps1`（進度表歸檔） | 研究流程、報告大綱、平台查核計畫、風險與補查結果 |
@@ -35,7 +35,7 @@
 | 05 平台（C） | 各平台功能、制度、營運 | `面向/C_平台供給與制度/C_平台查核表.csv`（臺灣 4 平台＋Penana，88 列）、`C_平台查核表_補充_海外_20261129.csv`（9 平台，153 列）、`C_平台查核彙整_v1.docx`；圖 3 | 17 個固定項目，四態＋說明＋網址＋查核日 | POPO 官網維護中（資訊不足）；海外平台 36 列已於 2026-11-30 核對原頁（約 25 列一致、9 列已更正、1 列打不開，「核對結果」欄有記錄；カクヨム營運公司降為資訊不足）；Royal Road、Webnovel／起點、晉江被擋，灰色＝資訊不足，不可寫成未提供；6 個海外平台皆未公開分潤百分比 |
 | 06 商業（D） | 收入、分潤、市場規模、營運公司 | `面向/D_商業環境/D_公開資料彙整_20261129.csv`（38 列；含 TOM 年報、文化部 2024 調查）；原檔 `data_raw/moc/`；營運公司商工登記與名單比對見 `docs/plan-risk-checks.md` 第 8 節；圖 4 | 每列標一手或二手、年度、來源網址 | **2026-11-30 已逐列核對原頁：13 列已核對（含閱文 3 列一手、非 IFRS 盈利改引新聞稿），5 列打不開（KADOKAWA 三列 403、文化部 2016 PDF、POPO PDF），仍須人工**；表中「核對結果」欄記錄每列狀態；臺灣網路小說專項市場規模查無；POPO 的 70/30 仍是搜尋摘要未核實；KadoKado 實收銷售額 70％與 Penana 70：30（文件標示 2 年前更新）已在 C 表由官方頁面確認；臺灣 4 平台營運公司均無公開財報；不推估營收獲利 |
 | 07 網路討論（E） | 讀者與創作者怎麼談、為何不看 | `data_processed/ptt_comments.csv`（56,479 列＝則，帳號假名）、`e_coding_firstpass.csv`（AI 初分）；`面向/E_網路討論/E_編碼手冊_v0.1.md`、`E_編碼初分結果.md`、`E_初分第二次判讀結果.md`、`E_串內脈絡回覆.md`（另蒐集的串內回覆約 3,500 則，不計入嚴格相關；逐則表 `data_processed/e_context_replies.csv` 本機）（抽樣 110 則：初分 Y 約 87% 同意，原因類別一致約 67%）、`E_可行性查核_20261125.md`、`E_文字分析結果.md`（詞頻、關鍵詞、主題指標；斷詞用 `reference/custom_dict.txt` 與 `data_raw/jieba/dict.txt.big`）、`E_巴哈姆特閱讀紀錄_20261130.csv`（6 列）、`E_蒐集進度.md`、`E_Dcard候選清單_20261130.csv`（49 列）、`E_Dcard留言閱讀紀錄_20261130.csv`（18 列；已讀 18 串的留言與判斷）、`E_留言彙整_v1.docx`（改述）；圖 5 | 留言為記錄單位、討論串為情境單位；主題 9 類、原因類別 R1–R8 | **相關留言標準維持嚴格（使用者 2026-11-30 決定），串內脈絡回覆另蒐集、不併入統計**；PTT 嚴格相關 340 則、35 串、213 人，最大串占 31%（AI 初分）；加 Dcard 人工閱讀約 64 則，合計約 400 則、近 50 串，達原訂目標但待人工核對**；初分未經人工核對、引述未去除；只有 PTT（5 板）＋少量 Dcard；巴哈姆特未查；原文不公開散布，報告只放改述與短引述（15 字內） |
-| 08 整合 | 需求是否被平台回應 | `report/08-integration.qmd`（圖 6 以表格呈現）；各面向成果；`面向/整合比對/README.md`（空） | 每列：需求、證據（來源面向）、平台是否回應、證據強度 | 回應判斷是研究者初判；核心疑問 1、2 與市場規模證據不足；機會與挑戰都是待驗證假說 |
+| 08 整合 | 需求是否被平台回應 | `report/08-integration.qmd`（證據對照表以表格呈現）；各面向成果；`面向/整合比對/README.md`（空） | 每列：需求、證據（來源面向）、平台是否回應、證據強度 | 回應判斷是研究者初判；核心疑問 1、2 與市場規模證據不足；機會與挑戰都是待驗證假說 |
 | 09 建議、10 限制 | 要不要做、怎麼做；不能說什麼 | `report/09-recommendation.qmd`、`report/10-limits.qmd`、`docs/plan-risk-checks.md` | 建議為「先驗證再投入」＋待驗證假說 H1–H5 | 見各列限制欄 |
 | 附錄 | 來源與重現說明 | `sources/`、`scripts/`、`reference/`、`report/_quarto.yml` | | |
 
@@ -51,7 +51,7 @@
 | `scripts/collect_ptt.py` search／fetch／build／stats | PTT → `data_raw/ptt/`、`data_processed/ptt_comments.csv`、`面向/E_網路討論/E_蒐集進度.md`；自動寫 manifest 與日誌 |
 | `scripts/e_code_first_pass.py` | ptt_comments.csv → `e_coding_firstpass.csv`、`E_編碼初分結果.md` |
 | `scripts/e_second_pass_report.py` | 初分抽樣 110 則的獨立第二次判讀（判讀記在腳本內）→ `data_processed/e_second_pass_sample.csv`、`E_初分第二次判讀結果.md`、`E_串內脈絡回覆.md`（另蒐集的串內回覆約 3,500 則，不計入嚴格相關；逐則表 `data_processed/e_context_replies.csv` 本機） |
-| `scripts/e_text_analysis.py` | 斷詞、詞頻、關鍵詞比較（G²）與主題指標 → `data_processed/e_wordfreq_relevant.csv`、`e_keyness.csv`、`e_indicators.csv`、`e_tokens_sample.csv`、`面向/E_網路討論/E_文字分析結果.md`、`report/figures/fig6_wordfreq.png`、`fig7_keyness.png`、`fig8_trend.png` |
+| `scripts/e_text_analysis.py` | 斷詞、詞頻、關鍵詞比較（G²）與主題指標 → `data_processed/e_wordfreq_relevant.csv`、`e_keyness.csv`、`e_indicators.csv`、`e_tokens_sample.csv`、`面向/E_網路討論/E_文字分析結果.md`、`report/figures/fig5_trend.png`、`fig7_wordfreq.png`、`fig8_keyness.png` |
 | `scripts/make_figures.py` | B、C CSV 與初分 → 圖 2–5、`B_想法矩陣.csv` |
 | `scripts/build_single_report.py` | 把 `report/` 的各章 .qmd 合併成 `report/main.qmd`，並產生 `report/_quarto.yml`（Quarto website 專案，單頁連續捲動；外觀仿 book：左側可展開的章節與小節清單點擊跳轉、右側本頁目錄、固定在畫面底部的章節橫幅（上一章、目前章節、下一章）；Quarto 內建搜尋在直接開檔案時不能用，改由 `report/reveal.html` 提供離線搜尋）。各章檔才是內容來源；main.qmd 是產物、不進 git |
 | `scripts/render_report.ps1` | 先合併再渲染；輸出在 report/_output 的 index.html（專案位置不變）。DOCX、PDF 目前不輸出（待辦：最後一次輸出），需要時用 `-To docx` 或 `-To typst` |

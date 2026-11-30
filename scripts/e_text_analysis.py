@@ -3,7 +3,7 @@
 詞典：data_raw/jieba/dict.txt.big（繁體詞典，不進 git）＋ reference/custom_dict.txt（自訂詞）。
 停用詞：reference/stop_words.txt 先移除否定與轉折詞；另有 PTT 雜訊詞；圖中另排除語料主題詞（reference/topic_words.txt）。
 輸出：data_processed/e_wordfreq_relevant.csv、e_keyness.csv、e_indicators.csv、e_tokens_sample.csv；
-      面向/E_網路討論/E_文字分析結果.md；report/figures/fig6_wordfreq.png、fig7_keyness.png、fig8_trend.png
+      面向/E_網路討論/E_文字分析結果.md；report/figures/fig7_wordfreq.png、fig8_keyness.png、fig5_trend.png
 """
 import collections
 import csv
@@ -135,10 +135,10 @@ d6 = pd.DataFrame(top, columns=["詞", "次數"])
 d6["詞"] = pd.Categorical(d6["詞"], categories=list(d6["詞"])[::-1], ordered=True)
 p6 = (ggplot(d6, aes("詞", "次數")) + geom_col(fill=MAIN, width=0.7) + geom_text(aes(label="次數"), ha="left", nudge_y=1.2, size=8.5)
       + coord_flip() + scale_y_continuous(expand=(0, 0, 0.12, 0))
-      + labs(title="圖 6　相關留言的高頻詞（前 20）", x="", y="出現次數",
+      + labs(title="圖 7　相關留言的高頻詞（前 20）", x="", y="出現次數",
              caption=f"範圍：PTT 嚴格相關留言 {NT} 則（AI 初分），去除引述後以 jieba 斷詞，只計二字以上詞。" + chr(10) + "已排除停用詞與語料主題詞（台灣、小說、作者、作品、平台、讀者等）；詞頻高不代表重要。")
       + theme_report((8.5, 6.6)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
-p6.save(P("report", "figures", "fig6_wordfreq.png"), dpi=160, verbose=False)
+p6.save(P("report", "figures", "fig7_wordfreq.png"), dpi=160, verbose=False)
 
 k15 = keys[:15]
 d7 = pd.DataFrame(k15)
@@ -146,19 +146,19 @@ d7["詞"] = pd.Categorical(d7["詞"], categories=list(d7["詞"])[::-1], ordered=
 d7["標"] = d7["相關次數"].astype(str) + "／" + d7["其餘次數"].astype(str)
 p7 = (ggplot(d7, aes("詞", "G2")) + geom_col(fill=MAIN, width=0.7) + geom_text(aes(label="標"), ha="left", nudge_y=3, size=8.5)
       + coord_flip() + scale_y_continuous(expand=(0, 0, 0.18, 0))
-      + labs(title="圖 7　相關留言相對於其餘留言的關鍵詞（前 15）", x="", y="對數概似比（G²，愈大愈偏向相關留言）",
+      + labs(title="圖 8　相關留言相對於其餘留言的關鍵詞（前 15）", x="", y="對數概似比（G²，愈大愈偏向相關留言）",
              caption="標籤為「相關留言次數／其餘留言次數」。比較對象是五個板的其餘留言；至少出現 6 次且分布在 3 個以上討論串才納入。" + chr(10) + "相關留言來自以出版、臺灣作者與平台為題的討論串，出版、市場等詞偏高部分反映這個選取方式；不代表因果或需求強度。")
       + theme_report((8.5, 6.4)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
-p7.save(P("report", "figures", "fig7_keyness.png"), dpi=160, verbose=False)
+p7.save(P("report", "figures", "fig8_keyness.png"), dpi=160, verbose=False)
 
 d8 = pd.DataFrame({"年": years, "留言": [yr[y] for y in years], "串": [len(yth[y]) for y in years]})
 d8["標"] = d8["留言"].astype(str) + "則／" + d8["串"].astype(str) + "串"
 p8 = (ggplot(d8, aes("年", "留言")) + geom_col(fill=MAIN, width=0.65) + geom_text(aes(label="標"), va="bottom", nudge_y=2, size=8.5)
       + scale_y_continuous(expand=(0, 0, 0.15, 0))
-      + labs(title="圖 8　PTT 相關留言的年份分布", x="討論串發文年份", y="相關留言數",
+      + labs(title="圖 5　PTT 相關留言的年份分布", x="討論串發文年份", y="相關留言數",
              caption=f"嚴格相關 {NT} 則、{len(threads)} 串（AI 初分）。2023 年起明顯減少，討論集中在 2020–2022 年。" + chr(10) + "2021 年的 121 則中有 106 則來自同一討論串（志祺七七談臺灣小說沒落），年份分布受少數大串影響。")
       + theme_report((8.5, 5)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
-p8.save(P("report", "figures", "fig8_trend.png"), dpi=160, verbose=False)
+p8.save(P("report", "figures", "fig5_trend.png"), dpi=160, verbose=False)
 
 # ---------------- 摘要檔
 topn = "、".join(f"{w} {c}" for w, c in freq[:30])
