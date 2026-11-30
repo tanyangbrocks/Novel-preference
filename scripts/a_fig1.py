@@ -32,8 +32,10 @@ A = [  # (標籤, 指標前綴)
     ("　用過 CxC（占電子圖書讀者）", "電子圖書讀者使用 CxC"),
     ("數位電子圖書每月有付費\n（含非文學）", "數位電子圖書每月有付費"),
 ]
-T2022 = [("浪漫愛情", 37), ("推理懸疑", 36), ("奇幻冒險", 32), ("校園青春成長", 23), ("心靈治癒勵志", 21),
-         ("日常生活家庭", 19), ("幽默喜劇", 17), ("職場工作", 11), ("科技金融", 10), ("美食料理", 9)]
+T2022 = [("浪漫愛情", 37), ("推理懸疑", 36), ("奇幻冒險", 32), ("校園青春成長", 23), ("心靈治癒勵志", 21), ("武俠動作", 20),
+         ("日常生活家庭", 19), ("歷史古裝", 19), ("恐怖驚悚靈異", 18), ("幽默喜劇", 17), ("社會議題犯罪", 15), ("醫療法律政治", 12),
+         ("職場工作", 11), ("科技金融", 10), ("多元性別LGBT", 10), ("美食料理", 9), ("成人", 9), ("災難戰爭", 9),
+         ("音樂舞蹈文藝", 7), ("兒童親子", 5), ("自然環境動植物", 5), ("體育", 3)]  # 全部 22 項，依報告第 15 頁（左右兩組）抄錄並依比例排序
 
 from plotnine import scale_fill_identity, ggplot, aes, geom_col, geom_text, facet_wrap, coord_flip, scale_y_continuous, labs, theme, element_text
 sys_path = os.path.join(ROOT, "scripts")
@@ -43,11 +45,11 @@ from fig_style import theme_report, MAIN, ACCENT
 
 vals = [pick(p) for _, p in A]
 L = "2025 年消費趨勢調查（n=2,000，網路樣本）"
-R = "2022 年跨域閱聽調查：讀者的題材（N=894）"
+R = "2022 年跨域閱聽調查：讀者的題材（N=894，前 10 項）"
 rows = []
 for (lab, _), v in zip(A, vals):
     rows.append({"panel": L, "label": lab.replace(chr(10), "").replace("　", ""), "value": v[0], "text": f"{v[0]:.1f}%（{v[1]}／{v[2]:,}）"})
-for n, v in T2022:
+for n, v in T2022[:10]:
     rows.append({"panel": R, "label": n, "value": float(v), "text": f"{v}%"})
 df = pd.DataFrame(rows)
 order = []
@@ -74,5 +76,5 @@ with open(os.path.join(ROOT, "面向", "A_讀者偏好與消費", "A_2022_題材
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["題材", "小說／網路小說讀者選擇比率(%)", "Base", "來源", "備註"])
     for n, v in T2022:
-        w.writerow([n, v, "N=894", "文策院2022跨域文化內容閱聽調查報告（上）第15頁", "人工抄錄自 PDF 文字層；同頁另有散文與圖書繪本欄位；第二組題材（歷史古裝、恐怖驚悚等）文字層順序不明未抄"])
+        w.writerow([n, v, "N=894", "文策院2022跨域文化內容閱聽調查報告（上）第15頁", "由研究者讀頁面圖抄錄（PDF 文字層順序不明）；同頁另有散文與圖書繪本欄位；全部 22 項題材已依報告第 15 頁圖逐項抄錄"])
 print("ok", out)

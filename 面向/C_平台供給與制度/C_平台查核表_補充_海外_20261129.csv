@@ -101,3 +101,54 @@ Webnovel／起點,營運方式,客服管道,資訊不足,webnovel.com 回 HTTP 4
 晉江文學城,作者端,改編或 IP 授權,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
 晉江文學城,營運方式,內容規範與成人內容,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
 晉江文學城,營運方式,客服管道,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+Tapas,基本,官網可開,已確認提供,tapas.io 首頁回傳 HTTP 200 並可讀取內容,https://tapas.io,2026-11-30,未核對（工具摘要，網頁讀取）
+Tapas,基本,營運公司,已確認提供,發布頁頁尾標示 Tapas Entertainment Inc.,https://www.creators.tapas.io,2026-11-30,未核對（工具摘要，網頁讀取）
+Tapas,基本,地區,資訊不足,已讀頁面未標示營運地區；條款頁 help.tapas.io 回 403,https://tapas.io/terms,2026-11-30,
+Tapas,讀者端,免費閱讀,已確認提供,首頁列有每三小時免費專區；完整免費範圍未讀到,https://tapas.io,2026-11-30,未核對（工具摘要，網頁讀取）
+Tapas,讀者端,付費方式,資訊不足,已讀到 Ink 為站內貨幣，但未讀到讀者付費方式與支付管道,https://www.creators.tapas.io/earning-money,2026-11-30,
+Tapas,讀者端,行動裝置閱讀,已確認提供,首頁提供 App Store 與 Google Play 下載連結,https://tapas.io,2026-11-30,未核對（工具摘要，網頁讀取）
+Tapas,作品發現,排行榜,資訊不足,首頁有 Trending Now 等精選列表，未讀到明確排行榜頁,https://tapas.io,2026-11-30,
+Tapas,作品發現,題材或標籤分類,已確認提供,首頁分類含 Comics、Novels、Community、Mature，作品有題材標籤,https://tapas.io,2026-11-30,未核對（工具摘要，網頁讀取）
+Tapas,作品發現,站內搜尋,已確認提供,首頁標頭有搜尋圖示；未實測功能,https://tapas.io,2026-11-30,未核對（工具摘要，網頁讀取）
+Tapas,作者端,作者自行發表,已確認提供,發布頁說明可上傳自己的小說或漫畫,https://www.creators.tapas.io,2026-11-30,未核對（工具摘要，網頁讀取）
+Tapas,作者端,作者收費設定,已確認提供,出版機會頁列有 Early Access 付費搶先看；未讀到定價細節,https://www.creators.tapas.io/publishing-opportunities-2024,2026-11-30,未核對（工具摘要，網頁讀取）
+Tapas,作者端,分潤或分成比例,已確認提供,僅部分項目有比例：廣告收益約 70% 歸創作者；Support（Ink）100% 歸創作者（扣第三方費用）；付費章節分成未說明,https://www.creators.tapas.io/earning-money,2026-11-30,已核對（2026-11-30 開原頁：70% 與 100% 兩處與頁面一致）
+Tapas,作者端,提領門檻,資訊不足,已讀頁面未見提領或付款門檻（100、250 訂閱數是功能啟用條件）,https://www.creators.tapas.io/earning-money,2026-11-30,
+Tapas,作者端,徵文與出版機會,已確認提供,發布頁列有多項徵文與出版機會（Premium Publishing、實體書合作）,https://www.creators.tapas.io/publishing-opportunities-2024,2026-11-30,未核對（工具摘要，網頁讀取）
+Tapas,作者端,改編或 IP 授權,資訊不足,未讀到改編影視或 IP 授權的條款說明,https://www.creators.tapas.io/publishing-opportunities-2024,2026-11-30,
+Tapas,營運方式,內容規範與成人內容,已確認提供,內容準則禁止漫畫裸露與成人性內容，小說不得以性內容為主；另有 Mature 專區,https://www.creators.tapas.io/content-and-community-guidelines,2026-11-30,未核對（工具摘要，網頁讀取）
+Tapas,營運方式,客服管道,已確認提供,頁尾提供 Help、Forums、Contact 與 Discord,https://tapas.io,2026-11-30,未核對（工具摘要，網頁讀取）
+Inkitt,基本,官網可開,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,基本,營運公司,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,基本,地區,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,讀者端,免費閱讀,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,讀者端,付費方式,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,讀者端,行動裝置閱讀,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,作品發現,排行榜,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,作品發現,題材或標籤分類,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,作品發現,站內搜尋,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,作者端,作者自行發表,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,作者端,作者收費設定,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,作者端,分潤或分成比例,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,作者端,提領門檻,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,作者端,徵文與出版機會,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,作者端,改編或 IP 授權,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,營運方式,內容規範與成人內容,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+Inkitt,營運方式,客服管道,資訊不足,首頁與 /about 回 403，未能讀取,https://www.inkitt.com,2026-11-30,
+番茄小說,基本,官網可開,已確認提供,首頁 HTTP 200 可讀取,https://fanqienovel.com/,2026-11-30,未核對（工具摘要，網頁讀取）
+番茄小說,基本,營運公司,資訊不足,首頁底部有版權列，但未明示為營運公司（取自摘要擷取）,https://fanqienovel.com/,2026-11-30,未核對（工具摘要）
+番茄小說,基本,地區,資訊不足,簡體中文介面並列京 ICP 備案號，但未明示服務地區,https://fanqienovel.com/,2026-11-30,
+番茄小說,讀者端,免費閱讀,資訊不足,首頁未見免費閱讀說明,https://fanqienovel.com/,2026-11-30,
+番茄小說,讀者端,付費方式,資訊不足,首頁未見付費或支付方式說明,https://fanqienovel.com/,2026-11-30,
+番茄小說,讀者端,行動裝置閱讀,資訊不足,首頁僅見微信、抖音關注提示，未見 App 閱讀說明,https://fanqienovel.com/,2026-11-30,
+番茄小說,作品發現,排行榜,已確認提供,首頁列有男頻、女頻排行榜入口,https://fanqienovel.com/,2026-11-30,未核對（工具摘要，網頁讀取）
+番茄小說,作品發現,題材或標籤分類,已確認提供,首頁區分男頻精選、女頻精選，作品帶題材標籤（標籤名稱取自摘要擷取）,https://fanqienovel.com/,2026-11-30,未核對（工具摘要）
+番茄小說,作品發現,站內搜尋,資訊不足,首頁未見搜尋功能說明,https://fanqienovel.com/,2026-11-30,
+番茄小說,作者端,作者自行發表,已確認提供,首頁作家專區可建立作品；幫助中心列有創建作品主題（僅標題）,https://fanqienovel.com/writer/zone/help,2026-11-30,未核對（工具摘要，網頁讀取）
+番茄小說,作者端,作者收費設定,資訊不足,幫助中心僅列標題，未見收費設定內容；/writer 回 404,https://fanqienovel.com/writer/zone/help,2026-11-30,
+番茄小說,作者端,分潤或分成比例,資訊不足,幫助中心僅列「稿費收益說明」標題，未見分成比例內容,https://fanqienovel.com/writer/zone/help,2026-11-30,
+番茄小說,作者端,提領門檻,資訊不足,幫助中心僅列「稿費發放提現」標題，未見門檻內容,https://fanqienovel.com/writer/zone/help,2026-11-30,
+番茄小說,作者端,徵文與出版機會,已確認提供,首頁最新資訊列有徵文獲獎公示與 IP 回響計劃等活動公告,https://fanqienovel.com/,2026-11-30,未核對（工具摘要，網頁讀取）
+番茄小說,作者端,改編或 IP 授權,資訊不足,首頁宣傳版權改編，但未見對作者的授權條件說明,https://fanqienovel.com/,2026-11-30,
+番茄小說,營運方式,內容規範與成人內容,資訊不足,幫助中心僅列「禁止內容」「內容發佈規範」標題，內文未讀,https://fanqienovel.com/writer/zone/help,2026-11-30,
+番茄小說,營運方式,客服管道,已確認提供,首頁底部列有意見建議信箱與舉報管道（取自摘要擷取）,https://fanqienovel.com/,2026-11-30,未核對（工具摘要）

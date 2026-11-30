@@ -82,7 +82,7 @@ for f in ("C_平台查核表.csv", "C_平台查核表_補充_海外_20261129.csv
 norm = {"地區與語言": "地區"}
 for r in rows:
     r["項目"] = norm.get(r["項目"], r["項目"])
-want = ["POPO原創", "鏡文學", "CxC", "KadoKado", "Penana", "小説家になろう", "カクヨム", "Wattpad", "Royal Road", "Webnovel／起點", "晉江文學城"]
+want = ["POPO原創", "鏡文學", "CxC", "KadoKado", "Penana", "小説家になろう", "カクヨム", "Wattpad", "Tapas", "Inkitt", "Royal Road", "Webnovel／起點", "番茄小說", "晉江文學城"]
 plats = [p for p in want if any(r["平台"] == p for r in rows)]
 COMMON = ["營運公司", "地區", "免費閱讀", "付費方式", "行動裝置閱讀", "排行榜", "題材或標籤分類", "站內搜尋", "作者自行發表", "作者收費設定", "分潤或分成比例", "提領門檻", "徵文與出版機會", "改編或 IP 授權", "內容規範與成人內容", "客服管道"]
 items = COMMON  # 只畫各平台共同的固定項目；平台專屬項目留在查核表 CSV
@@ -96,9 +96,9 @@ d3["state"] = pd.Categorical(d3["state"], categories=list(COL), ordered=True)
 p3 = (ggplot(d3, aes("platform", "item", fill="state"))
       + geom_tile(color="#CFCFCF", size=0.5)
       + scale_fill_manual(values=COL)
-      + labs(title="圖 3　平台功能與制度（四態；官方公開頁面，2026-11-29 查核）", x="", y="",
+      + labs(title="圖 3　平台功能與制度（四態；官方公開頁面，2026-11-29 至 30 查核）", x="", y="",
              caption="灰＝資訊不足（含被 403、維護、亂碼擋住，不等於未提供）。白＝該平台未查此項。" + NL_ + "POPO 官網維護中；海外平台說明多為工具摘要，待人工核對。")
-      + theme_report((11, 8.2))
+      + theme_report((12.5, 8.2))
       + theme(axis_text_x=element_text(size=9, ha="right", rotation=30),
               plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p3.save(P("report", "figures", "fig3_platforms.png"), dpi=160, verbose=False)
