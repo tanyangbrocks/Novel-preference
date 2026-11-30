@@ -253,8 +253,7 @@ document.addEventListener("DOMContentLoaded", function () {
     try { off = window.localStorage.getItem("rs-bounce") === "0"; } catch (e) {}
     var wrap = document.querySelector("#quarto-content");
     if (reduce || off || !wrap || !wrap.animate) return;
-    // 手感調軟：拉得更遠、阻力更小、停手後更久才放開，彈回更慢且過衝更小
-    var MAX_PULL = 120, RESISTANCE = 0.6, WHEEL_IDLE_MS = 110, MAX_HOLD_MS = 650, COOLDOWN_MS = 800, TOL = 2, DEAD_ZONE = 10;
+    var MAX_PULL = 80, RESISTANCE = 0.4, WHEEL_IDLE_MS = 75, MAX_HOLD_MS = 400, COOLDOWN_MS = 800, TOL = 2, DEAD_ZONE = 10;
     var pull = 0, pullStart = 0, suppressUntil = 0, idle = null, shown = 0;
     function atTop() { return window.scrollY <= TOL; }
     function atBottom() { return window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - TOL; }
@@ -266,7 +265,7 @@ document.addEventListener("DOMContentLoaded", function () {
       setY(0);
       if (!from) return;
       wrap.animate([{ transform: "translateY(" + from + "px)" }, { transform: "translateY(0px)" }],
-        { duration: 900, easing: "cubic-bezier(0.25, 1.15, 0.4, 1)" });
+        { duration: 500, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" });
     }
     function onWheel(e) {
       var now = performance.now();
