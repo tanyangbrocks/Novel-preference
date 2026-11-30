@@ -68,19 +68,7 @@ for name in ORDER:
         parts.append(f"# {title} {{#{cid}}}\n\n{body.rstrip()}\n\n")
         sidebar.append((f"{n}　{title}", cid, subs))
 
-# 每章結尾加「上一章｜下一章」按鈕（錨點跳轉，不換頁）
-chunks = parts[1:]
-for i, (label, cid, subs) in enumerate(sidebar):
-    nav = ["::: {.chapter-nav}"]
-    if i > 0:
-        pl, pc, _ = sidebar[i - 1]
-        nav.append(f"::: {{.nav-prev}}\n[← 上一章：{pl.replace('　', ' ')}](#{pc})\n:::")
-    if i < len(sidebar) - 1:
-        nl, nc, _ = sidebar[i + 1]
-        nav.append(f"::: {{.nav-next}}\n[下一章：{nl.replace('　', ' ')} →](#{nc})\n:::")
-    nav.append(":::")
-    chunks[i] = chunks[i].rstrip() + "\n\n" + "\n".join(nav) + "\n\n"
-open(os.path.join(REPORT, "main.qmd"), "w", encoding="utf-8", newline="\n").write(HEAD + "".join(chunks))
+open(os.path.join(REPORT, "main.qmd"), "w", encoding="utf-8", newline="\n").write("".join(parts))
 
 lines = []
 for label, cid, subs in sidebar:
@@ -104,7 +92,6 @@ website:
     style: docked
     search: false          # 內建搜尋在 file:// 無法使用，改用 reveal.html 內的離線搜尋
     collapse-level: 1
-    header: "譚揚勳（臺師大企管 117）"
     contents:
 {contents}
 

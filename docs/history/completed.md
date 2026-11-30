@@ -36,3 +36,4 @@ Auto-archived from 實作進度.md by docs/archive-done.ps1.
 | 報告結構調整 1、2、3 | `report/01–10`（本章結論）、`report/01-motivation.qmd`（相關研究、成功標準）、`docs/manual-todo.md`（R1） | 每章開頭加「本章結論」；第 1 章新增相關研究與背景（搜尋摘要，待核對）與成功標準表（門檻暫訂）；待人工清單加文獻核對項 |
 | C、D 二手數字核對與 Portfolio 評估 | `面向/D_商業環境/D_公開資料彙整_20261129.csv`（新增核對結果欄）、`面向/C_平台供給與制度/C_平台查核表_補充_海外_20261129.csv`、`docs/portfolio-style-review.md` | D：13 列已核對、5 列打不開（KADOKAWA 三列 403、文化部 2016 與 POPO PDF）；閱文非 IFRS 盈利改引新聞稿 8.585 億；鏡文學與 KadoKado 備註更正。C：海外 3 平台 36 列約 25 列一致、9 列更正（カクヨム提領 110 幣、營運公司降為資訊不足、Wattpad 改起價等）。Portfolio 主題與動畫評估（未套用） |
 | 奶油色主題與輕度動畫 | `report/custom.scss`、`report/reveal.html`、`report/_quarto.yml`、圖表腳本 | 套用 Portfolio 的奶油底與醒目色、圓角、上浮、進入畫面淡入（含減少動態與列印例外）；圖表底色改奶油色；補回 HTML 的 toc 設定；尚未實際預覽 |
+| 報告改為單頁連續捲動（左側目錄跳章） | `scripts/build_single_report.py`、`report/_quarto.yml`（改為 default 專案）、`scripts/render_report.ps1`（先合併、加 -NoClean） | 各章檔合併成 main.qmd，HTML 一頁連續捲動，左側目錄點擊跳章並隨捲動標示；DOCX、PDF 同為單檔；摘要與附錄小節不編號；三種輸出簡體字掃描 0 |

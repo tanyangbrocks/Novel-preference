@@ -60,6 +60,39 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   if (links.length) { window.addEventListener("scroll", update, { passive: true }); update(); }
 
+  // ---------- 2b. 側邊欄標題下方顯示作者 ----------
+  var stitle = document.querySelector("#quarto-sidebar .sidebar-title");
+  if (stitle && !document.querySelector(".rs-author")) {
+    stitle.insertAdjacentHTML("afterend", '<div class="rs-author">譚揚勳（臺師大企管 117）</div>');
+  }
+
+  // ---------- 2c. 固定在畫面底部的章節橫幅（上一章｜目前章節｜下一章，隨捲動更新） ----------
+  var chapters = Array.prototype.slice.call(root.querySelectorAll("section.level1[id]")).filter(function (s) { return /^ch(\d\d|A)$/.test(s.id); });
+  if (chapters.length) {
+    var label = {};
+    document.querySelectorAll("#quarto-sidebar .sidebar-item a[href*='#']").forEach(function (a) {
+      var id = (a.getAttribute("href").split("#")[1] || "");
+      if (/^ch(\d\d|A)$/.test(id)) { var t = a.querySelector(".menu-text"); label[id] = (t ? t.textContent : a.textContent).replace(/\s+/g, " ").trim(); }
+    });
+    var bar = document.createElement("nav");
+    bar.id = "chapter-bar"; bar.setAttribute("aria-label", "章節導覽");
+    bar.innerHTML = '<a class="cb-prev" href="#"></a><span class="cb-cur"></span><a class="cb-next" href="#"></a>';
+    document.body.appendChild(bar);
+    var cbPrev = bar.querySelector(".cb-prev"), cbNext = bar.querySelector(".cb-next"), cbCur = bar.querySelector(".cb-cur");
+    function updateBar() {
+      var idx = 0, y = window.scrollY + 140;
+      chapters.forEach(function (s, i) { if (s.getBoundingClientRect().top + window.scrollY <= y) idx = i; });
+      var cur = chapters[idx].id;
+      cbCur.textContent = label[cur] || "";
+      if (idx > 0) { var p = chapters[idx - 1].id; cbPrev.href = "#" + p; cbPrev.textContent = "← 上一章：" + (label[p] || ""); cbPrev.style.visibility = "visible"; }
+      else { cbPrev.style.visibility = "hidden"; }
+      if (idx < chapters.length - 1) { var n = chapters[idx + 1].id; cbNext.href = "#" + n; cbNext.textContent = "下一章：" + (label[n] || "") + " →"; cbNext.style.visibility = "visible"; }
+      else { cbNext.style.visibility = "hidden"; }
+    }
+    window.addEventListener("scroll", updateBar, { passive: true });
+    updateBar();
+  }
+
   // ---------- 3. 離線搜尋 ----------
   var menu = document.querySelector("#quarto-sidebar .sidebar-menu-container");
   if (!menu) return;

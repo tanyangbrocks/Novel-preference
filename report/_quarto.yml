@@ -11,7 +11,6 @@ website:
     style: docked
     search: false          # 內建搜尋在 file:// 無法使用，改用 reveal.html 內的離線搜尋
     collapse-level: 1
-    header: "譚揚勳（臺師大企管 117）"
     contents:
       - section: "摘要"
         href: index.html#ch00
