@@ -144,14 +144,12 @@ website:
         contents:
           - text: "8.1　證據對照表"
             href: index.html#ch08-s1
-          - text: "8.2　圖表索引"
+          - text: "8.2　細項問題之回答程度"
             href: index.html#ch08-s2
-          - text: "8.3　細項問題之回答程度"
+          - text: "8.3　資料缺口"
             href: index.html#ch08-s3
-          - text: "8.4　資料缺口"
+          - text: "8.4　小結"
             href: index.html#ch08-s4
-          - text: "8.5　小結"
-            href: index.html#ch08-s5
       - section: "9　建議與待驗證假說"
         href: index.html#ch09
         contents:
