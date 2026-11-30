@@ -73,7 +73,7 @@ p = (ggplot(df, aes("label", "value", fill="fill"))
      + coord_flip()
      + facet_wrap("~panel", scales="free", ncol=2)
      + scale_y_continuous(expand=(0, 0, 0.6, 0))
-     + labs(title="圖 1　讀者偏好、付費與態度", x="", y="%（2025 年未加權；括號為人數／分母）",
+     + labs(title="讀者偏好、付費與態度", x="", y="%（2025 年未加權；括號為人數／分母）",
             caption="資料：文策院 2025 年消費趨勢調查原始資料（本專案計算，未加權）；文策院 2022 年跨域閱聽調查報告第 15 頁。兩次調查不同母體，不可合併。" + chr(10) + "每個子圖的比例各有不同分母，不能跨子圖比較；「文學圖書」與「小說／網路小說」不等於臺灣原創網路小說。")
      + theme_report((13, 7.4))
      + theme(legend_position="none", plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))

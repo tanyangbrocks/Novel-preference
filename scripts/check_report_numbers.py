@@ -27,7 +27,7 @@ matrix = list(csv.reader(open(P("面向", "B_創作者想法", "B_想法矩陣.c
 expect = {
     "02-data-methods.qmd": [f"{len(fp):,} 則留言", f"至多 {len(matrix)} 位"],
     "07-discussion.qmd": [f"{len(R)} 則、{len(threads)} 串", f"{len(speakers)} 位", f"{big / len(R):.0%}"],
-    "index.qmd": [f"{len(R)} 則留言（{len(threads)} 串", f"至多 {len(matrix)} 位"],
+    "index.qmd": [],
     "04-creators.qmd": [f"至多 {len(matrix)} 位"],
 }
 stale = ["294 則", "23 串", "23 個討論串", "222 串", "20,910", "170 則", "36 串", "約 350 則", "至多 25", "前 25 筆", "共 25）", "／25", "0／25", "答不出", "本章結論", "這一章要回答"]

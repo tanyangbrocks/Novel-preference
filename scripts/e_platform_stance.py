@@ -63,7 +63,7 @@ d["類"] = pd.Categorical(d["類"], categories=list(d["類"])[::-1], ordered=Tru
 d["標"] = d.apply(lambda r: f"{r['則']} 則（{r['則'] / len(CODES):.0%}）", axis=1)
 p = (ggplot(d, aes("類", "則", fill="fill")) + geom_col(width=0.7) + scale_fill_identity() + geom_text(aes(label="標"), ha="left", nudge_y=0.8, size=9)
      + coord_flip() + scale_y_continuous(expand=(0, 0, 0.2, 0))
-     + labs(title=f"圖 12　PTT 討論對「臺灣平台」的態度（提到平台的 {len(CODES)} 則；AI 判讀）", x="", y="留言數",
+     + labs(title=f"PTT 討論對「臺灣平台」的態度（提到平台的 {len(CODES)} 則；AI 判讀）", x="", y="留言數",
             caption=f"橘色為「期待或支持」，藍色為對「缺平台」前提的其他看法。表態的 S1–S3 共 {opin} 則，其中 S1 占 {cnt['S1'] / opin:.0%}。" + chr(10) + "單一判讀者（AI），未經第二人核對；PTT 留言者不等於創作者；同一討論串的留言不獨立。")
      + theme_report((10, 4.4)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p.save(P("report", "figures", "fig12_stance.png"), dpi=160, verbose=False)

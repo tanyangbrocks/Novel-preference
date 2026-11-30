@@ -66,7 +66,7 @@ d2["主題"] = pd.Categorical(d2["主題"], categories=list(d2["主題"])[::-1],
 p2 = (ggplot(d2, aes("主題", "筆數", fill="fill")) + geom_col(width=0.7) + scale_fill_identity()
       + geom_text(aes(label="標"), ha="left", nudge_y=0.3, size=9)
       + coord_flip() + scale_y_continuous(expand=(0, 0, 0.12, 0))
-      + labs(title=f"圖 2　創作者公開說法談到哪些主題（至多 {len(M)} 筆；研究者初判）", x="", y="談到該主題的筆數",
+      + labs(title=f"創作者公開說法談到哪些主題（至多 {len(M)} 筆；研究者初判）", x="", y="談到該主題的筆數",
              caption="最下方是研究的核心問題：沒有任何一筆明確談「臺灣缺乏本土平台」（0 筆，故沒有長條）。" + NL_ + "來源：網頁 8、PTT 4、Dcard 10、作者自述文 4、媒體專訪 1、巴哈置頂串 2；跨來源可能重複；每筆可談多個主題。" + NL_ + "公開說法偏向談盜文與稿酬，不代表全體創作者；逐筆主題勾選見資料檔 B_想法矩陣.csv。")
       + theme_report((9.5, 5)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p2.save(P("report", "figures", "fig2_creators.png"), dpi=160, verbose=False)
@@ -92,7 +92,7 @@ d3["state"] = pd.Categorical(d3["state"], categories=list(COL), ordered=True)
 p3 = (ggplot(d3, aes("platform", "item", fill="state"))
       + geom_tile(color="#CFCFCF", size=0.5)
       + scale_fill_manual(values=COL)
-      + labs(title="圖 3　平台功能與制度（四態；官方公開頁面，2026-11-29 至 30 查核）", x="", y="",
+      + labs(title="平台功能與制度（四態；官方公開頁面，2026-11-29 至 30 查核）", x="", y="",
              caption="灰＝資訊不足（含被 403、維護、亂碼擋住，不等於未提供）。白＝該平台未查此項。" + NL_ + "POPO 官網維護中；海外平台說明多為工具摘要，待人工核對。")
       + theme_report((12.5, 8.2))
       + theme(axis_text_x=element_text(size=9, ha="right", rotation=30),
@@ -134,7 +134,7 @@ ax.text(0.2, 0.2,
         "鏡文學＝鏡文學股份（10 億、2017）與精鏡傳媒（16 億、2016）；POPO＝城邦文化（8.55 億、1996；旗下城邦原創運營，使用者提供，未用官方頁面驗證）。\n"
         "四家公司均不在上市、公開發行、上櫃、興櫃名單；POPO 母集團 TOM 2025 年報：臺灣出版集團營收 7.15 億港元（含全部出版業務）；可比公司：閱文集團 FY2025 收入約 73.7 億人民幣（一手，新聞稿）。",
         fontsize=8, va="bottom")
-ax.text(6, 6.85, "圖 4　商業關係圖（角色與金流；比例與金額多未公開）", ha="center", fontsize=12)
+ax.text(6, 6.85, "商業關係圖（角色與金流；比例與金額多未公開）", ha="center", fontsize=12)
 fig.savefig(P("report", "figures", "fig4_business.png"), dpi=160, facecolor="white")
 plt.close(fig)
 
@@ -157,7 +157,7 @@ p5 = (ggplot(d5, aes("label", "value"))
       + coord_flip()
       + facet_wrap("~panel", scales="free", ncol=2)
       + scale_y_continuous(expand=(0, 0, 0.15, 0))
-      + labs(title=f"圖 6　PTT 討論主題與原因類別（AI 初分，嚴格相關 {len(fp)} 則；待研究者核對）", x="", y="則數",
+      + labs(title=f"PTT 討論主題與原因類別（AI 初分，嚴格相關 {len(fp)} 則；待研究者核對）", x="", y="則數",
              caption="限制：關鍵字規則初分，引述未去除；僅 PTT；最大討論串占 31%；相關留言多集中在 2020–2022 年。")
       + theme_report((12, 5.4))
       + theme(plot_caption=element_text(size=8, ha="left", margin={"t": 10})))

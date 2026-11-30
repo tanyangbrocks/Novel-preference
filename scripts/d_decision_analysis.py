@@ -111,7 +111,7 @@ p = (ggplot(dd, aes("取得比例", "年淨額", color="需求情境")) + geom_l
      + geom_hline(yintercept=0, color="#555555", linetype="dashed")
      + scale_color_manual(values=[GRAY, MAIN, ACCENT]) + scale_x_continuous(limits=(0, 20), breaks=range(0, 21, 5))
      + scale_y_continuous(limits=(-600, 1200))
-     + labs(title="圖 13　損益兩平：新平台需要取得多少網路小說消費", x="取得 SAM 的比例（%）", y="平台年淨額（萬元新臺幣）",
+     + labs(title="損益兩平：新平台需要取得多少網路小說消費", x="取得 SAM 的比例（%）", y="平台年淨額（萬元新臺幣）",
             caption=f"平台收入＝SAM × 取得比例 × 抽成 30%；固定成本以基準 {COSTS['基準']/1e4:,.0f} 萬元／年計。中需求情境約需取得 SAM 的 {be_mid:.1f}% 才損益兩平。" + chr(10) + "抽成來自 KadoKado 與 Penana 的作者分成；成本與取得比例是假設，需求情境來自第 6 章推估。")
      + theme_report((9.5, 5)) + theme(legend_position="bottom", plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p.save(P("report", "figures", "fig13_breakeven.png"), dpi=160, verbose=False)
