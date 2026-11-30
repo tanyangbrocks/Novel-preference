@@ -132,8 +132,10 @@ website:
             href: index.html#ch08-s1
           - text: "8.2　整合後的觀察"
             href: index.html#ch08-s2
-          - text: "8.3　缺口清單"
+          - text: "8.3　細項問題答到了哪一層"
             href: index.html#ch08-s3
+          - text: "8.4　缺口清單"
+            href: index.html#ch08-s4
       - section: "9　建議與待驗證假說"
         href: index.html#ch09
         contents:
