@@ -6,3 +6,4 @@
 2024 年臺灣文化內容產業調查報告（圖書、雜誌、漫畫、原創圖像）,文化部,https://stat.moc.gov.tw/Research_Download.aspx?idno=1190,2024,,2026-11-30,pdf,圖書出版業者問卷,約 186–249（各表不同）,收入結構、電子書占比、業者規模,業者問卷；百分比為家數或收入占比,,政府公開報告,data_raw/moc/2024文化內容產業調查_圖書雜誌漫畫原創圖像.pdf,已讀（圖片讀表）
 TOM 集團 2025 年報,TOM 集團有限公司,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0401/2026040101908.pdf,2025,2026-04-01,2026-11-30,pdf,集團財務,,出版集團總營收與分部利潤,,,港交所公開文件,,已讀（pdftotext 全文）
 jieba dict.txt.big,jieba（fxsjy）,https://github.com/fxsjy/jieba/tree/master/extra_dict,,,2026-11-30,txt,斷詞詞典,,詞、詞頻、詞性,,,MIT（jieba 專案）,data_raw/jieba/dict.txt.big,已下載、格式檢查通過
+內政部戶籍人口統計（2025 年 12 月底）,內政部（經媒體轉述）,https://udn.com/news/story/7266/9254576,2025,2026-01-09,2026-11-30,網頁（新聞）,臺灣人口,"總人口 23,299,132；15–64 歲 15,944,087",年齡別人口,戶籍口徑（常住人口口徑不同）,,官方統計經媒體轉述，未開官方原頁,,已讀（二手轉述，多家媒體一致）

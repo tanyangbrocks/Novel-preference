@@ -50,10 +50,12 @@ website:
             href: index.html#ch02-s1
           - text: "2.2　方法"
             href: index.html#ch02-s2
-          - text: "2.3　資料取得限制"
+          - text: "2.3　自建指標與推估"
             href: index.html#ch02-s3
-          - text: "2.4　小結"
+          - text: "2.4　資料取得限制"
             href: index.html#ch02-s4
+          - text: "2.5　小結"
+            href: index.html#ch02-s5
       - section: "3　讀者偏好與消費"
         href: index.html#ch03
         contents:
@@ -63,10 +65,12 @@ website:
             href: index.html#ch03-s2
           - text: "3.3　2022 年調查結果"
             href: index.html#ch03-s3
-          - text: "3.4　決策意涵與限制"
+          - text: "3.4　網路小說的操作型定義"
             href: index.html#ch03-s4
-          - text: "3.5　小結"
+          - text: "3.5　決策意涵與限制"
             href: index.html#ch03-s5
+          - text: "3.6　小結"
+            href: index.html#ch03-s6
       - section: "4　創作者想法"
         href: index.html#ch04
         contents:
@@ -106,12 +110,14 @@ website:
             href: index.html#ch06-s2
           - text: "6.3　市場規模"
             href: index.html#ch06-s3
-          - text: "6.4　分潤與誘因"
+          - text: "6.4　市場規模推估"
             href: index.html#ch06-s4
-          - text: "6.5　決策意涵與限制"
+          - text: "6.5　分潤與誘因"
             href: index.html#ch06-s5
-          - text: "6.6　小結"
+          - text: "6.6　決策意涵與限制"
             href: index.html#ch06-s6
+          - text: "6.7　小結"
+            href: index.html#ch06-s7
       - section: "7　網路討論"
         href: index.html#ch07
         contents:
@@ -129,12 +135,14 @@ website:
             href: index.html#ch07-s6
           - text: "7.7　新建臺灣平台之討論"
             href: index.html#ch07-s7
-          - text: "7.8　與創作者說法的對照"
+          - text: "7.8　對臺灣平台的態度"
             href: index.html#ch07-s8
-          - text: "7.9　限制"
+          - text: "7.9　與創作者說法的對照"
             href: index.html#ch07-s9
-          - text: "7.10　小結"
+          - text: "7.10　限制"
             href: index.html#ch07-s10
+          - text: "7.11　小結"
+            href: index.html#ch07-s11
       - section: "8　證據對照與整合"
         href: index.html#ch08
         contents:
@@ -155,12 +163,16 @@ website:
             href: index.html#ch09-s2
           - text: "9.3　機會：待驗證假說"
             href: index.html#ch09-s3
-          - text: "9.4　建議的做法"
+          - text: "9.4　資訊不透明作為進入障礙"
             href: index.html#ch09-s4
-          - text: "9.5　建議的適用限制"
+          - text: "9.5　正反證據的對照"
             href: index.html#ch09-s5
-          - text: "9.6　小結"
+          - text: "9.6　建議的做法"
             href: index.html#ch09-s6
+          - text: "9.7　建議的適用限制"
+            href: index.html#ch09-s7
+          - text: "9.8　小結"
+            href: index.html#ch09-s8
       - section: "10　限制與後續"
         href: index.html#ch10
         contents:
