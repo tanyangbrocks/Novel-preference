@@ -19,7 +19,7 @@
 | 面向成果 | `面向/A…E/`（進 git） | 各面向的整理表、彙整與進度說明；**報告引用的主要來源** |
 | 來源與日誌 | `sources/source_register.csv`、`sources/collection_log.csv`、`sources/leads.md`、`data_raw/manifest.csv` | 資料集登錄、每次蒐集的日誌（做了什麼、回答與沒回答什麼）、檔案清單 |
 | 腳本 | `scripts/` | 可重現的程式（見第四節） |
-| 圖 | `report/figures/fig1–fig8_*.png`（強制加入 git） | 圖 1–8（圖 4 為流程圖）；證據對照表在第 8 章以表格呈現，沒有圖號 |
+| 圖 | `report/figures/fig1_readers.png`、`fig2_creators.png`、`fig3_platforms.png`、`fig4_business.png`、`fig5_trend.png`、`fig6_discussion.png`、`fig7_wordfreq.png`、`fig8_keyness.png`（強制加入 git） | 圖 1–8（圖 4 為流程圖）；證據對照表在第 8 章以表格呈現，沒有圖號 |
 | 報告原稿 | `report/index.qmd`、`01-motivation.qmd`、`02-data-methods.qmd`、`03-readers.qmd`、`04-creators.qmd`、`05-platforms.qmd`、`06-business.qmd`、`07-discussion.qmd`、`08-integration.qmd`、`09-recommendation.qmd`、`10-limits.qmd`、`appendix.qmd`；網頁圖示 `favicon.png`（來自使用者的 orange-sheep）；設定 `_quarto.yml`、`_language-zh-Hant.yml`、`typst-header.typ`；外觀 `custom.scss`（奶油色主題）、`reveal.html`（輕度動畫腳本） | Quarto 初稿；數字以各面向成果為準 |
 | 待人工清單 | `docs/manual-todo.md`（舊的 `面向/B_創作者想法/B_待人工開啟清單.md` 只剩指標） | 所有需要使用者開啟、貼內容或判斷的項目（B、C、D、E、A） |
 | 計畫文件 | `docs/plan-research-flow.md`、`docs/plan-quarto-report.md`、`docs/plan-platforms-check.md`、`docs/plan-risk-checks.md`、`docs/report-structure-review.md`（報告結構與常見寫法對照）、`docs/portfolio-style-review.md`（Portfolio 主題與動畫的評估，未套用）；`docs/archive-done.ps1`（進度表歸檔） | 研究流程、報告大綱、平台查核計畫、風險與補查結果 |
