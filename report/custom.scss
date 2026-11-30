@@ -189,3 +189,11 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 #quarto-document-content table, #quarto-document-content .callout, #quarto-document-content figure,
 #quarto-document-content .cell-output-display, #quarto-document-content .quarto-figure { margin-top: 1.2rem; margin-bottom: 1.2rem; }
 #quarto-document-content table { line-height: 1.6; }
+
+// 章與章之間的分隔線（各章 section.level1，第一章除外）
+#quarto-document-content section.level1 + section.level1 {
+  border-top: 1px solid #CBBE8F;
+  margin-top: 3.5rem;
+  padding-top: 2.2rem;
+}
+#quarto-document-content section.level1 + section.level1 > h1 { margin-top: 0; }
