@@ -244,6 +244,47 @@ document.addEventListener("DOMContentLoaded", function () {
     paint();
   })();
 
+  // ---------- 2e. 過頂／過底回彈（試用版；參考 Portfolio 的 overscroll-bounce，不使用 Lenis） ----------
+  // 只在滑鼠滾輪滑到頁面最頂或最底、還繼續往同方向滑時，把內容容器拉開一小段（有阻力），停下後彈回。
+  // 固定的底部橫幅與收合按鈕不受影響；兩側欄有自己的捲動區，不觸發。開「減少動態效果」時不啟用。
+  // 想關掉：在瀏覽器主控台執行 localStorage.setItem("rs-bounce","0") 後重新整理。
+  (function () {
+    var off = false;
+    try { off = window.localStorage.getItem("rs-bounce") === "0"; } catch (e) {}
+    var wrap = document.querySelector("#quarto-content");
+    if (reduce || off || !wrap || !wrap.animate) return;
+    var MAX_PULL = 80, RESISTANCE = 0.4, WHEEL_IDLE_MS = 75, MAX_HOLD_MS = 400, COOLDOWN_MS = 800, TOL = 2, DEAD_ZONE = 10;
+    var pull = 0, pullStart = 0, suppressUntil = 0, idle = null, shown = 0;
+    function atTop() { return window.scrollY <= TOL; }
+    function atBottom() { return window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - TOL; }
+    function visual(raw) { var s = raw < 0 ? -1 : 1; return s * Math.max(0, Math.abs(raw) - DEAD_ZONE); }
+    function setY(v) { shown = v; wrap.style.transform = v ? "translateY(" + v + "px)" : ""; }
+    function release() {
+      var from = shown;
+      pull = 0; pullStart = 0; clearTimeout(idle);
+      setY(0);
+      if (!from) return;
+      wrap.animate([{ transform: "translateY(" + from + "px)" }, { transform: "translateY(0px)" }],
+        { duration: 500, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" });
+    }
+    function onWheel(e) {
+      var now = performance.now();
+      if (now < suppressUntil) return;
+      // 在側欄、目錄、搜尋結果上滾動時，不處理（它們有自己的捲動區）
+      if (e.target && e.target.closest && e.target.closest("#quarto-sidebar, #quarto-margin-sidebar, #rsearch-results")) return;
+      var down = e.deltaY < 0 && atTop();   // 往上滑、已在最頂：把內容往下拉
+      var up = e.deltaY > 0 && atBottom();  // 往下滑、已在最底：把內容往上拉
+      if (!down && !up) return;
+      e.preventDefault();
+      if (pullStart === 0) pullStart = now;
+      pull = Math.max(-MAX_PULL, Math.min(MAX_PULL, pull - e.deltaY * RESISTANCE));
+      setY(visual(pull));
+      if (now - pullStart > MAX_HOLD_MS) { suppressUntil = now + COOLDOWN_MS; release(); }
+      else { clearTimeout(idle); idle = setTimeout(release, WHEEL_IDLE_MS); }
+    }
+    window.addEventListener("wheel", onWheel, { passive: false });
+  })();
+
   // ---------- 3. 離線搜尋 ----------
   var menu = document.querySelector("#quarto-sidebar .sidebar-menu-container");
   if (!menu) return;
