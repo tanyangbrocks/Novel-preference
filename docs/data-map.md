@@ -58,6 +58,7 @@
 | `scripts/check_simplified.py` | 掃專案與輸出的簡體字，要求總計 0 |
 | `scripts/fig_style.py` | 圖 1、2、3、5 共用的 plotnine（ggplot2 語法）樣式：白底、theme_classic、主色深藍；需 `pip install plotnine`（0.15.9）；圖 4 仍用 matplotlib 畫方塊流程圖 |
 | `docs/heading-review.md` | 報告小標題檢視：過於白話的標題與建議改法（待使用者確認後才改報告） |
+| `docs/course-notes.md` | 課堂內容紀錄（syllabus、各週單元、與專案的對應、閱讀完成度；新課程內容出現時更新） |
 | `scripts/check_report_numbers.py` | 核對報告關鍵數字（嚴格相關、串數、發言者、最大串占比、創作者人數、PTT 總則數）與資料檔一致，並找已知過時字串 |
 | `scripts/check_ai_patterns.py` | 掃 report/*.qmd 的 AI 寫作痕跡用語與句型（清單與處理紀錄見 `docs/ai-writing-patterns.md`），只提示、不改檔 |
 | `scripts/check_manual_todo.py` | 檢查待人工清單格式、列出待處理數量，並掃蒐集日誌提醒尚未登錄到清單的被擋項目 |
