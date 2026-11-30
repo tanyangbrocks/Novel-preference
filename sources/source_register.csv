@@ -5,3 +5,4 @@
 維基百科「TOM集團」,維基百科,https://zh.wikipedia.org/zh-tw/TOM%E9%9B%86%E5%9C%98,,,2026-11-30,網頁,公司關係（二手）,,TOM 集團 2001 年底收購城邦文化；主要資產列城邦媒體控股集團；母公司長江和記實業,,,CC BY-SA,,已讀（二手，未核對官方年報）
 2024 年臺灣文化內容產業調查報告（圖書、雜誌、漫畫、原創圖像）,文化部,https://stat.moc.gov.tw/Research_Download.aspx?idno=1190,2024,,2026-11-30,pdf,圖書出版業者問卷,約 186–249（各表不同）,收入結構、電子書占比、業者規模,業者問卷；百分比為家數或收入占比,,政府公開報告,data_raw/moc/2024文化內容產業調查_圖書雜誌漫畫原創圖像.pdf,已讀（圖片讀表）
 TOM 集團 2025 年報,TOM 集團有限公司,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0401/2026040101908.pdf,2025,2026-04-01,2026-11-30,pdf,集團財務,,出版集團總營收與分部利潤,,,港交所公開文件,,已讀（pdftotext 全文）
+jieba dict.txt.big,jieba（fxsjy）,https://github.com/fxsjy/jieba/tree/master/extra_dict,,,2026-11-30,txt,斷詞詞典,,詞、詞頻、詞性,,,MIT（jieba 專案）,data_raw/jieba/dict.txt.big,已下載、格式檢查通過

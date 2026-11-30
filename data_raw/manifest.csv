@@ -10,3 +10,4 @@ data_raw/ptt/search_hits.csv,https://www.ptt.cc,2026-11-30,1169,,PTT 標題搜�
 人工核對資料/經營篇～台灣的網路讀者都跑去哪了？ - hermis的創作 - 巴哈姆特.html,（使用者另存，本機）,2026-11-30,188671,37d34bf984edc282ed5864dda9ec5955941f9b1d47cc1221edfe9a2abd3aef26,使用者提供存檔：巴哈 hermis 經營篇；本機檔，未複製進 data_raw
 data_raw/ptt/articles/,https://www.ptt.cc,2026-11-30,1169,,PTT 原始文章 JSON（帳號為假名；不進 git）
 data_raw/moc/2024文化內容產業調查_圖書雜誌漫畫原創圖像.pdf,https://stat.moc.gov.tw/Research_Download.aspx?idno=1190,2026-11-30,3599955,757a7e6de5b85ccabc800605e82ee0317354bdc69d797f1808d31517fa73d90a,文化部 2024 臺灣文化內容產業調查報告（圖書、雜誌、漫畫、原創圖像）；使用者下載；文字層無法解析，用圖片讀表 3、10、11 與圖 12
+data_raw/jieba/dict.txt.big,https://raw.githubusercontent.com/fxsjy/jieba/master/extra_dict/dict.txt.big,2026-11-30,8583143,b16011275c42955ccd81fc1adecc93a59dbb7926af69d93fc95d4943d40f6aad,jieba 官方繁體詞典（dict.txt.big，約 58 萬詞）；使用者 2026-11-30 同意下載；用於 E 面向斷詞；不進 git
