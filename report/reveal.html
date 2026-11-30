@@ -14,7 +14,6 @@ document.addEventListener("DOMContentLoaded", function () {
     var p = el.parentElement;
     return !(p && p.closest(".callout, table, figure, .quarto-figure, ul, ol, blockquote, pre"));
   });
-  targets.forEach(function (el) { if (el.matches("figure, .quarto-figure")) el.classList.add("lift"); });
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce && "IntersectionObserver" in window) {
     document.documentElement.classList.add("js-reveal-ready");

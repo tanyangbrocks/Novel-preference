@@ -23,6 +23,7 @@ body { background: #FBF3DC; }
 .sidebar-navigation .sidebar-item a.in-view { color: #7E6725; font-weight: 600; }
 #TOC { max-height: calc(100vh - 4.8rem); overflow-y: auto; padding-left: 1rem; padding-right: 0.5rem; }
 #TOC > h2 { padding-left: calc(0.6rem + 1px); }
+#quarto-sidebar .sidebar-menu-container { padding-top: 0.2rem; }
 h1, h2, h3, .title { color: #7E6725; }
 a { text-underline-offset: 2px; }
 .text-muted, .quarto-title-meta, .figure-caption, figcaption, .caption, .subtitle { color: #5f5638 !important; }
@@ -35,11 +36,11 @@ a { text-underline-offset: 2px; }
 #TOC ul ul { margin-bottom: 0.4rem; }
 
 // 左側離線搜尋框與結果清單
-#rsearch { position: relative; margin: 0.5rem 0 1rem; }
+#rsearch { position: relative; margin: 0.3rem 0 0.1rem; }
 // 搜尋框：比照 Google 搜尋框的比例（細邊框、全圓角膠囊、約 40px 高、左側放大鏡圖示）
-#rsearch input { width: 100%; height: 2.5rem; padding: 0 1rem 0 2.6rem; font-size: 0.95rem; border: 1px solid #E3D7B5; border-radius: 1.5rem; background-color: #FBF3DC; color: #1f1c14;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%237E6725' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><line x1='16.5' y1='16.5' x2='21' y2='21'/></svg>");
-  background-repeat: no-repeat; background-position: 0.9rem center; transition: box-shadow 0.15s ease, border-color 0.15s ease; }
+#rsearch input { width: 100%; height: 2rem; padding: 0 0.9rem 0 2.2rem; font-size: 0.85rem; border: 1px solid #E3D7B5; border-radius: 1.5rem; background-color: #FBF3DC; color: #1f1c14;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%237E6725' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><line x1='16.5' y1='16.5' x2='21' y2='21'/></svg>");
+  background-repeat: no-repeat; background-position: 0.75rem center; transition: box-shadow 0.15s ease, border-color 0.15s ease; }
 #rsearch input::placeholder { color: #8a7d57; }
 #rsearch input:hover { box-shadow: 0 1px 6px rgba(80, 62, 18, 0.22); border-color: transparent; }
 #rsearch input:focus { outline: none; border-color: transparent; box-shadow: 0 1px 8px rgba(80, 62, 18, 0.3); }
@@ -106,10 +107,8 @@ table { border-radius: 0.625rem; }
 .table > :not(caption) > * > * { background-color: transparent; }
 table thead th { border-bottom: 2px solid #7E6725; color: #1f1c14; }
 
-// 圖片：圓角；滑過時輕度上浮
+// 圖片：圓角（滑過不浮起）
 figure img, .quarto-figure img { border-radius: 0.625rem; }
-.lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-.lift:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(80, 62, 18, 0.18); }
 
 // 進入畫面淡入：只有 JavaScript 啟動後才隱藏，避免腳本失敗時內容消失
 .js-reveal-ready .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.4s ease, transform 0.4s ease; }
@@ -118,11 +117,9 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 // 尊重「減少動態效果」設定，並且列印與 PDF 一律不套用動畫
 @media (prefers-reduced-motion: reduce) {
   .js-reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
-  .lift, .lift:hover { transition: none; transform: none; box-shadow: none; }
 }
 @media print {
   .js-reveal-ready .reveal { opacity: 1 !important; transform: none !important; }
-  .lift:hover { transform: none; box-shadow: none; }
 }
 
 // 左右側欄收合：收合時隱藏側欄並把空間還給中間內文（只在寬螢幕；窄螢幕由 Quarto 自己處理）
@@ -136,7 +133,7 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 // 為按鈕預留空間，避免蓋住側欄的標題與目錄標題
 @media (min-width: 992px) {
   #quarto-sidebar .sidebar-header, #quarto-sidebar .sidebar-title { padding-top: 0.3rem; }
-  #quarto-sidebar .sidebar-header { margin-top: 2.6rem; }
+  #quarto-sidebar .sidebar-header { margin-top: 4.7rem; }
   #TOC { margin-top: 2.6rem; }
 }
 @media (max-width: 991.98px) { .rs-toggle { display: none; } }
