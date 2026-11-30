@@ -79,7 +79,14 @@ document.addEventListener("DOMContentLoaded", function () {
     bar.innerHTML = '<a class="cb-prev" href="#"></a><span class="cb-cur"></span><a class="cb-next" href="#"></a>';
     document.body.appendChild(bar);
     var cbPrev = bar.querySelector(".cb-prev"), cbNext = bar.querySelector(".cb-next"), cbCur = bar.querySelector(".cb-cur");
+    function placeBar() {
+      var m = root.getBoundingClientRect();
+      bar.style.left = Math.max(0, m.left) + "px";
+      bar.style.width = Math.min(m.width, window.innerWidth - Math.max(0, m.left)) + "px";
+    }
+    window.addEventListener("resize", placeBar);
     function updateBar() {
+      placeBar();
       var idx = 0, y = window.scrollY + 140;
       chapters.forEach(function (s, i) { if (s.getBoundingClientRect().top + window.scrollY <= y) idx = i; });
       var cur = chapters[idx].id;
