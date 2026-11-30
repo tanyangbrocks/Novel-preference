@@ -105,7 +105,7 @@ format:
     theme: [cosmo, custom.scss]
     toc: true
     toc-depth: 2
-    toc-title: "本頁目錄"
+    toc-title: "本章小節"
     toc-expand: true
     include-in-header: reveal.html
     smooth-scroll: true
