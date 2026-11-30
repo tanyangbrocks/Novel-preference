@@ -83,6 +83,15 @@ html { scrollbar-color: #C9B77F #FBF3DC; }
 ::-webkit-scrollbar-thumb:hover { background: #7E6725; background-clip: padding-box; }
 ::-webkit-scrollbar-button { display: none; }
 
+
+// 右側「本頁目錄」的目前位置標示：改用 reveal.html 自己追蹤的 .in-view（Quarto 內建的 .active 一律不顯示）
+#TOC a.active:not(.in-view) { border-left-color: #E3D7B5 !important; color: inherit !important; font-weight: inherit; }
+#TOC a.in-view { border-left: 2px solid #7E6725 !important; color: #7E6725 !important; font-weight: 600; }
+#TOC a.in-chapter { color: #7E6725 !important; }
+#TOC a:focus:not(:focus-visible) { outline: none; }
+#TOC a:focus-visible { outline: 2px solid #7E6725; outline-offset: 1px; }
+#quarto-sidebar a:focus:not(:focus-visible) { outline: none; }
+
 // 左右兩側欄滑到底後，不要再把滾動帶到中間的內文（捲動鏈）
 #quarto-sidebar, #quarto-sidebar .sidebar-menu-container, #quarto-margin-sidebar, #TOC { overscroll-behavior: contain; }
 

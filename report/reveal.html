@@ -60,6 +60,33 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   if (links.length) { window.addEventListener("scroll", update, { passive: true }); update(); }
 
+  // ---------- 2a. 右側「本頁目錄」：自己追蹤目前位置（Quarto 內建的標示在這個單頁版面不會可靠地跟著捲動） ----------
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll("#TOC a[data-scroll-target]"));
+  var tocBox = document.getElementById("TOC");
+  if (tocLinks.length && tocBox) {
+    var tocItems = tocLinks.map(function (a) {
+      var id = (a.getAttribute("data-scroll-target") || "").replace(/^#/, "");
+      try { id = decodeURIComponent(id); } catch (e) {}
+      return { a: a, el: document.getElementById(id), sub: !!a.parentElement.parentElement.closest("li") };
+    }).filter(function (x) { return x.el; });
+    var updateToc = function () {
+      var y = window.scrollY + 140, cur = -1;
+      tocItems.forEach(function (x, i) { if (x.el.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+      tocLinks.forEach(function (a) { a.classList.remove("in-view"); a.classList.remove("in-chapter"); });
+      if (cur < 0) return;
+      tocItems[cur].a.classList.add("in-view");
+      // 小節在畫面內時，所屬章（最上層項目）也標示
+      if (tocItems[cur].sub) {
+        for (var j = cur; j >= 0; j--) { if (!tocItems[j].sub) { tocItems[j].a.classList.add("in-chapter"); break; } }
+      }
+      // 讓目前項目留在目錄可視範圍內
+      var r = tocItems[cur].a.getBoundingClientRect(), b = tocBox.getBoundingClientRect();
+      if (r.top < b.top + 40 || r.bottom > b.bottom - 20) tocBox.scrollTop += r.top - (b.top + b.height / 2);
+    };
+    window.addEventListener("scroll", updateToc, { passive: true });
+    updateToc();
+  }
+
   // ---------- 2b. 側邊欄標題下方顯示作者 ----------
   var stitle = document.querySelector("#quarto-sidebar .sidebar-title");
   if (stitle && !document.querySelector(".rs-author")) {
