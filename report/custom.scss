@@ -157,3 +157,10 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 .rs-slide-left { transform: translateX(-105%) !important; opacity: 0; }
 .rs-slide-right { transform: translateX(105%) !important; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { #quarto-sidebar, #quarto-margin-sidebar { transition: none; } }
+
+// 右側「本章小節」換章時的淡入：往下捲向上淡入、往回捲向下淡入
+@keyframes toc-enter-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes toc-enter-down { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+#TOC li.toc-enter-up { animation: toc-enter-up 0.4s ease both; }
+#TOC li.toc-enter-down { animation: toc-enter-down 0.4s ease both; }
+@media (prefers-reduced-motion: reduce) { #TOC li.toc-enter-up, #TOC li.toc-enter-down { animation: none; } }

@@ -73,9 +73,16 @@ document.addEventListener("DOMContentLoaded", function () {
     var shownLi = null;
     function showChapterOnly(li) {
       if (li === shownLi) return;
-      topLis.forEach(function (x) { x.style.display = (x === li) ? "" : "none"; });
+      var prevIdx = shownLi ? topLis.indexOf(shownLi) : -1, idx = topLis.indexOf(li);
+      topLis.forEach(function (x) { x.style.display = (x === li) ? "" : "none"; x.classList.remove("toc-enter-up", "toc-enter-down"); });
       shownLi = li;
       tocBox.scrollTop = 0;
+      // 往下捲到新章：新小節向上淡入；往回捲到前一章：向下淡入（初次載入與「減少動態效果」不播放）
+      if (prevIdx >= 0 && !reduce) {
+        void li.offsetWidth;
+        li.classList.add(idx > prevIdx ? "toc-enter-up" : "toc-enter-down");
+        setTimeout(function () { li.classList.remove("toc-enter-up", "toc-enter-down"); }, 450);
+      }
     }
     var updateToc = function () {
       var y = window.scrollY + 140, cur = -1;
