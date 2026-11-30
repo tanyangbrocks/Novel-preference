@@ -42,7 +42,7 @@ Claude 會改述、去識別後登錄進對應資料檔，並更新資料地圖�
 ## 四、D 商業環境（第 6 章）
 | # | 連結 | 為什麼需要你 | 你要做什麼 | 優先度 | 狀態 |
 |---|---|---|---|---|---|
-| D1 | https://stat.moc.gov.tw/Research_Download.aspx?idno=1190 （文化部 2024 文化內容產業調查報告 PDF；看第一章表 3、10、11） | PDF 程式無法解析；是臺灣市場規模唯一可能的官方來源 | 下載後貼表 3、10、11 的數字（臺灣圖書與電子書營業額） | 高 | 待處理 |
+| D1 | https://stat.moc.gov.tw/Research_Download.aspx?idno=1190 （文化部 2024 文化內容產業調查報告 PDF；看第一章表 3、10、11） | PDF 程式無法解析；是臺灣市場規模唯一可能的官方來源 | 下載後貼表 3、10、11 的數字（臺灣圖書與電子書營業額） | 高 | 已完成（2026-11-30，使用者下載；表 3、10、11 只有百分比，沒有絕對營業額） |
 | D2 | https://group.kadokawa.co.jp/global/ir/media-download/1070/316ac10a2eba9198/PDF/ （KADOKAWA FY2025 Q4 決算簡報，44 頁日文） | PDF 無法解析；現有數字是二手 | 貼出版・IP 事業與電子書相關頁 | 中 | 待處理 |
 | D3 | https://static.popo.tw/popo/about/POPO-Article-GuideLine.pdf （POPO 作家導覽，確認 70/30 與年份） | PDF 超時；現在只有搜尋摘要 | 貼分潤與服務費段落 | 高 | 待處理 |
 | D4 | **（2026-11-30 已核對 13 列，剩 5 列打不開：KADOKAWA 營收三列 gamebiz 403、文化部 2016 PDF、POPO PDF）** 原核對清單：https://www.bjnews.com.cn/detail/1792119684129638.html （音數協 574.72 億）、https://paper.people.com.cn/rmrb/pad/content/202604/14/content_30150931.html （社科院 502.1 億等）、https://current.ndl.go.jp/car/270088 （日本出版市場）、https://gamebiz.jp/news/425889 （KADOKAWA 營收）、https://www.businesstoday.com.tw/article/category/183016/post/202401290039/ （臺灣圖書出版業） | 目前是搜尋摘要或轉述 | 可由 Claude 再試開原頁；打不開再請你貼 | 中 | 待處理 |
