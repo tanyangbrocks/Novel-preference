@@ -1,16 +1,46 @@
 <script>
-// 輕度動畫：把圖片、表格、提示框標成可淡入與上浮；滑到畫面內才淡入一次。不支援或使用者要求減少動態時完全不動作。
+// 輕度動畫：頁面內「所有內容物件」（標題、段落、清單、表格、圖片、提示框、引用、程式碼）滑到畫面內時各淡入一次。
+// 不支援或使用者要求減少動態效果時完全不動作；腳本失敗時內容照常顯示。圖片另有滑過上浮。
+// 單頁報告另外負責側邊欄章節清單的「目前所在章節」標示（所有連結都指向同一頁，Quarto 內建的 active 會全部亮起）。
 document.addEventListener("DOMContentLoaded", function () {
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var targets = document.querySelectorAll("main figure, main .quarto-figure, main table, main .callout, main h2");
-  targets.forEach(function (el) {
-    if (el.matches("figure, .quarto-figure, table, .callout")) el.classList.add("lift");
+  var root = document.querySelector("#quarto-document-content") || document.querySelector("main");
+  if (!root) return;
+  var sel = "h1, h2, h3, h4, p, ul, ol, table, figure, .quarto-figure, .callout, blockquote, pre, hr";
+  var all = Array.prototype.slice.call(root.querySelectorAll(sel));
+  var targets = all.filter(function (el) {
+    if (el.closest("header#title-block-header")) return false;
+    var p = el.parentElement;
+    // 只對最外層物件做：在提示框、表格、圖片、清單、引用裡面的元素跟著外層一起動
+    return !(p && p.closest(".callout, table, figure, .quarto-figure, ul, ol, blockquote, pre"));
   });
-  if (reduce || !("IntersectionObserver" in window)) return;
-  document.documentElement.classList.add("js-reveal-ready");
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-  targets.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+  targets.forEach(function (el) {
+    if (el.matches("figure, .quarto-figure")) el.classList.add("lift");
+  });
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-reveal-ready");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.03 });
+    targets.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll("#quarto-sidebar .sidebar-item a[href*='#']"));
+  if (!links.length) return;
+  var map = {};
+  links.forEach(function (a) {
+    var id = (a.getAttribute("href").split("#")[1] || "");
+    if (id) map[id] = a;
+    a.classList.remove("active");
+  });
+  var heads = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function update() {
+    var cur = null, y = window.scrollY + 120;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top + window.scrollY <= y) cur = h; });
+    links.forEach(function (a) { a.classList.remove("in-view"); a.classList.remove("active"); });
+    if (cur && map[cur.id]) map[cur.id].classList.add("in-view");
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  update();
 });
 </script>

@@ -1,15 +1,35 @@
 project:
-  type: default
+  type: book
   output-dir: _output
-  render:
-    - main.qmd
+
+book:
+  title: "小說偏好分析與原創小說平台決策"
+  author: "譚揚勳（臺師大企管 117）"
+  date: today
+  chapters:
+    - index.qmd
+    - 01-motivation.qmd
+    - 02-data-methods.qmd
+    - 03-readers.qmd
+    - 04-creators.qmd
+    - 05-platforms.qmd
+    - 06-business.qmd
+    - 07-discussion.qmd
+    - 08-integration.qmd
+    - 09-recommendation.qmd
+    - 10-limits.qmd
+  appendices:
+    - appendix.qmd
+
+lang: zh-Hant
+language: _language-zh-Hant.yml
+number-sections: true
 
 format:
   html:
     theme: [cosmo, custom.scss]
+    toc: true
     include-in-header: reveal.html
-    smooth-scroll: true
-    toc-expand: 2
   typst:
     include-in-header: typst-header.typ
     mainfont: "Microsoft JhengHei"

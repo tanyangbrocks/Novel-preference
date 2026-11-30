@@ -32,3 +32,4 @@ Auto-archived from 實作進度.md by docs/archive-done.ps1.
 | 待人工處理總清單 | `docs/manual-todo.md`、`面向/E_網路討論/E_Dcard候選清單_20261130.csv`（網址補到 35／41） | 合併 B、C、D、E、A 所有需使用者開啟或判斷的項目（約 30 項，附連結、原因、要做什麼、優先度）；B 舊清單改為指標 |
 | 資料地圖自動修正 | `scripts/check_data_map.py --fix` | 筆數不符時自動改成 CSV 實際列數並列出修改（故意改錯一處驗證，修回後與原文一致）；路徑與未登錄檔案仍只報錯 |
 | 待人工清單維護機制 | `scripts/check_manual_todo.py`、AGENTS／CLAUDE 第 19 條、`sources/collection_log.csv`（13 列標註已列入清單） | 規則（被擋或待人工必須同 commit 登錄並在日誌下一步標註）；檢查格式、統計待處理（高 6、中 7、低 11）、掃日誌提醒漏登；故意製造漏登與格式錯誤驗證會警告與報錯 |
+| 報告結構對照 | `docs/report-structure-review.md` | 讀 syllabus（總整報告占 50%，無格式要求與範例）；對照 CRISP-DM、IMRaD、金字塔原則；列出 5 項待決定的調整建議 |

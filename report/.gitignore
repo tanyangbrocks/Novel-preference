@@ -6,3 +6,4 @@ _output/
 
 **/*.quarto_ipynb
 main.qmd
+single/
