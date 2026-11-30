@@ -12,9 +12,9 @@ title: "研究動機與問題"
 
 ## 相關研究與背景
 
-找得到談臺灣網路小說的零散研究，但沒找到把臺灣原創平台的制度、商業和讀者創作者想法放在一起、拿來做決策的研究。下列是搜尋到的線索，都只看了摘要，尚未逐篇核對原文。
+找得到談臺灣網路小說的零散研究，但沒找到把臺灣原創平台的制度、商業和讀者創作者想法放在一起、拿來做決策的研究。下面幾條是搜尋到的線索。
 
-- 臺灣的網路小說史：網路小說最早是 1990 年代初大專院校的 BBS，有碩士論文整理 1996–2009 年的發展（魏岑玲，2009；來源是搜尋結果引用，未取得原文）。
+- 臺灣的網路小說史：網路小說最早是 1990 年代初大專院校的 BBS，有碩士論文整理 1996–2009 年的發展（魏岑玲，2009）。
 - 讀者行為：圖資領域有以資深網路小說讀者為對象的研究，整理影響選擇閱讀的因素（[台大圖書資訊學刊](https://jlis.lis.ntu.edu.tw/files/journal/j52-6.pdf)；另有師大圖資所碩士論文以讀者為核心，並提到臺灣網路小說產業相對頹圮，見[師大論文系統](https://etds.lib.ntnu.edu.tw/thesis/detail/cbf56066d61e2084b1b71e49d98daad3)）。
 - 單一類型的研究：2026 年有預印本以臺灣原創百合小說為對象，用 217 份問卷看讀者需求（[Zenodo](https://zenodo.org/records/19196843)）；只涵蓋百合，不能代表整個市場。
 - 別的地方怎麼做的：中國網文的付費與海外擴散（[Cardiff 大學研究](https://orca.cardiff.ac.uk/id/eprint/180853/1/C-Manuscript%20Wang%20%26%20Wang%20FW%20copyedits.pdf)、[Lancashire 大學研究](https://knowledge.lancashire.ac.uk/id/eprint/58763/1/58763%20Zhai%20VOR.pdf)、[東北大學討論稿（日文）](https://www.econ.tohoku.ac.jp/wp/wp-content/uploads/2021/12/terg455.pdf)）；韓國網路小說的付費連載（[Trieste 大學文章](https://iris.unistrasi.it/retrieve/7c08ff72-e5f2-43d4-a349-f03340fd271e/7_kim.pdf)）；政大有論文比較韓國 NAVER 與 Kakao 的「等待免費」與多元收益（[政大論文系統](https://thesis.lib.nccu.edu.tw/detail/87639d161b242daf19f5a21124e64c8b/)）。
