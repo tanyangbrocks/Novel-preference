@@ -21,7 +21,7 @@ body { background: #FBF3DC; }
 .sidebar-navigation .sidebar-item a, .sidebar-title a { color: #1f1c14; }
 .sidebar-navigation .sidebar-item a:hover { color: #7E6725; }
 .sidebar-navigation .sidebar-item a.in-view { color: #7E6725; font-weight: 600; }
-#TOC { max-height: calc(100vh - 2.2rem); overflow-y: auto; padding-left: 1rem; padding-right: 0.5rem; }
+#TOC { max-height: calc(100vh - 4.8rem); overflow-y: auto; padding-left: 1rem; padding-right: 0.5rem; }
 #TOC > h2 { padding-left: calc(0.6rem + 1px); }
 h1, h2, h3, .title { color: #7E6725; }
 a { text-underline-offset: 2px; }
@@ -126,11 +126,19 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 }
 
 // 左右側欄收合：收合時隱藏側欄並把空間還給中間內文（只在寬螢幕；窄螢幕由 Quarto 自己處理）
-.rs-toggle { position: fixed; top: 42vh; z-index: 1040; width: 1.35rem; height: 3.4rem; padding: 0; border: 1px solid #E3D7B5; background: #EFE5C8; color: #7E6725; font-size: 1.2rem; line-height: 1; cursor: pointer; }
-#rs-toggle-left { border-left: none; border-radius: 0 0.7rem 0.7rem 0; }
-#rs-toggle-right { border-right: none; border-radius: 0.7rem 0 0 0.7rem; }
-.rs-toggle:hover { background: #E3D7B5; color: #5d4a17; }
+// 收合按鈕：三條線圖示，放在畫面左上角與右上角（參考電子書閱讀器的選單鈕）
+.rs-toggle { position: fixed; top: 0.7rem; z-index: 1040; width: 2.5rem; height: 2.5rem; padding: 0; border: none; border-radius: 50%; background: transparent; color: #5f5638; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+#rs-toggle-left { left: 0.7rem; }
+#rs-toggle-right { right: 1.6rem; }
+.rs-toggle:hover { background: rgba(126, 103, 37, 0.14); color: #7E6725; }
 .rs-toggle:focus:not(:focus-visible) { outline: none; }
+.rs-toggle:focus-visible { outline: 2px solid #7E6725; outline-offset: 1px; }
+// 為按鈕預留空間，避免蓋住側欄的標題與目錄標題
+@media (min-width: 992px) {
+  #quarto-sidebar .sidebar-header, #quarto-sidebar .sidebar-title { padding-top: 0.3rem; }
+  #quarto-sidebar .sidebar-header { margin-top: 2.6rem; }
+  #TOC { margin-top: 2.6rem; }
+}
 @media (max-width: 991.98px) { .rs-toggle { display: none; } }
 @media print { .rs-toggle { display: none; } }
 @media (min-width: 992px) {

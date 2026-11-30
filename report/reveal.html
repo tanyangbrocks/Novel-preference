@@ -153,28 +153,21 @@ document.addEventListener("DOMContentLoaded", function () {
     bl.type = br.type = "button";
     bl.className = br.className = "rs-toggle";
     bl.id = "rs-toggle-left"; br.id = "rs-toggle-right";
+    var ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    bl.innerHTML = br.innerHTML = ICON;
     document.body.appendChild(bl); document.body.appendChild(br);
-    function place() {
-      var vw = document.documentElement.clientWidth;
-      var s = document.querySelector("#quarto-sidebar"), m = document.querySelector("#quarto-margin-sidebar");
-      bl.style.left = (leftOff || !s ? 0 : Math.max(0, s.getBoundingClientRect().right)) + "px";
-      br.style.right = (rightOff || !m ? 0 : Math.max(0, vw - m.getBoundingClientRect().left)) + "px";
-    }
     function apply() {
       document.body.classList.toggle("rs-left-off", leftOff);
       document.body.classList.toggle("rs-right-off", rightOff);
-      bl.textContent = leftOff ? "›" : "‹";
-      br.textContent = rightOff ? "‹" : "›";
       bl.setAttribute("aria-label", leftOff ? "展開左側章節清單" : "收合左側章節清單");
       br.setAttribute("aria-label", rightOff ? "展開右側本章小節" : "收合右側本章小節");
       bl.setAttribute("aria-expanded", leftOff ? "false" : "true");
       br.setAttribute("aria-expanded", rightOff ? "false" : "true");
       // 版面改變後，等瀏覽器重排再重新定位按鈕與底部橫幅
-      window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { place(); window.dispatchEvent(new Event("resize")); }); });
+      window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { window.dispatchEvent(new Event("resize")); }); });
     }
     bl.addEventListener("click", function () { leftOff = !leftOff; st.set("rs-left-off", leftOff ? "1" : "0"); apply(); });
     br.addEventListener("click", function () { rightOff = !rightOff; st.set("rs-right-off", rightOff ? "1" : "0"); apply(); });
-    window.addEventListener("resize", place);
     apply();
   })();
 
