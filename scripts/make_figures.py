@@ -94,7 +94,7 @@ p3 = (ggplot(d3, aes("platform", "item", fill="state"))
       + geom_tile(color="#CFCFCF", size=0.5)
       + scale_fill_manual(values=COL)
       + labs(title="平台功能與制度（四態；2026-11 查核官方公開頁面）", x="", y="",
-             caption="灰＝資訊不足（含官網維護、被擋或亂碼，不等於未提供）。白＝未查此項。" + NL_ + "POPO 官網維護中。")
+             caption="灰＝資訊不足（含官網維護、被擋或亂碼）。白＝未查此項。" + NL_ + "POPO 官網維護中。")
       + theme_report((12.5, 8.2))
       + theme(axis_text_x=element_text(size=9, ha="right", rotation=30),
               plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
