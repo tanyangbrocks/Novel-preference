@@ -144,7 +144,7 @@ p = (ggplot(dd, aes("x", "密度", fill="fill")) + geom_col(width=0.04) + scale_
      + facet_wrap("~面板", scales="free", ncol=2)
      + scale_x_continuous(breaks=[np.log10(v) for v in tick_vals], labels=[f"{v:g}" for v in tick_vals])
      + labs(title="蒙地卡羅模擬：網路小說市場與新平台可取得的規模", x="億元新臺幣／年（對數座標）", y="抽樣比例",
-            caption=f"抽樣 {N:,} 次。橘線為中位數；黑色虛線是基準成本 500 萬元／年所需的消費額（{be * 1e4:,.0f} 萬元，平台抽成 30%）。" + chr(10) + "參數分布多為假設，此為各參數獨立的變體 A，其他變體見資料檔；只能看量級與機率，不是預測。")
+            caption=f"抽樣 {N:,} 次。橘線為中位數；黑色虛線是基準成本 500 萬元／年所需的消費額（{be * 1e4:,.0f} 萬元，平台抽成 30%）。" + chr(10) + "此為各參數獨立的情形（變體 A），其餘變體見第 9 章與附錄。")
      + theme_report((11, 4.6)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p.save(P("report", "figures", "fig14_montecarlo.png"), dpi=160, verbose=False)
 

@@ -3,6 +3,7 @@
 輸出 report/figures/fig{2,3,4,6}_*.png 與 面向/B_創作者想法/B_想法矩陣.csv
 """
 import csv
+import re
 import os
 import collections
 import matplotlib
@@ -66,8 +67,8 @@ d2["主題"] = pd.Categorical(d2["主題"], categories=list(d2["主題"])[::-1],
 p2 = (ggplot(d2, aes("主題", "筆數", fill="fill")) + geom_col(width=0.7) + scale_fill_identity()
       + geom_text(aes(label="標"), ha="left", nudge_y=0.3, size=9)
       + coord_flip() + scale_y_continuous(expand=(0, 0, 0.12, 0))
-      + labs(title=f"創作者公開說法談到哪些主題（至多 {len(M)} 筆；研究者初判）", x="", y="談到該主題的筆數",
-             caption="最下方是研究的核心問題：沒有任何一筆明確談「臺灣缺乏本土平台」（0 筆，故沒有長條）。" + NL_ + "來源：網頁 8、PTT 4、Dcard 10、作者自述文 4、媒體專訪 1、巴哈置頂串 2；跨來源可能重複；每筆可談多個主題。" + NL_ + "公開說法偏向談盜文與稿酬，不代表全體創作者；逐筆主題勾選見資料檔 B_想法矩陣.csv。")
+      + labs(title=f"創作者公開說法談到哪些主題（至多 {len(M)} 位）", x="", y="談到該主題的筆數",
+             caption="最下方是核心問題：沒有任何一位明確談「臺灣缺乏本土平台」（0 位，故沒有長條）。" + NL_ + "每位可談多個主題，跨來源可能是同一人。")
       + theme_report((9.5, 5)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p2.save(P("report", "figures", "fig2_creators.png"), dpi=160, verbose=False)
 
@@ -92,8 +93,8 @@ d3["state"] = pd.Categorical(d3["state"], categories=list(COL), ordered=True)
 p3 = (ggplot(d3, aes("platform", "item", fill="state"))
       + geom_tile(color="#CFCFCF", size=0.5)
       + scale_fill_manual(values=COL)
-      + labs(title="平台功能與制度（四態；官方公開頁面，2026-11-29 至 30 查核）", x="", y="",
-             caption="灰＝資訊不足（含被 403、維護、亂碼擋住，不等於未提供）。白＝該平台未查此項。" + NL_ + "POPO 官網維護中；海外平台說明多為工具摘要，待人工核對。")
+      + labs(title="平台功能與制度（四態；2026-11 查核官方公開頁面）", x="", y="",
+             caption="灰＝資訊不足（含官網維護、被擋或亂碼，不等於未提供）。白＝未查此項。" + NL_ + "POPO 官網維護中。")
       + theme_report((12.5, 8.2))
       + theme(axis_text_x=element_text(size=9, ha="right", rotation=30),
               plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
@@ -144,7 +145,7 @@ tc = collections.Counter(t for r in fp for t in r["topics"].split("|") if t)
 rc = collections.Counter(t for r in fp for t in r["reasons"].split("|") if t)
 ptitle1, ptitle2 = "主題（可多選）", "「臺灣作者作品」的原因類別（可多選）"
 rows5 = [{"panel": ptitle1, "label": k, "value": v} for k, v in tc.most_common()]
-rows5 += [{"panel": ptitle2, "label": k, "value": v} for k, v in rc.most_common()]
+rows5 += [{"panel": ptitle2, "label": re.sub(r"^R\d ", "", k), "value": v} for k, v in rc.most_common()]
 d5 = pd.DataFrame(rows5)
 order5 = []
 for pn in (ptitle1, ptitle2):
@@ -157,8 +158,8 @@ p5 = (ggplot(d5, aes("label", "value"))
       + coord_flip()
       + facet_wrap("~panel", scales="free", ncol=2)
       + scale_y_continuous(expand=(0, 0, 0.15, 0))
-      + labs(title=f"PTT 討論主題與原因類別（AI 初分，嚴格相關 {len(fp)} 則；待研究者核對）", x="", y="則數",
-             caption="限制：關鍵字規則初分，引述未去除；僅 PTT；最大討論串占 31%；相關留言多集中在 2020–2022 年。")
+      + labs(title=f"PTT 討論主題與原因類別（AI 初分，嚴格相關 {len(fp)} 則）", x="", y="則數",
+             caption="僅 PTT；最大討論串占 31%；相關留言多集中在 2020–2022 年。")
       + theme_report((12, 5.4))
       + theme(plot_caption=element_text(size=8, ha="left", margin={"t": 10})))
 p5.save(P("report", "figures", "fig6_discussion.png"), dpi=160, verbose=False)

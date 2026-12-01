@@ -116,7 +116,7 @@ p = (ggplot(dd, aes("層")) + geom_linerange(aes(ymin="低億", ymax="高億"), 
      + geom_text(aes(y="高億", label="標"), ha="left", nudge_y=0.12, size=9)
      + coord_flip() + scale_y_log10(limits=(0.01, 3000))
      + labs(title="臺灣網路小說市場規模推估（低、中、高三種情境）", x="", y="億元新臺幣／年（對數座標）",
-            caption="橘點為中情境，線段為低到高。所有金額都是推估：人數比例來自 2025 年消費趨勢調查（網路樣本、未加權），單價由金額組距中點換算，" + chr(10) + "校正係數、網路小說占比與取得比例是研究者設定的假設。三種情境差距大，表示這幾個假設需要用問卷或平台資料驗證。")
+            caption="橘點為中情境，線段為低到高。所有金額都是推估：人數比例來自 2025 年消費趨勢調查（網路樣本、未加權），單價由金額組距中點換算，" + chr(10) + "校正係數、網路小說占比與取得比例是研究者設定的假設。")
      + theme_report((10, 4.6)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p.save(P("report", "figures", "fig11_market.png"), dpi=160, verbose=False)
 

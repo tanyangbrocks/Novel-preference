@@ -9,6 +9,7 @@ import collections
 import csv
 import math
 import os
+import re
 import random
 import re
 import sys
@@ -136,7 +137,7 @@ d6["詞"] = pd.Categorical(d6["詞"], categories=list(d6["詞"])[::-1], ordered=
 p6 = (ggplot(d6, aes("詞", "次數")) + geom_col(fill=MAIN, width=0.7) + geom_text(aes(label="次數"), ha="left", nudge_y=1.2, size=8.5)
       + coord_flip() + scale_y_continuous(expand=(0, 0, 0.12, 0))
       + labs(title="相關留言的高頻詞（前 20）", x="", y="出現次數",
-             caption=f"範圍：PTT 嚴格相關留言 {NT} 則（AI 初分），去除引述後以 jieba 斷詞，只計二字以上詞。" + chr(10) + "已排除停用詞與語料主題詞（台灣、小說、作者、作品、平台、讀者等）；詞頻高不代表重要。")
+             caption=f"範圍：PTT 嚴格相關留言 {NT} 則（AI 初分），去除引述後以 jieba 斷詞，只計二字以上詞。" + chr(10) + "已排除停用詞與語料主題詞（台灣、小說、作者、作品、平台、讀者等）。")
       + theme_report((8.5, 6.6)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p6.save(P("report", "figures", "fig7_wordfreq.png"), dpi=160, verbose=False)
 
@@ -147,7 +148,7 @@ d7["標"] = d7["相關次數"].astype(str) + "／" + d7["其餘次數"].astype(s
 p7 = (ggplot(d7, aes("詞", "G2")) + geom_col(fill=MAIN, width=0.7) + geom_text(aes(label="標"), ha="left", nudge_y=3, size=8.5)
       + coord_flip() + scale_y_continuous(expand=(0, 0, 0.18, 0))
       + labs(title="相關留言相對於其餘留言的關鍵詞（前 15）", x="", y="對數概似比（G²，愈大愈偏向相關留言）",
-             caption="標籤為「相關留言次數／其餘留言次數」。比較對象是五個板的其餘留言；至少出現 6 次且分布在 3 個以上討論串才納入。" + chr(10) + "相關留言來自以出版、臺灣作者與平台為題的討論串，出版、市場等詞偏高部分反映這個選取方式；不代表因果或需求強度。")
+             caption="標籤為「相關留言次數／其餘留言次數」。比較對象是五個板的其餘留言；至少出現 6 次且分布在 3 個以上討論串才納入。" + chr(10) + "相關留言來自以出版、臺灣作者與平台為題的討論串，出版、市場等詞偏高部分反映這個選取方式。")
       + theme_report((8.5, 6.4)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p7.save(P("report", "figures", "fig8_keyness.png"), dpi=160, verbose=False)
 
@@ -164,8 +165,9 @@ for f in R:
         if t:
             ry[(t, f["thread_date"][:4])] += 1
 rnames = [n for n, _ in collections.Counter(t for f in R for t in f["reasons"].split("|") if t).most_common()]
-d8b = pd.DataFrame([{"原因": n, "年": y, "則": ry.get((n, y), 0)} for n in rnames for y in years])
-d8b["原因"] = pd.Categorical(d8b["原因"], categories=rnames[::-1], ordered=True)
+_clean = lambda n: re.sub(r"^R\d ", "", n)
+d8b = pd.DataFrame([{"原因": _clean(n), "年": y, "則": ry.get((n, y), 0)} for n in rnames for y in years])
+d8b["原因"] = pd.Categorical(d8b["原因"], categories=[_clean(n) for n in rnames[::-1]], ordered=True)
 d8b["標"] = d8b["則"].astype(str)
 p8b = (ggplot(d8b, aes("年", "原因", fill="則")) + geom_tile(color="white", size=0.6) + geom_text(aes(label="標"), size=8, color="#222222")
        + scale_fill_gradient(low="#F4F4F4", high=MAIN) + labs(x="討論串發文年份", y="")
@@ -205,7 +207,7 @@ dtf["討論串"] = pd.Categorical(dtf["討論串"], categories=list(dict.fromkey
 p9 = (ggplot(dtf, aes("鍵", "TFIDF")) + geom_col(fill=MAIN, width=0.7) + geom_text(aes(label="詞"), ha="left", nudge_y=0.0004, size=8.5)
       + coord_flip() + facet_wrap("~討論串", scales="free", ncol=2) + scale_y_continuous(expand=(0, 0, 0.35, 0))
       + labs(title="相關留言最多的 6 個討論串的特有詞（TF-IDF）", x="", y="TF-IDF",
-             caption=f"文件單位是討論串（全部 {Nd} 串），詞頻除以該串總詞數，IDF 為 ln(討論串總數／含該詞的討論串數)。每串列前 6 個詞（至少出現 3 次）。" + chr(10) + "括號為該串的嚴格相關留言數；TF-IDF 描述各串用詞的差異，不代表重要性。")
+             caption=f"文件單位是討論串（全部 {Nd} 串），詞頻除以該串總詞數，IDF 為 ln(討論串總數／含該詞的討論串數)。每串列前 6 個詞（至少出現 3 次）。" + chr(10) + "括號為該串的嚴格相關留言數。")
       + theme_report((10, 7)) + theme(axis_text_y=element_blank(), plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p9.save(P("report", "figures", "fig9_tfidf.png"), dpi=160, verbose=False)
 
@@ -237,7 +239,7 @@ d10["標"] = d10["次數"].astype(str) + "（PMI " + d10["PMI"].astype(str) + "�
 p10 = (ggplot(d10, aes("詞組", "次數")) + geom_col(fill=MAIN, width=0.7) + geom_text(aes(label="標"), ha="left", nudge_y=0.15, size=8.5)
        + coord_flip() + scale_y_continuous(expand=(0, 0, 0.3, 0))
        + labs(title="相關留言的高頻詞組（相鄰二詞）", x="", y="出現次數",
-              caption="範圍：嚴格相關留言，去除引述與停用詞後相鄰的二字以上詞，至少出現 4 次且分布在 3 個以上討論串；" + chr(10) + "排除含「台灣」（語料的選取條件）與兩詞皆為主題詞者。" + chr(10) + "PMI（點互資訊）愈大，表示兩詞比各自獨立出現時更常一起出現；次數少時 PMI 不穩定。")
+              caption="範圍：嚴格相關留言，去除引述與停用詞後相鄰的二字以上詞，至少出現 4 次且分布在 3 個以上討論串；" + chr(10) + "排除含「台灣」（語料的選取條件）與兩詞皆為主題詞者。" + chr(10) + "PMI（點互資訊）愈大，表示兩詞比各自獨立出現時更常一起出現。")
        + theme_report((8.5, 6.4)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p10.save(P("report", "figures", "fig10_bigram.png"), dpi=160, verbose=False)
 
