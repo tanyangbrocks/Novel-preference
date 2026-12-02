@@ -64,7 +64,7 @@
 | `scripts/a_genre_index.py` | 題材類型化程度（網路小說與文學的操作型區別）→ `面向/A_讀者偏好與消費/A_類型化指數_20261130.csv` |
 | `scripts/d_decision_analysis.py` | 決策分析（損益兩平、決策樹與 EVPI、敏感度）→ `面向/D_商業環境/D_決策分析_20261130.csv`、`面向/D_商業環境/D_決策分析_20261130.md`、`report/figures/fig13_breakeven.png` |
 | `scripts/a_logit.py` | 邏輯迴歸（誰是小說平台使用者與付費者；numpy IRLS）→ `面向/A_讀者偏好與消費/A_邏輯迴歸_20261130.csv`、`面向/A_讀者偏好與消費/A_邏輯迴歸_20261130.md` |
-| `scripts/d_cost_bottom_up.py` | 固定成本由下而上推估 → `面向/D_商業環境/D_成本由下而上_20261201.csv`、`面向/D_商業環境/D_成本由下而上_20261201.md` |
+| `scripts/d_cost_bottom_up.py` | 固定成本由下而上推估（薪資來源 `data_raw/mol/`，本機）→ `面向/D_商業環境/D_成本由下而上_20261201.csv`、`面向/D_商業環境/D_成本由下而上_20261201.md` |
 | `scripts/e_topic_sentiment.py` | NMF 主題、詞典法情緒、詞共現、熵新詞（探索）→ `data_processed/e_topics_nmf.csv`、`e_sentiment_by_topic.csv`、`e_cooccurrence.csv`、`e_newwords.csv`、`面向/E_網路討論/E_主題與情緒補充_20261201.md` |
 | `scripts/d_monte_carlo.py` | 蒙地卡羅模擬（SAM、SOM、損益兩平機率、EVPI，四種假設變體）→ `面向/D_商業環境/D_蒙地卡羅_20261130.csv`、`面向/D_商業環境/D_蒙地卡羅_20261130.md`、`report/figures/fig14_montecarlo.png` |
 | `docs/course-usage-log.md` | 報告使用的課堂內容紀錄（用了什麼、怎麼用、刻意不用的理由） |

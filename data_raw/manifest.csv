@@ -11,3 +11,4 @@ data_raw/ptt/search_hits.csv,https://www.ptt.cc,2026-11-30,1169,,PTT 標題搜�
 data_raw/ptt/articles/,https://www.ptt.cc,2026-11-30,1169,,PTT 原始文章 JSON（帳號為假名；不進 git）
 data_raw/moc/2024文化內容產業調查_圖書雜誌漫畫原創圖像.pdf,https://stat.moc.gov.tw/Research_Download.aspx?idno=1190,2026-11-30,3599955,757a7e6de5b85ccabc800605e82ee0317354bdc69d797f1808d31517fa73d90a,文化部 2024 臺灣文化內容產業調查報告（圖書、雜誌、漫畫、原創圖像）；使用者下載；文字層無法解析，用圖片讀表 3、10、11 與圖 12
 data_raw/jieba/dict.txt.big,https://raw.githubusercontent.com/fxsjy/jieba/master/extra_dict/dict.txt.big,2026-11-30,8583143,b16011275c42955ccd81fc1adecc93a59dbb7926af69d93fc95d4943d40f6aad,jieba 官方繁體詞典（dict.txt.big，約 58 萬詞）；使用者 2026-11-30 同意下載；用於 E 面向斷詞；不進 git
+data_raw/mol/附件_113年職類別薪資調查統計結果-含圖表.pdf,https://www.mol.gov.tw/media/ey1n5az2/附件_113年職類別薪資調查統計結果-含圖表.pdf,2026-12-02,471177,f70252866be12e1e0a1b18f5555febab464f08c6413cef822e35b1068666a4eb,勞動部 113 年職類別薪資調查統計結果新聞稿附件（9 頁，含表 1–3）；使用者手動下載
