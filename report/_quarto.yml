@@ -37,8 +37,6 @@ website:
             href: index.html#ch01-s5
           - text: "1.6　研究範圍與排除項目"
             href: index.html#ch01-s6
-          - text: "1.7　小結"
-            href: index.html#ch01-s7
       - section: "2　資料與方法"
         href: index.html#ch02
         contents:
@@ -46,14 +44,6 @@ website:
             href: index.html#ch02-s1
           - text: "2.2　方法"
             href: index.html#ch02-s2
-          - text: "2.3　使用的工具與流程"
-            href: index.html#ch02-s3
-          - text: "2.4　自建指標與推估"
-            href: index.html#ch02-s4
-          - text: "2.5　資料取得限制"
-            href: index.html#ch02-s5
-          - text: "2.6　小結"
-            href: index.html#ch02-s6
       - section: "3　讀者偏好與消費"
         href: index.html#ch03
         contents:
@@ -69,8 +59,6 @@ website:
             href: index.html#ch03-s5
           - text: "3.6　決策意涵與限制"
             href: index.html#ch03-s6
-          - text: "3.7　小結"
-            href: index.html#ch03-s7
       - section: "4　創作者想法"
         href: index.html#ch04
         contents:
@@ -82,8 +70,6 @@ website:
             href: index.html#ch04-s3
           - text: "4.4　平台選擇原因與創作困難"
             href: index.html#ch04-s4
-          - text: "4.5　小結"
-            href: index.html#ch04-s5
       - section: "5　平台供給與制度"
         href: index.html#ch05
         contents:
@@ -97,8 +83,6 @@ website:
             href: index.html#ch05-s4
           - text: "5.5　決策意涵與限制"
             href: index.html#ch05-s5
-          - text: "5.6　小結"
-            href: index.html#ch05-s6
       - section: "6　商業環境"
         href: index.html#ch06
         contents:
@@ -114,8 +98,6 @@ website:
             href: index.html#ch06-s5
           - text: "6.6　決策意涵與限制"
             href: index.html#ch06-s6
-          - text: "6.7　小結"
-            href: index.html#ch06-s7
       - section: "7　網路討論"
         href: index.html#ch07
         contents:
@@ -137,8 +119,6 @@ website:
             href: index.html#ch07-s8
           - text: "7.9　與創作者說法的對照"
             href: index.html#ch07-s9
-          - text: "7.10　小結"
-            href: index.html#ch07-s10
       - section: "8　證據對照與整合"
         href: index.html#ch08
         contents:
@@ -148,8 +128,6 @@ website:
             href: index.html#ch08-s2
           - text: "8.3　資料缺口"
             href: index.html#ch08-s3
-          - text: "8.4　小結"
-            href: index.html#ch08-s4
       - section: "9　建議與待驗證假說"
         href: index.html#ch09
         contents:
@@ -167,8 +145,6 @@ website:
             href: index.html#ch09-s6
           - text: "9.7　最終建議"
             href: index.html#ch09-s7
-          - text: "9.8　小結"
-            href: index.html#ch09-s8
       - section: "10　限制與後續"
         href: index.html#ch10
         contents:
@@ -178,8 +154,6 @@ website:
             href: index.html#ch10-s2
           - text: "10.3　後續研究"
             href: index.html#ch10-s3
-          - text: "10.4　小結"
-            href: index.html#ch10-s4
       - section: "附錄　方法與參數說明"
         href: index.html#chA
         contents:
