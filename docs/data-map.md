@@ -66,6 +66,7 @@
 | `scripts/a_logit.py` | 邏輯迴歸（誰是小說平台使用者與付費者；numpy IRLS）→ `面向/A_讀者偏好與消費/A_邏輯迴歸_20261130.csv`、`面向/A_讀者偏好與消費/A_邏輯迴歸_20261130.md` |
 | `scripts/d_cost_bottom_up.py` | 固定成本由下而上推估（薪資來源 `data_raw/mol/`，本機）→ `面向/D_商業環境/D_成本由下而上_20261201.csv`、`面向/D_商業環境/D_成本由下而上_20261201.md` |
 | `scripts/e_topic_sentiment.py` | NMF 主題、詞典法情緒、詞共現、熵新詞（探索）→ `data_processed/e_topics_nmf.csv`、`e_sentiment_by_topic.csv`、`e_cooccurrence.csv`、`e_newwords.csv`、`面向/E_網路討論/E_主題與情緒補充_20261201.md` |
+| `scripts/build_ppt_report_figs.py` | 以報告原圖組成的參考簡報 → `簡報/期末上台簡報_v0.5.pptx` |
 | `scripts/build_ppt_v3.py` | 以分析圖為主的簡報 → `簡報/期末上台簡報_v0.4.pptx` |
 | `scripts/build_oral_ppt.py` | 期末上台簡報（5 分鐘）→ `簡報/期末上台簡報_v0.2.pptx` |
 | `scripts/d_gates.py` | 關卡門檻倒推與文獻查證程度 → `面向/D_商業環境/D_關卡門檻倒推_20261203.md` |
