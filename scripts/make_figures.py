@@ -9,13 +9,13 @@ import collections
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Patch
 import sys
 import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 from fig_style import theme_report, MAIN, ACCENT, GRAY, LIGHT, DARK
 from plotnine import (ggplot, aes, geom_tile, geom_col, geom_text, facet_wrap, coord_flip, labs, theme, element_text,
-                      scale_fill_manual, scale_fill_identity, scale_x_discrete, scale_y_continuous, guides, guide_legend)
+                      scale_fill_manual, scale_fill_identity, scale_x_discrete, scale_y_continuous, guides, guide_legend,
+                      arrow, element_rect, geom_rect, geom_segment, theme_void)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NL_ = chr(10)
@@ -100,38 +100,25 @@ p3 = (ggplot(d3, aes("platform", "item", fill="state"))
               plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p3.save(P("report", "figures", "fig3_platforms.png"), dpi=160, verbose=False)
 
-# ---------------- 圖 4
-fig, ax = plt.subplots(figsize=(12, 7))
-fig.patch.set_facecolor("white")
-ax.set_xlim(0, 12)
-ax.set_ylim(0.7, 6.55)
-ax.axis("off")
-
-
-def box(x, y, w, h, t, c="#DCE6F0", fs=13):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.05", fc=c, ec=MAIN))
-    ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=fs)
-
-
-def arrow(x1, y1, x2, y2, t="", dy=0.15):
-    ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="->", color="#555"))
-    if t:
-        ax.text((x1 + x2) / 2, (y1 + y2) / 2 + dy, t, ha="center", fontsize=10.5, color="#333")
-
-
-box(0.2, 3.0, 1.8, 1.2, "讀者")
-box(4.7, 3.0, 2.6, 1.2, "平台\nPOPO／鏡文學／CxC／\nKadoKado／Penana", "#F6E3D2")
-box(10.0, 3.0, 1.8, 1.2, "作者")
-box(4.7, 5.4, 2.6, 1.0, "出版社／影視與 IP 改編", "#EDEDED")
-box(4.7, 0.9, 2.6, 1.0, "廣告與徵文獎金", "#EDEDED")
-arrow(2.0, 3.8, 4.7, 3.8, "付費章節／打賞／訂閱")
-arrow(4.7, 3.4, 2.0, 3.4, "閱讀（多數免費）", -0.3)
-arrow(7.3, 3.8, 10.0, 3.8, "分潤／稿酬（比例多不公開）")
-arrow(10.0, 3.4, 7.3, 3.4, "作品", -0.3)
-arrow(6.0, 4.2, 6.0, 5.4, "簽約／授權", 0.0)
-arrow(6.0, 1.9, 6.0, 3.0, "收入", 0.0)
-fig.savefig(P("report", "figures", "fig4_business.png"), dpi=160, facecolor="white")
-plt.close(fig)
+# ---------------- 圖 4（plotnine：方塊、箭頭、文字）
+BOXES = [(0.2, 3.0, 1.8, 1.2, "讀者", "#DCE6F0"),
+         (4.7, 3.0, 2.6, 1.2, "平台" + NL_ + "POPO／鏡文學／CxC／" + NL_ + "KadoKado／Penana", "#F6E3D2"),
+         (10.0, 3.0, 1.8, 1.2, "作者", "#DCE6F0"),
+         (4.7, 5.4, 2.6, 1.0, "出版社／影視與 IP 改編", "#EDEDED"),
+         (4.7, 0.9, 2.6, 1.0, "廣告與徵文獎金", "#EDEDED")]
+bx = pd.DataFrame([{"xmin": x, "xmax": x + w, "ymin": y, "ymax": y + h, "x": x + w / 2, "y": y + h / 2, "字": t, "色": c} for x, y, w, h, t, c in BOXES])
+ARROWS = [(2.0, 3.8, 4.7, 3.8, "付費章節／打賞／訂閱", 0.17), (4.7, 3.4, 2.0, 3.4, "閱讀（多數免費）", -0.25),
+          (7.3, 3.8, 10.0, 3.8, "分潤／稿酬（比例多不公開）", 0.17), (10.0, 3.4, 7.3, 3.4, "作品", -0.25),
+          (6.0, 4.2, 6.0, 5.4, "簽約／授權", 0.0), (6.0, 1.9, 6.0, 3.0, "收入", 0.0)]
+ar = pd.DataFrame([{"x": a, "y": b, "xend": c, "yend": d, "字": t, "lx": (a + c) / 2 + (0.65 if a == c else 0), "ly": (b + d) / 2 + dy} for a, b, c, d, t, dy in ARROWS])
+p4 = (ggplot()
+      + geom_rect(bx, aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ymax", fill="色"), color=MAIN)
+      + geom_segment(ar, aes("x", "y", xend="xend", yend="yend"), color="#555555", arrow=arrow(length=0.08, type="open"))
+      + geom_text(bx, aes("x", "y", label="字"), size=13, family="Microsoft JhengHei")
+      + geom_text(ar, aes("lx", "ly", label="字"), size=11, color="#333333", family="Microsoft JhengHei")
+      + scale_fill_identity() + theme_void()
+      + theme(figure_size=(12, 6.2), plot_background=element_rect(fill="white", color="white")))
+p4.save(P("report", "figures", "fig4_business.png"), dpi=160, verbose=False)
 
 # ---------------- 圖 6（討論主題與原因類別）
 fp = [r for r in csv.DictReader(open(P("data_processed", "e_coding_firstpass.csv"), encoding="utf-8-sig")) if r["relevant_firstpass"] == "Y"]

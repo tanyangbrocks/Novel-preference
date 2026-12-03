@@ -1,6 +1,6 @@
-"""簡報 v0.3：以分析圖為主（邏輯迴歸、文字分析、主題模型、情緒、模擬、敏感度、擴散曲線）。
+"""簡報 v0.4（圖一律用 plotnine）：以分析圖為主（邏輯迴歸、文字分析、主題模型、情緒、模擬、敏感度、擴散曲線）。
 不限 5 分鐘；結果不理想的分析（情緒詞典法、主題模型）也放，並在圖上說明。
-輸出：簡報/figs/*.png、簡報/期末上台簡報_v0.3.pptx（已存在時加 --force 才覆蓋）。
+輸出：簡報/figs/*.png、簡報/期末上台簡報_v0.4.pptx（已存在時加 --force 才覆蓋）。
 """
 import contextlib
 import csv
@@ -9,13 +9,12 @@ import math
 import os
 import sys
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.colors import LinearSegmentedColormap
+from plotnine import (aes, annotate, coord_flip, element_blank, element_rect, element_text, facet_wrap, geom_col, geom_hline, geom_label,
+                      geom_line, geom_point, geom_rect, geom_segment, geom_text, geom_tile, geom_vline, ggplot, labs, scale_color_manual,
+                      scale_fill_gradient, scale_fill_gradient2, scale_fill_identity, scale_fill_manual, scale_size_continuous,
+                      scale_x_continuous, scale_x_discrete, scale_x_log10, scale_y_continuous, theme, theme_classic, theme_void)
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.oxml.ns import qn
@@ -54,8 +53,7 @@ G = quiet_import("d_gates")
 FIG = P("簡報", "figs")
 os.makedirs(FIG, exist_ok=True)
 INK, GRAY, ACC, BLUE, SUB = "#1A1A1A", "#C4C4C0", "#D96C2C", "#2F5D8A", "#666666"
-plt.rcParams.update({"font.sans-serif": ["Microsoft JhengHei"], "axes.unicode_minus": False, "font.size": 17,
-                     "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#888888", "text.color": INK})
+FONT = "Microsoft JhengHei"
 W, H = 12.4, 5.2
 
 
@@ -63,56 +61,61 @@ def read(p):
     return pd.read_csv(P(*p.split("/")), encoding="utf-8-sig")
 
 
-def new(w=W, h=H, **kw):
-    return plt.subplots(figsize=(w, h), layout="constrained", **kw)
+def theme_slide(w=W, h=H, **kw):
+    base = theme_classic(base_size=16, base_family=FONT) + theme(
+        figure_size=(w, h), text=element_text(family=FONT, color=INK), legend_title=element_text(size=13),
+        legend_text=element_text(size=12), strip_background=element_blank(), strip_text=element_text(size=15, ha="left"),
+        plot_background=element_rect(fill="white", color="white"))
+    return base + theme(**kw) if kw else base
 
 
-def save(fig, name):
-    fig.savefig(os.path.join(FIG, name + ".png"), dpi=170, facecolor="white")
-    plt.close(fig)
+NOAXIS_X = dict(axis_text_x=element_blank(), axis_ticks_major_x=element_blank(), axis_line_x=element_blank())
+NOFRAME = dict(axis_line=element_blank(), axis_ticks=element_blank())
+
+
+def save(plot, name):
+    plot.save(os.path.join(FIG, name + ".png"), dpi=170, verbose=False)
+
+
+def cat(values, order):
+    return pd.Categorical(values, categories=list(order), ordered=True)
 
 
 TOPIC = {l.strip() for l in open(P("reference", "topic_words.txt"), encoding="utf-8") if l.strip()} | {"台灣", "臺灣"}
 
 # 1 邏輯迴歸森林圖
 d = read("面向/A_讀者偏好與消費/A_邏輯迴歸_20261130.csv")
-models = list(dict.fromkeys(d["模型"]))
-fig, axes = new(ncols=2, sharex=True)
-for ax, m in zip(axes, models):
-    s = d[d["模型"] == m]
-    s = s[~s["變數"].str.contains("截距|常數")].reset_index(drop=True)
-    for i, r in s.iterrows():
-        sig = r["下限"] > 1 or r["上限"] < 1
-        col = ACC if sig else "#9A9A96"
-        ax.plot([r["下限"], r["上限"]], [i, i], color=col, lw=3)
-        ax.plot(r["勝算比"], i, "o", color=col, ms=10)
-        ax.text(r["上限"] * 1.03, i, f"{r['勝算比']:.2f}", va="center", fontsize=14, color=col)
-    ax.axvline(1, color=INK, ls="--", lw=1)
-    ax.set_yticks(range(len(s)), [v.split("（")[0] for v in s["變數"]], fontsize=14)
-    ax.invert_yaxis()
-    ax.set_title("誰用過小說平台（全體 2,000 人）" if m.startswith("一") else "誰有付費（電子圖書讀者 694 人）", fontsize=16, loc="left")
-    ax.set_xscale("log")
-    ax.set_xticks([0.7, 1, 1.5, 2, 3], ["0.7", "1", "1.5", "2", "3"])
-    ax.set_xlim(0.65, 3.4)
-    ax.minorticks_off()
-    ax.set_xlabel("勝算比（95% 區間）", fontsize=14)
-save(fig, "01_logit")
+d = d[~d["變數"].str.contains("截距|常數")].copy()
+d["模型名"] = np.where(d["模型"].str.startswith("一"), "誰用過小說平台（全體 2,000 人）", "誰有付費（電子圖書讀者 694 人）")
+d["模型名"] = cat(d["模型名"], ["誰用過小說平台（全體 2,000 人）", "誰有付費（電子圖書讀者 694 人）"])
+d["變"] = [v.split("（")[0] for v in d["變數"]]
+d["變"] = cat(d["變"], list(dict.fromkeys(d["變"]))[::-1])
+d["顯著"] = np.where((d["下限"] > 1) | (d["上限"] < 1), "區間不含 1", "區間含 1")
+d["標"] = d["勝算比"].map("{:.2f}".format)
+save(ggplot(d, aes("勝算比", "變", color="顯著")) + geom_vline(xintercept=1, linetype="dashed")
+     + geom_segment(aes(x="下限", xend="上限", y="變", yend="變"), size=1.8) + geom_point(size=4)
+     + geom_text(aes(label="標"), nudge_y=0.28, size=12, show_legend=False)
+     + facet_wrap("~模型名", ncol=2) + scale_x_log10(breaks=[0.7, 1, 1.5, 2, 3], labels=["0.7", "1", "1.5", "2", "3"])
+     + scale_color_manual(values={"區間不含 1": ACC, "區間含 1": "#9A9A96"})
+     + labs(x="勝算比（95% 區間）", y="", color="") + theme_slide(legend_position="top"), "01_logit")
 
 # 2 詞頻與關鍵詞
+NEG_W = {"沒有", "不是", "可能", "不會", "不能", "但是", "不要", "不用", "可是", "只是", "不過", "雖然"}
 wf = read("data_processed/e_wordfreq_relevant.csv")
-wf = wf[~wf["詞"].isin(TOPIC | {"沒有", "不是", "可能", "不會", "不能", "但是", "不要", "不用", "可是", "只是", "不過", "雖然"})].head(15)
+wf = wf[~wf["詞"].isin(TOPIC | NEG_W)].head(15)
 ky = read("data_processed/e_keyness.csv")
 ky = ky[~ky["詞"].isin(TOPIC)].head(15)
-fig, axes = new(ncols=2)
-for ax, (labs, vals, title) in zip(axes, [(wf["詞"], wf["次數"], "出現次數"), (ky["詞"], ky["G2"], "相對其餘留言的突出程度（G²）")]):
-    ax.barh(range(len(labs)), vals, color=[ACC if i < 3 else GRAY for i in range(len(labs))])
-    ax.set_yticks(range(len(labs)), labs, fontsize=14)
-    ax.invert_yaxis()
-    ax.set_title(title, fontsize=16, loc="left")
-    ax.tick_params(axis="x", labelsize=12)
-save(fig, "02_words")
+both = pd.concat([pd.DataFrame({"詞": wf["詞"], "值": wf["次數"], "面板": "出現次數"}),
+                  pd.DataFrame({"詞": ky["詞"], "值": ky["G2"], "面板": "相對其餘留言的突出程度（G²）"})])
+both["鍵"] = both["面板"] + "|" + both["詞"]
+both["鍵"] = cat(both["鍵"], list(both["鍵"])[::-1])
+both["面板"] = cat(both["面板"], ["出現次數", "相對其餘留言的突出程度（G²）"])
+both["色"] = [ACC if k < 3 else GRAY for k in list(range(len(wf))) + list(range(len(ky)))]
+save(ggplot(both, aes("鍵", "值", fill="色")) + geom_col(width=0.75) + coord_flip() + facet_wrap("~面板", scales="free", ncol=2)
+     + scale_fill_identity() + scale_x_discrete(labels=lambda ks: [k.split("|")[1] for k in ks]) + labs(x="", y="")
+     + theme_slide(panel_spacing_x=0.09), "02_words")
 
-# 3 詞共現網絡（自寫力導向配置）
+# 3 詞共現網絡（節點位置另行計算；線寬與數字是共現留言數，圓的大小是連結詞數）
 co = read("data_processed/e_cooccurrence.csv")
 co = co[~co["詞1"].isin(TOPIC) & ~co["詞2"].isin(TOPIC) & (co["PMI"] > 0.8)].head(55)
 big = {"中國", "市場", "出版社", "創作", "故事", "網站"}
@@ -157,66 +160,77 @@ pos /= np.abs(pos).max(0)
 rank = np.argsort(np.argsort(pos, axis=0), axis=0) / (len(nodes) - 1) * 2 - 1
 pos = 0.25 * pos + 0.75 * rank
 deg = (Adj > 0).sum(1)
-fig, ax = new()
-for _, r in co.iterrows():
-    a, b = pos[idx[r["詞1"]]], pos[idx[r["詞2"]]]
-    ax.plot([a[0], b[0]], [a[1], b[1]], color="#BBBBB6", lw=0.5 + r["共現留言數"] / 3.5, alpha=0.7, zorder=1)
-top = set(np.argsort(deg)[::-1][:6])
-for i, w in enumerate(nodes):
-    ax.scatter(*pos[i], s=120 + deg[i] * 70, color=ACC if i in top else "#9DB4CC", zorder=2, edgecolor="white", alpha=0.85)
-    ax.text(pos[i][0], pos[i][1], w, ha="center", va="center", fontsize=14, zorder=3,
-            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.72))
-ax.set_xlim(-1.12, 1.12)
-ax.set_ylim(-1.12, 1.12)
-ax.axis("off")
-save(fig, "03_network")
+seg = pd.DataFrame([{"x": pos[idx[a]][0], "y": pos[idx[a]][1], "xend": pos[idx[b]][0], "yend": pos[idx[b]][1], "共現留言數": n}
+                    for a, b, n in zip(co["詞1"], co["詞2"], co["共現留言數"])])
+nd = pd.DataFrame({"x": pos[:, 0], "y": pos[:, 1], "詞": nodes, "連結詞數": deg})
+lab = seg[seg["共現留言數"] >= 8].copy()
+lab["mx"], lab["my"] = lab["x"] * 0.55 + lab["xend"] * 0.45, lab["y"] * 0.55 + lab["yend"] * 0.45
+lab["標"] = lab["共現留言數"].astype(str)
+save(ggplot() + geom_segment(seg, aes("x", "y", xend="xend", yend="yend", size="共現留言數"), color="#C4C4C0")
+     + geom_point(nd, aes("x", "y", fill="連結詞數"), size=9, shape="o", color="white")
+     + geom_label(lab, aes("mx", "my", label="標"), size=9, color=ACC, fill="white", label_size=0, label_padding=0.1)
+     + geom_text(nd, aes("x", "y", label="詞"), size=12, nudge_y=0.085)
+     + scale_size_continuous(range=(0.4, 3.2)) + scale_fill_gradient(low="#DCE6F0", high=ACC)
+     + labs(size="線：共現留言數", fill="圓：連結詞數")
+     + scale_x_continuous(expand=(0.05, 0)) + scale_y_continuous(expand=(0.08, 0))
+     + theme_void(base_family=FONT) + theme(figure_size=(W, H), legend_position="right", plot_background=element_rect(fill="white", color="white")),
+     "03_network")
+
+# 3b 共現熱度圖
+co_all = read("data_processed/e_cooccurrence.csv")
+co_all = co_all[~co_all["詞1"].isin(TOPIC) & ~co_all["詞2"].isin(TOPIC)]
+tot = {}
+for a, b, n in zip(co_all["詞1"], co_all["詞2"], co_all["共現留言數"]):
+    tot[a] = tot.get(a, 0) + n
+    tot[b] = tot.get(b, 0) + n
+words = [w for w, _ in sorted(tot.items(), key=lambda kv: -kv[1])[:12]]
+look = {(a, b): n for a, b, n in zip(co_all["詞1"], co_all["詞2"], co_all["共現留言數"])}
+cells = pd.DataFrame([{"a": a, "b": b, "n": look.get((a, b), look.get((b, a), 0))}
+                      for i_, a in enumerate(words) for j_, b in enumerate(words) if j_ < i_])
+cells["a"] = cat(cells["a"], words[::-1])
+cells["b"] = cat(cells["b"], words)
+cells["標"] = np.where(cells["n"] > 0, cells["n"].astype(str), "")
+save(ggplot(cells, aes("b", "a", fill="n")) + geom_tile(color="white", size=1) + geom_text(aes(label="標"), size=11)
+     + scale_fill_gradient(low="#FAFAF8", high=ACC) + labs(x="", y="", fill="共現留言數")
+     + theme_slide(**NOFRAME), "03b_cooc_heat")
 
 # 4 TF-IDF
 tf = read("data_processed/e_tfidf_threads.csv")
 threads = list(dict.fromkeys(tf["討論串"]))[:6]
-fig, axes = new(nrows=2, ncols=3, h=5.4)
-for ax, t in zip(axes.flat, threads):
-    s = tf[tf["討論串"] == t].head(6)
-    ax.barh(range(len(s)), s["TFIDF"], color=[ACC] + [GRAY] * (len(s) - 1))
-    ax.set_yticks(range(len(s)), s["詞"], fontsize=13)
-    ax.invert_yaxis()
-    ax.set_xticks([])
-    ax.spines["bottom"].set_visible(False)
-    name = t.split("（")[0]
-    ax.set_title(name[:13] + ("…" if len(name) > 13 else ""), fontsize=13, loc="left")
-save(fig, "04_tfidf")
+tf = tf[tf["討論串"].isin(threads)].groupby("討論串", sort=False).head(6).copy()
+short = {t: t.split("（")[0][:13] + ("…" if len(t.split("（")[0]) > 13 else "") for t in threads}
+tf["面板"] = cat(tf["討論串"].map(short), [short[t] for t in threads])
+tf["鍵"] = tf["討論串"] + "|" + tf["詞"]
+tf["色"] = np.where(tf.groupby("討論串").cumcount() == 0, ACC, GRAY)
+tf["鍵"] = cat(tf["鍵"], list(tf["鍵"])[::-1])
+tf["標"] = tf["TFIDF"].map("{:.3f}".format)
+save(ggplot(tf, aes("鍵", "TFIDF", fill="色")) + geom_col(width=0.75) + geom_text(aes(label="標"), ha="left", size=9, nudge_y=0.001)
+     + coord_flip() + facet_wrap("~面板", scales="free", ncol=3) + scale_fill_identity()
+     + scale_x_discrete(labels=lambda ks: [k.split("|")[1] for k in ks]) + scale_y_continuous(expand=(0, 0, 0.3, 0))
+     + labs(x="", y="") + theme_slide(h=5.4, panel_spacing_x=0.07, **NOAXIS_X), "04_tfidf")
 
 # 5 主題模型
 tp = read("data_processed/e_topics_nmf.csv")
-fig, ax = new()
-for i, r in tp.iterrows():
-    ax.barh(i, r["留言占比"] * 100, color=BLUE if i == 0 else GRAY)
-    ax.text(r["留言占比"] * 100 + 0.4, i, "、".join(r["代表詞"].split("、")[:7]), va="center", fontsize=14)
-ax.set_yticks(range(len(tp)), [f"主題 {v}" for v in tp["主題"]])
-ax.invert_yaxis()
-ax.set_xlim(0, tp["留言占比"].max() * 100 + 38)
-ax.set_xlabel("占留言的比例（%）")
-save(fig, "05_topics")
+tp["名"] = cat("主題 " + tp["主題"].astype(str), ["主題 %d" % v for v in tp["主題"]][::-1])
+tp["pct"] = tp["留言占比"] * 100
+tp["字"] = [f"{v:.0f}%　" + "、".join(w.split("、")[:7]) for v, w in zip(tp["pct"], tp["代表詞"])]
+tp["色"] = np.where(tp["pct"] == tp["pct"].max(), BLUE, GRAY)
+save(ggplot(tp, aes("名", "pct", fill="色")) + geom_col(width=0.75) + geom_text(aes(label="字"), ha="left", nudge_y=0.4, size=12)
+     + coord_flip() + scale_fill_identity() + scale_y_continuous(limits=(0, tp["pct"].max() + 42))
+     + labs(x="", y="占留言的比例（%）") + theme_slide(), "05_topics")
 
 # 6 情緒（詞典法）與立場
 se = read("data_processed/e_sentiment_by_topic.csv")
 se = se[(se["詞表"] == "NTUSD＋補充詞") & se["AI 初分立場"].isin(["正面", "負面", "混合"])].reset_index(drop=True)
-fig, ax = new(h=4.8)
-for i, r in se.iterrows():
-    n = r["留言數"]
-    pos_, neg = r["分數>0"] / n * 100, r["分數<0"] / n * 100
-    ax.barh(i, pos_, color=BLUE)
-    ax.barh(i, -neg, color=ACC)
-    ax.text(pos_ + 1, i, f"{pos_:.0f}%", va="center")
-    ax.text(-neg - 1, i, f"{neg:.0f}%", va="center", ha="right")
-ax.axvline(0, color=INK, lw=1)
-ax.set_yticks(range(len(se)), [f"立場{v}（{n} 則）" for v, n in zip(se["AI 初分立場"], se["留言數"])])
-ax.invert_yaxis()
-ax.set_xlim(-60, 90)
-ax.set_xticks([])
-ax.spines["bottom"].set_visible(False)
-ax.set_title("詞典判為負向（橘）　｜　詞典判為正向（藍）", fontsize=16)
-save(fig, "06_sentiment")
+se["列"] = [f"立場{v}（{n} 則）" for v, n in zip(se["AI 初分立場"], se["留言數"])]
+long = pd.concat([pd.DataFrame({"列": se["列"], "值": se["分數>0"] / se["留言數"] * 100, "判定": "詞典判為正向"}),
+                  pd.DataFrame({"列": se["列"], "值": -se["分數<0"] / se["留言數"] * 100, "判定": "詞典判為負向"})])
+long["列"] = cat(long["列"], list(se["列"])[::-1])
+long["標"] = long["值"].abs().map("{:.0f}%".format)
+long["位"] = long["值"] + np.sign(long["值"]) * 5
+save(ggplot(long, aes("列", "值", fill="判定")) + geom_col(width=0.7) + geom_hline(yintercept=0)
+     + geom_text(aes(y="位", label="標"), size=13) + coord_flip() + scale_fill_manual(values={"詞典判為正向": BLUE, "詞典判為負向": ACC})
+     + scale_y_continuous(limits=(-40, 95)) + labs(x="", y="", fill="") + theme_slide(h=4.9, legend_position="top", **NOAXIS_X), "06_sentiment")
 
 # 7 原因 × 年份熱度圖
 fp = [r for r in csv.DictReader(open(P("data_processed", "e_coding_firstpass.csv"), encoding="utf-8-sig")) if r["relevant_firstpass"] == "Y"]
@@ -227,153 +241,117 @@ for r in fp:
         if t:
             cnt.setdefault(t, dict.fromkeys(years, 0))[r["thread_date"][:4]] += 1
 names = sorted(cnt, key=lambda t: -sum(cnt[t].values()))
-short = [n.split(" ", 1)[1] if n[:1] == "R" and " " in n else n for n in names]
-mat = np.array([[cnt[t][y] for y in years] for t in names])
-fig, ax = new()
-ax.imshow(mat, aspect="auto", cmap=LinearSegmentedColormap.from_list("o", ["#FAFAF8", "#F2C4A3", ACC]))
-for i in range(mat.shape[0]):
-    for j in range(mat.shape[1]):
-        ax.text(j, i, mat[i, j], ha="center", va="center", fontsize=14)
-ax.set_xticks(range(len(years)), years)
-ax.set_yticks(range(len(names)), short)
-ax.xaxis.tick_top()
-for s in ax.spines.values():
-    s.set_visible(False)
-ax.tick_params(length=0)
-save(fig, "07_reason_year")
+short_r = {n: n.split(" ", 1)[1] if n[:1] == "R" and " " in n else n for n in names}
+ry = pd.DataFrame([{"原因": short_r[n], "年": y, "n": cnt[n][y]} for n in names for y in years])
+ry["原因"] = cat(ry["原因"], [short_r[n] for n in names][::-1])
+save(ggplot(ry, aes("年", "原因", fill="n")) + geom_tile(color="white", size=1) + geom_text(aes(label="n"), size=12)
+     + scale_fill_gradient(low="#FAFAF8", high=ACC) + labs(x="", y="", fill="留言數") + theme_slide(**NOFRAME), "07_reason_year")
 
 # 8 創作者 × 主題矩陣
 cm = read("面向/B_創作者想法/B_想法矩陣.csv")
 cols = list(cm.columns[2:-1])
-mat = cm[cols].fillna(0).astype(int).to_numpy().T
-fig, ax = new(h=5.0)
-cmap = LinearSegmentedColormap.from_list("b", ["#EFEFEC", BLUE])
-ax.pcolormesh(mat, cmap=cmap, vmin=0, vmax=1, edgecolors="white", linewidth=2)
-labels = ["臺灣缺本土平台" if "缺乏" in c else c for c in cols]
-ax.set_yticks(np.arange(len(cols)) + 0.5, [f"{l}　{mat[i].sum()}／{mat.shape[1]}" for i, l in enumerate(labels)], fontsize=14)
-ax.set_xticks([])
-ax.invert_yaxis()
-for i, l in enumerate(labels):
-    if l == "臺灣缺本土平台":
-        ax.add_patch(plt.Rectangle((0, i), mat.shape[1], 1, fill=False, ec=ACC, lw=3))
-        ax.get_yticklabels()[i].set_color(ACC)
-for s in ax.spines.values():
-    s.set_visible(False)
-ax.tick_params(length=0)
-ax.set_xlabel(f"每一欄是一位創作者（{mat.shape[1]} 位）", fontsize=14)
-save(fig, "08_creators")
+mat = cm[cols].fillna(0).astype(int).to_numpy()
+nw = len(cm)
+row_names = [f"{'臺灣缺本土平台' if '缺乏' in c else c}　{mat[:, i].sum()}／{nw}" for i, c in enumerate(cols)]
+cr = pd.DataFrame([{"作者": a, "主題": row_names[i], "談到": "有" if mat[a, i] else "無"} for a in range(nw) for i in range(len(cols))])
+cr["主題"] = cat(cr["主題"], row_names[::-1])
+save(ggplot(cr, aes("作者", "主題", fill="談到")) + geom_tile(color="white", size=1.2)
+     + annotate("rect", xmin=-0.5, xmax=nw - 0.5, ymin=0.5, ymax=1.5, fill="none", color=ACC, size=1.5)
+     + scale_fill_manual(values={"有": BLUE, "無": "#EFEFEC"}) + labs(x=f"每一欄是一位創作者（{nw} 位）", y="", fill="有沒有談到")
+     + theme_slide(h=5.0, legend_position="top", **{**NOFRAME, "axis_text_x": element_blank()}), "08_creators")
 
 # 9 蒙地卡羅
 mc = quiet_import("d_monte_carlo")
 sam = mc.sam / 1e8
 lo, med, hi = np.percentile(sam, [5, 50, 95])
-fig, ax = new()
 h_, e_ = np.histogram(sam, bins=90, range=(0, 25))
-ctr = (e_[:-1] + e_[1:]) / 2
-ax.bar(ctr, h_ / len(sam) * 100, width=e_[1] - e_[0], color=[BLUE if lo <= c <= hi else GRAY for c in ctr])
-ax.axvline(med, color=ACC, lw=3)
-ax.text(med + 0.3, ax.get_ylim()[1] * 0.92, f"中位數 {med:.1f} 億", color=ACC, fontsize=18)
-ax.text(hi + 0.4, ax.get_ylim()[1] * 0.45, f"90% 區間\n{lo:.1f} 至 {hi:.1f} 億", fontsize=17, color=BLUE)
-ax.set_xlabel("網路小說年消費 SAM（億元）")
-ax.set_ylabel("抽樣比例（%）")
-save(fig, "09_montecarlo")
+hist = pd.DataFrame({"x": (e_[:-1] + e_[1:]) / 2, "y": h_ / len(sam) * 100})
+hist["色"] = np.where((hist["x"] >= lo) & (hist["x"] <= hi), BLUE, GRAY)
+top_y = hist["y"].max()
+save(ggplot(hist, aes("x", "y", fill="色")) + geom_col(width=e_[1] - e_[0]) + scale_fill_identity()
+     + geom_vline(xintercept=med, color=ACC, size=1.5)
+     + annotate("text", x=med + 0.4, y=top_y * 0.97, label=f"中位數 {med:.1f} 億", color=ACC, ha="left", size=15, family=FONT)
+     + annotate("text", x=hi + 0.6, y=top_y * 0.5, label=f"90% 區間\n{lo:.1f} 至 {hi:.1f} 億", color=BLUE, ha="left", size=15, family=FONT)
+     + labs(x="網路小說年消費 SAM（億元）", y="抽樣比例（%）") + theme_slide(), "09_montecarlo")
 
 # 10 敏感度（龍捲風圖）
 base = M.res["中"][2] / 1e8
 span = {}
-for key, lab, v in M.sens:
-    span.setdefault(key, {})[lab] = v / 1e8
+for key, level, v in M.sens:
+    span.setdefault(key, {})[level] = v / 1e8
 nm = {"users_share": "小說平台使用者占比", "monthly": "每月消費", "calib": "自述金額校正係數", "novel_share": "網路小說占比"}
 order = sorted(span, key=lambda k_: span[k_]["高"] - span[k_]["低"], reverse=True)
-fig, ax = new(h=4.8)
-for i, k_ in enumerate(order):
-    lo_, hi_ = span[k_]["低"], span[k_]["高"]
-    ax.barh(i, lo_ - base, left=base, color=GRAY)
-    ax.barh(i, hi_ - base, left=base, color=ACC)
-    ax.text(lo_ - 0.2, i, f"{lo_:.1f}", ha="right", va="center")
-    ax.text(hi_ + 0.2, i, f"{hi_:.1f}", ha="left", va="center")
-ax.axvline(base, color=INK, lw=1.5)
-ax.set_yticks(range(len(order)), [nm[k_] for k_ in order])
-ax.invert_yaxis()
-ax.set_xlim(0, max(span[k_]["高"] for k_ in order) + 2)
-ax.set_xlabel(f"只改一個參數時的市場規模（億元；中情境 {base:.1f}）")
-save(fig, "10_tornado")
+tor = pd.DataFrame([{"y": len(order) - i, "參數": nm[k_], "end": span[k_][lv], "取值": f"取{lv}值"} for i, k_ in enumerate(order) for lv in ("低", "高")])
+tor["xmin"] = np.minimum(tor["end"], base)
+tor["xmax"] = np.maximum(tor["end"], base)
+tor["ymin"], tor["ymax"] = tor["y"] - 0.35, tor["y"] + 0.35
+tor["位"] = tor["end"] + np.where(tor["end"] < base, -0.55, 0.55)
+tor["標"] = tor["end"].map("{:.1f}".format)
+save(ggplot(tor) + geom_rect(aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ymax", fill="取值"))
+     + geom_text(aes("位", "y", label="標"), size=13) + geom_vline(xintercept=base)
+     + scale_fill_manual(values={"取低值": GRAY, "取高值": ACC})
+     + scale_y_continuous(breaks=list(range(1, len(order) + 1)), labels=[nm[k_] for k_ in order][::-1])
+     + scale_x_continuous(limits=(0, tor["end"].max() + 2))
+     + labs(x=f"只改一個參數時的市場規模（億元；中情境 {base:.1f}）", y="", fill="") + theme_slide(h=4.9, legend_position="top"), "10_tornado")
 
 # 11 損益兩平線
 net = 0.30 - C.PAY_FEE
 mid = M.res["中"][2]
 x = np.linspace(0, 0.12, 200)
-fig, ax = new()
-for (name, v), col in zip(C.res.items(), [ACC, BLUE, "#8A8A86"]):
+lines, marks = [], []
+for name, v in C.res.items():
     F = v["total"]
-    ax.plot(x * 100, (mid * x * net - F) / 1e4, color=col, lw=3, label=f"{name}（{F/1e4:,.0f} 萬／年）")
+    lab_ = f"{name}（{F/1e4:,.0f} 萬／年）"
+    lines += [{"x": q * 100, "y": (mid * q * net - F) / 1e4, "成本": lab_} for q in x]
     be = F / net / mid * 100
-    ax.plot(be, 0, "o", color=col, ms=11)
-    ax.annotate(f"{be:.1f}%", (be, 0), xytext=(-8, 12), textcoords="offset points", color=col, fontsize=18, ha="right")
-ax.axhline(0, color=INK, lw=1)
-ax.axvline(5, color=INK, ls="--", lw=1)
-ax.text(5.15, ax.get_ylim()[0] * 0.85, "假設可取得 5%", fontsize=15)
-ax.set_xlabel("取得中情境市場的比例（%）")
-ax.set_ylabel("年淨額（萬元）")
-ax.legend(frameon=False, fontsize=15)
-save(fig, "11_breakeven")
+    marks.append({"x": be, "y": 0, "成本": lab_, "標": f"{be:.1f}%"})
+lines, marks = pd.DataFrame(lines), pd.DataFrame(marks)
+legend_order = list(dict.fromkeys(lines["成本"]))
+lines["成本"], marks["成本"] = cat(lines["成本"], legend_order), cat(marks["成本"], legend_order)
+save(ggplot(lines, aes("x", "y", color="成本")) + geom_hline(yintercept=0) + geom_vline(xintercept=5, linetype="dashed")
+     + geom_line(size=1.6) + geom_point(marks, size=4) + geom_text(marks, aes(label="標"), nudge_x=-0.35, nudge_y=170, size=14, show_legend=False)
+     + annotate("text", x=5.15, y=-1800, label="假設可取得 5%", ha="left", size=12, family=FONT)
+     + scale_color_manual(values=[ACC, BLUE, "#8A8A86"]) + labs(x="取得中情境市場的比例（%）", y="年淨額（萬元）", color="")
+     + theme_slide(legend_position="top"), "11_breakeven")
 
-# 12 EVPI 熱度圖（情境機率）
+# 12 期望淨額熱度圖（情境機率）
 COST = round(C.res["基準"]["total"], -4)
 REV = {k_: M.res[k_][2] * 0.05 * net for k_ in ("低", "中", "高")}
 pay = {k_: 3 * (REV[k_] - COST) for k_ in REV}
 pls, phs = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6], [0.0, 0.1, 0.2, 0.3]
-ev = np.array([[sum(p_ * pay[k_] for k_, p_ in (("低", pl), ("中", 1 - pl - ph), ("高", ph))) for pl in pls] for ph in phs]) / 1e4
-fig, ax = new(h=4.8)
-lim = np.abs(ev).max()
-ax.imshow(ev, aspect="auto", cmap=LinearSegmentedColormap.from_list("d", [ACC, "#FAFAF8", BLUE]), vmin=-lim, vmax=lim, origin="lower")
-for i in range(ev.shape[0]):
-    for j in range(ev.shape[1]):
-        ax.text(j, i, f"{ev[i, j]:,.0f}", ha="center", va="center", fontsize=16)
-ax.set_xticks(range(len(pls)), [f"{v:.0%}" for v in pls])
-ax.set_yticks(range(len(phs)), [f"{v:.0%}" for v in phs])
-ax.set_xlabel("低需求情境的機率")
-ax.set_ylabel("高需求情境的機率")
-ax.tick_params(length=0)
-save(fig, "12_ev_heat")
+ev = pd.DataFrame([{"低": f"{pl:.0%}", "高": f"{ph:.0%}", "v": (pl * pay["低"] + (1 - pl - ph) * pay["中"] + ph * pay["高"]) / 1e4} for ph in phs for pl in pls])
+ev["低"] = cat(ev["低"], [f"{v:.0%}" for v in pls])
+ev["高"] = cat(ev["高"], [f"{v:.0%}" for v in phs])
+ev["標"] = ev["v"].map("{:,.0f}".format)
+lim = ev["v"].abs().max()
+save(ggplot(ev, aes("低", "高", fill="v")) + geom_tile(color="white", size=1) + geom_text(aes(label="標"), size=13)
+     + scale_fill_gradient2(low=ACC, mid="#FAFAF8", high="#6E93B8", midpoint=0, limits=(-lim, lim))
+     + labs(x="低需求情境的機率", y="高需求情境的機率", fill="萬元") + theme_slide(h=4.9, **NOFRAME), "12_ev_heat")
 
 # 13 Bass 累積曲線
 t = np.linspace(0, 3, 200)
 N = G.NEED["精簡"]
-cum = np.array([G.bass(v) / G.bass(3) * N for v in t])
-fig, ax = new()
-ax.plot(t * 12, cum, color=BLUE, lw=3)
+curve = pd.DataFrame({"月": t * 12, "人": [G.bass(v) / G.bass(3) * N for v in t]})
 g6 = G.bass(0.5) / G.bass(3) * N
-for m_, v, text in ((6, g6, f"半年門檻 {g6:,.0f} 人"), (36, N, f"3 年打平 {N:,.0f} 人")):
-    ax.plot(m_, v, "o", color=ACC, ms=12)
-    ax.vlines(m_, 0, v, color=ACC, ls="--", lw=1)
-    ax.annotate(text, (m_, v), xytext=(10 if m_ < 20 else -10, 8 if m_ < 20 else -4), textcoords="offset points",
-                color=ACC, fontsize=18, ha="left" if m_ < 20 else "right")
-    if m_ < 20:
-        ax.texts[-1].set_position((-6, 34))
-ax.set_xlabel("上線後月數")
-ax.set_ylabel("累積付費者（人）")
-ax.set_xticks(range(0, 37, 6))
-ax.set_ylim(0, N * 1.12)
-ax.set_xlim(0, 37)
-save(fig, "13_bass")
+pts = pd.DataFrame({"月": [6, 36], "人": [g6, N], "標": [f"半年門檻 {g6:,.0f} 人", f"3 年打平 {N:,.0f} 人"], "lx": [6, 34.8], "ly": [g6 + 2300, N + 600]})
+save(ggplot(curve, aes("月", "人")) + geom_line(color=BLUE, size=1.6)
+     + geom_segment(pts, aes(x="月", xend="月", y=0, yend="人"), color=ACC, linetype="dashed")
+     + geom_point(pts, color=ACC, size=5) + geom_text(pts.iloc[:1], aes("lx", "ly", label="標"), color=ACC, size=15, ha="left")
+     + geom_text(pts.iloc[1:], aes("lx", "ly", label="標"), color=ACC, size=15, ha="right")
+     + scale_x_continuous(breaks=list(range(0, 37, 6)), limits=(0, 37)) + scale_y_continuous(limits=(0, N * 1.14), labels=lambda v: [f"{a:,.0f}" for a in v])
+     + labs(x="上線後月數", y="累積付費者（人）") + theme_slide(), "13_bass")
 
 # 15 態度
-fig, ax = new(h=4.8)
 labs_ = ["期待或支持", "平台已有但沒人看、不夠好", "缺平台不是主因或不看好", "談營運障礙（未表態）", "其他或無法判斷（未表態）"]
 vals_ = [8, 31, 19, 22, 25]
-ax.barh(range(5), vals_, color=[ACC, BLUE, BLUE, GRAY, GRAY])
-for i, v in enumerate(vals_):
-    ax.text(v + 0.4, i, f"{v} 則" + (f"（表態者的 {v / 58:.0%}）" if i < 3 else ""), va="center", fontsize=16)
-ax.set_yticks(range(5), labs_)
-ax.invert_yaxis()
-ax.set_xlim(0, 44)
-ax.set_xticks([])
-ax.spines["bottom"].set_visible(False)
-save(fig, "15_stance")
+st = pd.DataFrame({"態度": cat(labs_, labs_[::-1]), "n": vals_, "色": [ACC, BLUE, BLUE, GRAY, GRAY],
+                   "標": [f"{v} 則" + (f"（表態者的 {v / 58:.0%}）" if i_ < 3 else "") for i_, v in enumerate(vals_)]})
+save(ggplot(st, aes("態度", "n", fill="色")) + geom_col(width=0.72) + geom_text(aes(label="標"), ha="left", nudge_y=0.5, size=13)
+     + coord_flip() + scale_fill_identity() + scale_y_continuous(limits=(0, 46)) + labs(x="", y="")
+     + theme_slide(h=4.9, **NOAXIS_X), "15_stance")
 
 # ---------------- 簡報
-deg_order = [nodes[i] for i in np.argsort(deg)[::-1][:2]]
+deg_order = [nodes[k_] for k_ in np.argsort(deg)[::-1][:2]]
 import shutil
 for src, dst in (("fig3_platforms", "14_platforms"),):
     shutil.copyfile(P("report", "figures", src + ".png"), os.path.join(FIG, dst + ".png"))
@@ -381,7 +359,8 @@ SLIDES = [
     ("用過小說平台的人，付費勝算是 1.78 倍", "01_logit", "邏輯迴歸；橘色為 95% 區間不含 1。人口特徵幾乎無法辨識誰用小說平台（McFadden R² 0.008）。文策院 2025 調查，未加權。"),
     ("創作者談出版、讀者、稿酬，沒有人談缺平台", "08_creators", "公開說法的人工勾選（研究者初判）；跨來源可能是同一人。"),
     ("相關討論圍繞中國、出版社與網文", "02_words", "PTT 嚴格相關留言 340 則；右圖與其餘 56,139 則比較。已排除臺灣、小說、平台等主題詞。"),
-    (f"「{deg_order[0]}」與「{deg_order[1]}」連結的詞最多", "03_network", "同一則留言內共同出現；線愈粗次數愈多，圓愈大連結詞愈多。"),
+    (f"「{deg_order[0]}」與「{deg_order[1]}」連結的詞最多", "03_network", "同一則留言內共同出現。線與橘色數字是共現留言數（只標 8 則以上），圓的顏色是連結詞數；節點位置只為排版。"),
+    ("中國與市場、出版社與漫畫最常一起出現", "03b_cooc_heat", "嚴格相關留言 340 則；數字是兩詞出現在同一則留言的次數，取共現總數最高的 12 詞。"),
     ("不同討論串，切入點不同", "04_tfidf", "TF-IDF：各串相對其他串特有的詞。"),
     ("原因的聲量集中在 2020 到 2022 年", "07_reason_year", "AI 初分；2021 年的高峰主要來自單一討論串。"),
     ("主題模型分出八群，邊界仍模糊", "05_topics", "NMF，K=8，1,779 則留言。主題未命名，需對照原文核對；屬探索結果。"),
@@ -437,7 +416,7 @@ for i, (head, body) in enumerate((("1　輕量驗證（1 至 2 個月）", "找�
     text(s, 0.8, 2.55 + i * 1.45, 11.8, 0.6, body, 22, INK)
 text(s, 0.55, 6.85, 12.3, 0.5, "門檻由損益兩平倒推；願意者一成實際付費與 3 年打平為假設。", 13, SUB)
 
-OUT = P("簡報", "期末上台簡報_v0.3.pptx")
+OUT = P("簡報", "期末上台簡報_v0.4.pptx")
 if os.path.exists(OUT) and "--force" not in sys.argv:
     print("已存在，未覆蓋")
 else:
