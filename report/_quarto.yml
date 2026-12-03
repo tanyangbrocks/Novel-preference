@@ -45,18 +45,12 @@ website:
       - section: "3　讀者偏好與消費"
         href: index.html#ch03
         contents:
-          - text: "3.1　資料適用範圍"
+          - text: "3.1　官方調查中的讀者"
             href: index.html#ch03-s1
-          - text: "3.2　2025 年調查結果"
+          - text: "3.2　網路小說的界定"
             href: index.html#ch03-s2
-          - text: "3.3　2022 年調查結果"
+          - text: "3.3　使用者與付費者"
             href: index.html#ch03-s3
-          - text: "3.4　網路小說的操作型定義"
-            href: index.html#ch03-s4
-          - text: "3.5　誰是小說平台使用者與付費者"
-            href: index.html#ch03-s5
-          - text: "3.6　決策意涵與限制"
-            href: index.html#ch03-s6
       - section: "4　創作者想法"
         href: index.html#ch04
         contents:

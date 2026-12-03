@@ -1,32 +1,32 @@
 /*-- scss:defaults --*/
-// 奶油色主題（取自 C:\Portfolio：底 #FBF3DC、卡片 #EFE5C8、邊框 #E3D7B5、醒目色 #7E6725，對底色對比 4.92:1）
-$body-bg: #FBF3DC;
-$body-color: #1f1c14;
-$primary: #7E6725;
-$link-color: #7E6725;
-$link-hover-color: #5d4a17;
-$headings-color: #7E6725;
-$border-color: #E3D7B5;
-$code-bg: #EFE5C8;
-$table-border-color: #E3D7B5;
-$navbar-bg: #EFE5C8;
-$navbar-fg: #1f1c14;
-$navbar-hl: #7E6725;
+// 文章式版面（使用者 2026-12-03）：白底、黑字
+$body-bg: #FFFFFF;
+$body-color: #1a1a1a;
+$primary: #333333;
+$link-color: #333333;
+$link-hover-color: #000000;
+$headings-color: #333333;
+$border-color: #E2E2DE;
+$code-bg: #F5F5F3;
+$table-border-color: #E2E2DE;
+$navbar-bg: #F5F5F3;
+$navbar-fg: #1a1a1a;
+$navbar-hl: #333333;
 
 /*-- scss:rules --*/
-body { background: #FBF3DC; }
-#quarto-sidebar, .sidebar, #quarto-margin-sidebar { background-color: #EFE5C8; }
-#quarto-sidebar { border-right: 1px solid #E3D7B5; }
-#quarto-margin-sidebar { background-color: #EFE5C8; border-left: 1px solid #E3D7B5; }
-.sidebar-navigation .sidebar-item a, .sidebar-title a { color: #1f1c14; }
-.sidebar-navigation .sidebar-item a:hover { color: #7E6725; }
-.sidebar-navigation .sidebar-item a.in-view { color: #7E6725; font-weight: 600; }
+body { background: #FFFFFF; }
+#quarto-sidebar, .sidebar, #quarto-margin-sidebar { background-color: #F5F5F3; }
+#quarto-sidebar { border-right: 1px solid #E2E2DE; }
+#quarto-margin-sidebar { background-color: #F5F5F3; border-left: 1px solid #E2E2DE; }
+.sidebar-navigation .sidebar-item a, .sidebar-title a { color: #1a1a1a; }
+.sidebar-navigation .sidebar-item a:hover { color: #333333; }
+.sidebar-navigation .sidebar-item a.in-view { color: #333333; font-weight: 600; }
 #TOC { max-height: calc(100vh - 4.8rem); overflow-y: auto; padding-left: 1rem; padding-right: 0.5rem; }
 #TOC > h2 { padding-left: calc(0.6rem + 1px); }
 #quarto-sidebar .sidebar-menu-container { padding-top: 0.2rem; }
-h1, h2, h3, .title { color: #7E6725; }
+h1, h2, h3, .title { color: #333333; }
 a { text-underline-offset: 2px; }
-.text-muted, .quarto-title-meta, .figure-caption, figcaption, .caption, .subtitle { color: #5f5638 !important; }
+.text-muted, .quarto-title-meta, .figure-caption, figcaption, .caption, .subtitle { color: #555555 !important; }
 
 
 // 右側「本頁目錄」：一律展開（不依賴 Quarto 的捲動腳本，直接開檔案時也看得到）
@@ -38,27 +38,27 @@ a { text-underline-offset: 2px; }
 // 左側離線搜尋框與結果清單
 #rsearch { position: relative; margin: 0.3rem 0 0.1rem; }
 // 搜尋框：比照 Google 搜尋框的比例（細邊框、全圓角膠囊、約 40px 高、左側放大鏡圖示）
-#rsearch input { width: 100%; height: 2rem; padding: 0 0.9rem 0 2.2rem; font-size: 0.85rem; border: 1px solid #E3D7B5; border-radius: 1.5rem; background-color: #FBF3DC; color: #1f1c14;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%237E6725' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><line x1='16.5' y1='16.5' x2='21' y2='21'/></svg>");
+#rsearch input { width: 100%; height: 2rem; padding: 0 0.9rem 0 2.2rem; font-size: 0.85rem; border: 1px solid #E2E2DE; border-radius: 1.5rem; background-color: #FFFFFF; color: #1a1a1a;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><line x1='16.5' y1='16.5' x2='21' y2='21'/></svg>");
   background-repeat: no-repeat; background-position: 0.75rem center; transition: box-shadow 0.15s ease, border-color 0.15s ease; }
-#rsearch input::placeholder { color: #8a7d57; }
+#rsearch input::placeholder { color: #808080; }
 #rsearch input:hover { box-shadow: 0 1px 6px rgba(80, 62, 18, 0.22); border-color: transparent; }
 #rsearch input:focus { outline: none; border-color: transparent; box-shadow: 0 1px 8px rgba(80, 62, 18, 0.3); }
 #rsearch input::-webkit-search-cancel-button { cursor: pointer; }
 #rsearch-results { display: none; position: absolute; z-index: 1050; left: 0; right: 0; max-height: 60vh; overflow-y: auto; margin-top: 4px;
-  background: #FBF3DC; border: 1px solid #E3D7B5; border-radius: 1.2rem; box-shadow: 0 4px 14px rgba(80, 62, 18, 0.22); overflow-x: hidden; }
-#rsearch-results .rs-hit { padding: 0.45rem 0.7rem; cursor: pointer; font-size: 0.85rem; border-bottom: 1px solid #E3D7B5; }
-#rsearch-results .rs-hit:hover { background: #EFE5C8; }
-#rsearch-results .rs-where { color: #7E6725; font-weight: 600; font-size: 0.75rem; }
-#rsearch-results .rs-none { padding: 0.6rem 0.7rem; font-size: 0.85rem; color: #5f5638; }
+  background: #FFFFFF; border: 1px solid #E2E2DE; border-radius: 1.2rem; box-shadow: 0 4px 14px rgba(80, 62, 18, 0.22); overflow-x: hidden; }
+#rsearch-results .rs-hit { padding: 0.45rem 0.7rem; cursor: pointer; font-size: 0.85rem; border-bottom: 1px solid #E2E2DE; }
+#rsearch-results .rs-hit:hover { background: #F5F5F3; }
+#rsearch-results .rs-where { color: #333333; font-weight: 600; font-size: 0.75rem; }
+#rsearch-results .rs-none { padding: 0.6rem 0.7rem; font-size: 0.85rem; color: #555555; }
 #rsearch-results mark { background: #EAD9A0; color: inherit; padding: 0 1px; }
 .search-hit { background: #EAD9A0; outline: 3px solid #EAD9A0; border-radius: 4px; transition: background 0.6s ease; }
 
 // 提示框：全部換成主題色系（奶油底、細邊框、深金色標題列）；各類型只用同色系的深淺區分
-.callout.callout { border-radius: 0.625rem; background: #F4EBD0; border: 1px solid #E3D7B5; border-left-width: 0.3rem; box-shadow: none; }
+.callout.callout { border-radius: 0.625rem; background: #F5F5F3; border: 1px solid #E2E2DE; border-left-width: 0.3rem; box-shadow: none; }
 .callout.callout-style-default .callout-body { background: transparent; }
-.callout.callout-style-default .callout-title { background-color: #E3D7B5 !important; color: #1f1c14 !important; border-top-right-radius: 0.5rem; }
-.callout-note.callout { border-left-color: #7E6725 !important; }
+.callout.callout-style-default .callout-title { background-color: #E2E2DE !important; color: #1a1a1a !important; border-top-right-radius: 0.5rem; }
+.callout-note.callout { border-left-color: #333333 !important; }
 .callout-tip.callout { border-left-color: #6b7a3a !important; }
 .callout-warning.callout { border-left-color: #A4672B !important; }
 .callout-important.callout { border-left-color: #94453a !important; }
@@ -69,34 +69,34 @@ a { text-underline-offset: 2px; }
 // 固定在畫面底部的章節橫幅（上一章｜目前章節｜下一章；內容由 reveal.html 隨捲動更新）
 // 位置與寬度由 reveal.html 對齊「兩側欄之間的整個中間區域」，上緣一條細線、無圓角，底色半透明並模糊背景
 #chapter-bar { position: fixed; bottom: 0; z-index: 1030; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  height: 2.8rem; padding: 0 1.2rem; background: rgba(251, 243, 220, 0.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  border-top: 1px solid rgba(227, 215, 181, 0.9); border-radius: 0; font-size: 0.88rem; }
-#chapter-bar a { color: #1f1c14; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 32%; border-radius: 0.4rem; }
-#chapter-bar a:hover { color: #7E6725; }
+  height: 2.8rem; padding: 0 1.2rem; background: rgba(255, 255, 255, 0.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(226, 226, 222, 0.9); border-radius: 0; font-size: 0.88rem; }
+#chapter-bar a { color: #1a1a1a; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 32%; border-radius: 0.4rem; }
+#chapter-bar a:hover { color: #333333; }
 #chapter-bar a:focus:not(:focus-visible) { outline: none; }
-#chapter-bar a:focus-visible { outline: 2px solid #7E6725; outline-offset: 2px; }
-#chapter-bar .cb-cur { color: #7E6725; font-weight: 600; text-align: center; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#chapter-bar a:focus-visible { outline: 2px solid #333333; outline-offset: 2px; }
+#chapter-bar .cb-cur { color: #333333; font-weight: 600; text-align: center; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body { padding-bottom: 2.8rem; }
-.rs-author { color: #5f5638; font-size: 0.9rem; margin: 0.3rem 0 0.6rem; }
+.rs-author { color: #555555; font-size: 0.9rem; margin: 0.3rem 0 0.6rem; }
 @media print { #chapter-bar { display: none; } body { padding-bottom: 0; } }
 
 // 捲動桿：套用主題配色（細、圓角、金褐色滑桿，底色同頁面）
-* { scrollbar-width: thin; scrollbar-color: #C9B77F transparent; }
-html { scrollbar-color: #C9B77F #FBF3DC; }
-#quarto-sidebar, #quarto-sidebar .sidebar-menu-container { scrollbar-color: #C9B77F #EFE5C8; }
+* { scrollbar-width: thin; scrollbar-color: #C4C4C0 transparent; }
+html { scrollbar-color: #C4C4C0 #FFFFFF; }
+#quarto-sidebar, #quarto-sidebar .sidebar-menu-container { scrollbar-color: #C4C4C0 #F5F5F3; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #C9B77F; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
-::-webkit-scrollbar-thumb:hover { background: #7E6725; background-clip: padding-box; }
+::-webkit-scrollbar-thumb { background: #C4C4C0; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: #333333; background-clip: padding-box; }
 ::-webkit-scrollbar-button { display: none; }
 
 
 // 右側「本頁目錄」的目前位置標示：改用 reveal.html 自己追蹤的 .in-view（Quarto 內建的 .active 一律不顯示）
-#TOC a.active:not(.in-view) { border-left-color: #E3D7B5 !important; color: inherit !important; font-weight: inherit; }
-#TOC a.in-view { border-left: 2px solid #7E6725 !important; color: #7E6725 !important; font-weight: 600; }
-#TOC a.in-chapter { color: #7E6725 !important; }
+#TOC a.active:not(.in-view) { border-left-color: #E2E2DE !important; color: inherit !important; font-weight: inherit; }
+#TOC a.in-view { border-left: 2px solid #333333 !important; color: #333333 !important; font-weight: 600; }
+#TOC a.in-chapter { color: #333333 !important; }
 #TOC a:focus:not(:focus-visible) { outline: none; }
-#TOC a:focus-visible { outline: 2px solid #7E6725; outline-offset: 1px; }
+#TOC a:focus-visible { outline: 2px solid #333333; outline-offset: 1px; }
 #quarto-sidebar a:focus:not(:focus-visible) { outline: none; }
 
 // 左右兩側欄滑到底後，不要再把滾動帶到中間的內文（捲動鏈）
@@ -105,7 +105,7 @@ html { scrollbar-color: #C9B77F #FBF3DC; }
 // 表格：透明底、細線、標題列以醒目色分隔（不做上浮或陰影）
 table { border-radius: 0.625rem; }
 .table > :not(caption) > * > * { background-color: transparent; }
-table thead th { border-bottom: 2px solid #7E6725; color: #1f1c14; }
+table thead th { border-bottom: 2px solid #333333; color: #1a1a1a; }
 
 // 圖片：圓角（滑過不浮起）
 figure img, .quarto-figure img { border-radius: 0.625rem; }
@@ -124,12 +124,12 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 
 // 左右側欄收合：收合時隱藏側欄並把空間還給中間內文（只在寬螢幕；窄螢幕由 Quarto 自己處理）
 // 收合按鈕：三條線圖示，放在畫面左上角與右上角（參考電子書閱讀器的選單鈕）
-.rs-toggle { position: fixed; top: 0.7rem; z-index: 1040; width: 2.5rem; height: 2.5rem; padding: 0; border: none; border-radius: 50%; background: transparent; color: #5f5638; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+.rs-toggle { position: fixed; top: 0.7rem; z-index: 1040; width: 2.5rem; height: 2.5rem; padding: 0; border: none; border-radius: 50%; background: transparent; color: #555555; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
 #rs-toggle-left { left: 0.7rem; }
 #rs-toggle-right { right: 1.6rem; }
-.rs-toggle:hover { background: rgba(126, 103, 37, 0.14); color: #7E6725; }
+.rs-toggle:hover { background: rgba(126, 103, 37, 0.14); color: #333333; }
 .rs-toggle:focus:not(:focus-visible) { outline: none; }
-.rs-toggle:focus-visible { outline: 2px solid #7E6725; outline-offset: 1px; }
+.rs-toggle:focus-visible { outline: 2px solid #333333; outline-offset: 1px; }
 // 為按鈕預留空間，避免蓋住側欄的標題與目錄標題
 @media (min-width: 992px) {
   #quarto-sidebar .sidebar-header, #quarto-sidebar .sidebar-title { padding-top: 0.3rem; }
@@ -185,7 +185,7 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 #quarto-document-content h1.title { font-size: 2.1rem; }
 #quarto-document-content .subtitle { font-size: 1.1rem; }
 
-// 內文排版規範：中文行高 1.8、段距 0.9em、內文填滿欄寬（使用者 2026-12-03 不要大片留白）、標題上下留白、表格／提示框／圖上下 1.2rem
+// 內文排版規範：中文行高 1.8、段距 0.9em、標題上下留白、表格／提示框／圖上下 1.2rem
 #quarto-document-content { line-height: 1.8; }
 #quarto-document-content p { margin-bottom: 0.9em; text-indent: 0; }
 #quarto-document-content li { margin-bottom: 0.3rem; }
@@ -199,8 +199,35 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 
 // 章與章之間的分隔線（各章 section.level1，第一章除外）
 #quarto-document-content section.level1 + section.level1 {
-  border-top: 1px solid #CBBE8F;
+  border-top: 1px solid #E2E2DE;
   margin-top: 3.5rem;
   padding-top: 2.2rem;
 }
 #quarto-document-content section.level1 + section.level1 > h1 { margin-top: 0; }
+
+// ============ 文章式版面（使用者 2026-12-03 看過第 3 章試版後套用全文） ============
+// 窄欄置中、襯線、首行縮排、段距小、標題小而黑、表格上下粗線；左右側欄預設收起（reveal.html）。
+#quarto-document-content, #title-block-header { max-width: 40em; width: 100%; margin-left: auto; margin-right: auto; }
+#quarto-document-content, #title-block-header { font-family: "Times New Roman", "Noto Serif TC", "PMingLiU", "MingLiU", serif; }
+#quarto-document-content { font-size: 1.05rem; line-height: 1.85; text-align: justify; }
+#title-block-header { text-align: center; }
+#title-block-header .quarto-title-meta { display: flex; justify-content: center; }
+#quarto-document-content p { text-indent: 2em; margin-bottom: 0.4em; }
+#quarto-document-content figure p, #quarto-document-content figcaption, #quarto-document-content table p,
+#quarto-document-content li p, #quarto-document-content header p { text-indent: 0; }
+#quarto-document-content h1, #quarto-document-content h2 { text-align: center; border-bottom: none; padding-bottom: 0; }
+#quarto-document-content h1 { font-size: 1.35rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1.2rem; }
+#quarto-document-content h2 { font-size: 1.12rem; font-weight: 700; margin-top: 1.8rem; margin-bottom: 0.9rem; }
+#quarto-document-content h3 { font-size: 1.05rem; font-weight: 700; margin-top: 1.3rem; margin-bottom: 0.6rem; }
+#quarto-document-content h1.title { font-size: 1.6rem; }
+#quarto-document-content section.level1 + section.level1 { border-top: none; margin-top: 3rem; padding-top: 0; }
+#quarto-document-content a { text-decoration: none; }
+#quarto-document-content a[href^="http"] { text-decoration: underline; }
+#quarto-document-content table { text-align: left; font-size: 0.9rem; border-radius: 0; border-top: 1.5px solid #222; border-bottom: 1.5px solid #222; }
+#quarto-document-content table thead th { border-bottom: 1px solid #222; }
+#quarto-document-content figure img, #quarto-document-content .quarto-figure img { border-radius: 0; }
+#quarto-document-content figcaption, #quarto-document-content caption { text-align: center; font-size: 0.9rem; }
+// 圖在窄欄內字太小，寬螢幕時讓圖比文字欄寬
+@media (min-width: 1200px) {
+  #quarto-document-content div[id^="fig-"] { width: 134%; max-width: 134%; margin-left: -17%; }
+}

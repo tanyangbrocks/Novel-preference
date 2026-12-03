@@ -185,7 +185,8 @@ document.addEventListener("DOMContentLoaded", function () {
       get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
       set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
     };
-    var off = { left: st.get("rs-left-off") === "1", right: st.get("rs-right-off") === "1" };
+    // 預設收起（文章式版面）；使用者按過展開鈕就記住
+    var off = { left: st.get("rs-left-off") !== "0", right: st.get("rs-right-off") !== "0" };
     var els = { left: document.querySelector("#quarto-sidebar"), right: document.querySelector("#quarto-margin-sidebar") };
     var ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     var btn = { left: document.createElement("button"), right: document.createElement("button") };
