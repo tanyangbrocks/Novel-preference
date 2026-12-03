@@ -211,7 +211,8 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 #quarto-document-content, #title-block-header { font-family: "Times New Roman", "Noto Serif TC", "PMingLiU", "MingLiU", serif; }
 #quarto-document-content { font-size: 1.05rem; line-height: 1.85; text-align: justify; }
 #title-block-header { text-align: center; }
-#title-block-header .quarto-title-meta { display: flex; justify-content: center; }
+#title-block-header .quarto-title-meta { display: block !important; text-align: center; }
+#title-block-header .quarto-title-meta > div, #title-block-header .quarto-title-meta p { text-align: center; text-indent: 0; }
 #quarto-document-content p { text-indent: 2em; margin-bottom: 0.4em; }
 #quarto-document-content figure p, #quarto-document-content figcaption, #quarto-document-content table p,
 #quarto-document-content li p, #quarto-document-content header p { text-indent: 0; }
