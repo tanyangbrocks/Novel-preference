@@ -151,11 +151,11 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 }
 
 // 寬螢幕（或瀏覽器縮小）：Quarto 的格線有固定最大寬度，多出的寬度全落在右側目錄外面，形成一片空白。
-// 改成右側目錄貼齊右緣、內文欄置中；左側欄寬度（100+50+50px+1.5em）維持原樣。收合側欄時由上面優先度較高的規則接手。
+// 改成右側目錄貼齊右緣、內文欄填滿中間；左側欄寬度（100+50+50px+1.5em）維持原樣。收合側欄時由上面優先度較高的規則接手。
 @media (min-width: 1200px) {
   body.docked .page-columns {
-    grid-template-columns: [screen-start] 1.5em [screen-start-inset page-start] 100px [page-start-inset] 50px [body-start-outset] 50px [body-start] minmax(1.5em, 1fr)
-      [body-content-start] minmax(500px, 62em) [body-content-end] minmax(1.5em, 1fr) [body-end] 0px [body-end-outset] 200px [page-end-inset] 0px [page-end] 0px [screen-end-inset] 0px [screen-end];
+    grid-template-columns: [screen-start] 1.5em [screen-start-inset page-start] 100px [page-start-inset] 50px [body-start-outset] 50px [body-start] 1.5em
+      [body-content-start] minmax(500px, 1fr) [body-content-end] 1.5em [body-end] 0px [body-end-outset] 200px [page-end-inset] 0px [page-end] 0px [screen-end-inset] 0px [screen-end];
   }
 }
 
@@ -185,11 +185,9 @@ figure img, .quarto-figure img { border-radius: 0.625rem; }
 #quarto-document-content h1.title { font-size: 2.1rem; }
 #quarto-document-content .subtitle { font-size: 1.1rem; }
 
-// 內文排版規範：中文行高 1.8、段距 0.9em、欄寬約 40 字、標題上下留白、表格／提示框／圖上下 1.2rem
+// 內文排版規範：中文行高 1.8、段距 0.9em、內文填滿欄寬（使用者 2026-12-03 不要大片留白）、標題上下留白、表格／提示框／圖上下 1.2rem
 #quarto-document-content { line-height: 1.8; }
 #quarto-document-content p { margin-bottom: 0.9em; text-indent: 0; }
-#quarto-document-content > section p, #quarto-document-content section.level1 > p, #quarto-document-content section.level2 > p,
-#quarto-document-content section.level3 > p, #quarto-document-content li { max-width: 42em; }
 #quarto-document-content li { margin-bottom: 0.3rem; }
 #quarto-document-content h1 { margin-top: 2.5rem; margin-bottom: 0.8rem; }
 #quarto-document-content h2 { margin-top: 2rem; margin-bottom: 0.7rem; }
