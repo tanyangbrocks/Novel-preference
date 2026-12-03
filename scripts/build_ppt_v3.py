@@ -115,68 +115,7 @@ save(ggplot(both, aes("鍵", "值", fill="色")) + geom_col(width=0.75) + coord_
      + scale_fill_identity() + scale_x_discrete(labels=lambda ks: [k.split("|")[1] for k in ks]) + labs(x="", y="")
      + theme_slide(panel_spacing_x=0.09), "02_words")
 
-# 3 詞共現網絡（節點位置另行計算；線寬與數字是共現留言數，圓的大小是連結詞數）
-co = read("data_processed/e_cooccurrence.csv")
-co = co[~co["詞1"].isin(TOPIC) & ~co["詞2"].isin(TOPIC) & (co["PMI"] > 0.8)].head(55)
-big = {"中國", "市場", "出版社", "創作", "故事", "網站"}
-adj = {}
-for a, b in zip(co["詞1"], co["詞2"]):
-    adj.setdefault(a, set()).add(b)
-    adj.setdefault(b, set()).add(a)
-# 只留最大的相連群，避免孤立小群占版面
-seen, comps = set(), []
-for w in adj:
-    if w not in seen:
-        stack, comp = [w], set()
-        while stack:
-            v = stack.pop()
-            if v not in seen:
-                seen.add(v)
-                comp.add(v)
-                stack.extend(adj[v])
-        comps.append(comp)
-main_ = max(comps, key=len)
-co = co[co["詞1"].isin(main_)]
-nodes = sorted(set(co["詞1"]) | set(co["詞2"]))
-idx = {w: i for i, w in enumerate(nodes)}
-rng = np.random.default_rng(7)
-pos = rng.uniform(-1, 1, (len(nodes), 2))
-Adj = np.zeros((len(nodes), len(nodes)))
-for _, r in co.iterrows():
-    Adj[idx[r["詞1"]], idx[r["詞2"]]] = Adj[idx[r["詞2"]], idx[r["詞1"]]] = r["Jaccard"]
-k = 1.4 / math.sqrt(len(nodes))
-for it in range(600):
-    diff = pos[:, None, :] - pos[None, :, :]
-    dist = np.sqrt((diff ** 2).sum(-1)) + 1e-3
-    rep = (k * k / dist ** 2)[:, :, None] * diff
-    att = -(dist * (Adj > 0) * (0.35 + Adj) / k * 0.35)[:, :, None] * diff
-    force = (rep + att).sum(1) - pos * 0.06
-    step = 0.06 * (1 - it / 600) + 0.002
-    ln = np.linalg.norm(force, axis=1, keepdims=True) + 1e-9
-    pos += force / ln * np.minimum(ln, step)
-pos -= pos.mean(0)
-pos /= np.abs(pos).max(0)
-# 與排名座標混合，把擠在中間的節點拉開
-rank = np.argsort(np.argsort(pos, axis=0), axis=0) / (len(nodes) - 1) * 2 - 1
-pos = 0.25 * pos + 0.75 * rank
-deg = (Adj > 0).sum(1)
-seg = pd.DataFrame([{"x": pos[idx[a]][0], "y": pos[idx[a]][1], "xend": pos[idx[b]][0], "yend": pos[idx[b]][1], "共現留言數": n}
-                    for a, b, n in zip(co["詞1"], co["詞2"], co["共現留言數"])])
-nd = pd.DataFrame({"x": pos[:, 0], "y": pos[:, 1], "詞": nodes, "連結詞數": deg})
-lab = seg[seg["共現留言數"] >= 8].copy()
-lab["mx"], lab["my"] = lab["x"] * 0.55 + lab["xend"] * 0.45, lab["y"] * 0.55 + lab["yend"] * 0.45
-lab["標"] = lab["共現留言數"].astype(str)
-save(ggplot() + geom_segment(seg, aes("x", "y", xend="xend", yend="yend", size="共現留言數"), color="#C4C4C0")
-     + geom_point(nd, aes("x", "y", fill="連結詞數"), size=9, shape="o", color="white")
-     + geom_label(lab, aes("mx", "my", label="標"), size=9, color=ACC, fill="white", label_size=0, label_padding=0.1)
-     + geom_text(nd, aes("x", "y", label="詞"), size=12, nudge_y=0.085)
-     + scale_size_continuous(range=(0.4, 3.2)) + scale_fill_gradient(low="#DCE6F0", high=ACC)
-     + labs(size="線：共現留言數", fill="圓：連結詞數")
-     + scale_x_continuous(expand=(0.05, 0)) + scale_y_continuous(expand=(0.08, 0))
-     + theme_void(base_family=FONT) + theme(figure_size=(W, H), legend_position="right", plot_background=element_rect(fill="white", color="white")),
-     "03_network")
-
-# 3b 共現熱度圖
+# 3 詞共現熱度圖
 co_all = read("data_processed/e_cooccurrence.csv")
 co_all = co_all[~co_all["詞1"].isin(TOPIC) & ~co_all["詞2"].isin(TOPIC)]
 tot = {}
@@ -351,7 +290,6 @@ save(ggplot(st, aes("態度", "n", fill="色")) + geom_col(width=0.72) + geom_te
      + theme_slide(h=4.9, **NOAXIS_X), "15_stance")
 
 # ---------------- 簡報
-deg_order = [nodes[k_] for k_ in np.argsort(deg)[::-1][:2]]
 import shutil
 for src, dst in (("fig3_platforms", "14_platforms"),):
     shutil.copyfile(P("report", "figures", src + ".png"), os.path.join(FIG, dst + ".png"))
@@ -359,7 +297,6 @@ SLIDES = [
     ("用過小說平台的人，付費勝算是 1.78 倍", "01_logit", "邏輯迴歸；橘色為 95% 區間不含 1。人口特徵幾乎無法辨識誰用小說平台（McFadden R² 0.008）。文策院 2025 調查，未加權。"),
     ("創作者談出版、讀者、稿酬，沒有人談缺平台", "08_creators", "公開說法的人工勾選（研究者初判）；跨來源可能是同一人。"),
     ("相關討論圍繞中國、出版社與網文", "02_words", "PTT 嚴格相關留言 340 則；右圖與其餘 56,139 則比較。已排除臺灣、小說、平台等主題詞。"),
-    (f"「{deg_order[0]}」與「{deg_order[1]}」連結的詞最多", "03_network", "同一則留言內共同出現。線與橘色數字是共現留言數（只標 8 則以上），圓的顏色是連結詞數；節點位置只為排版。"),
     ("中國與市場、出版社與漫畫最常一起出現", "03b_cooc_heat", "嚴格相關留言 340 則；數字是兩詞出現在同一則留言的次數，取共現總數最高的 12 詞。"),
     ("不同討論串，切入點不同", "04_tfidf", "TF-IDF：各串相對其他串特有的詞。"),
     ("原因的聲量集中在 2020 到 2022 年", "07_reason_year", "AI 初分；2021 年的高峰主要來自單一討論串。"),
