@@ -1,6 +1,6 @@
 """期末上台簡報（5 分鐘，8 張）。圖為 PowerPoint 原生圖表，可直接在 PowerPoint 修改。
 數字來自報告第 3、4、6、7、9 章；改報告數字時要同步改本檔。
-輸出：簡報/期末上台簡報_v0.1.pptx（若檔案已被手動修改，請改版號再輸出，避免覆蓋）。
+輸出：簡報/期末上台簡報_v0.2.pptx（若檔案已被手動修改，請改版號再輸出，避免覆蓋）。
 """
 import os
 import sys
@@ -16,7 +16,7 @@ from pptx.util import Inches, Pt
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "簡報", "期末上台簡報_v0.1.pptx")
+OUT = os.path.join(ROOT, "簡報", "期末上台簡報_v0.2.pptx")
 FONT = "Microsoft JhengHei"
 INK = RGBColor(0x1A, 0x1A, 0x1A)
 SUB = RGBColor(0x66, 0x66, 0x66)
@@ -166,11 +166,11 @@ text(s, 10.4, 2.6, 2.6, 0.9, "5%", 54, ACC, True)
 text(s, 10.4, 3.7, 2.6, 1.8, "假設新平台能取得的市場比例", 20, SUB)
 
 # 8 建議
-s = slide("先驗證，再做 3 人的窄題材原型", "通過條件與門檻為研究者設定。",
-          "（約 45 秒）我的建議是有條件、分階段進入。先花一兩個月訪談創作者、對讀者做問卷；通過才做 3 人的窄題材原型，半年內看付費人數；前兩關都過才擴大。任何一關不通過就停。不建議一開始就做通用大平台。")
-steps = [("1　輕量驗證", "1 至 2 個月", ["訪談 10 至 15 位創作者", "讀者問卷 100 份以上"]),
-         ("2　窄題材原型", "6 個月內，3 人", ["愛情、推理、奇幻擇一二", "公開分潤，先補貼作者"]),
-         ("3　擴大", "前兩階段通過", ["固定成本低於損益兩平", "才增加題材與投入"])]
+s = slide("先驗證，再做 3 人的窄題材原型", "門檻由損益兩平倒推；轉換比例 10% 與 3 年打平為假設。",
+          "（約 45 秒）我的建議是有條件、分階段進入。門檻不是隨意訂的：精簡團隊要打平約需 1.6 萬名付費者，我由這個數字倒推。先訪談創作者、對讀者做問卷；通過才做 3 人原型，半年要有約 1,800 名付費者，才追得上 3 年打平；之後用實際數字決定要不要擴大。")
+steps = [("1　輕量驗證", "1 至 2 個月", ["訪談找創作者轉換條件", "讀者付費意願須高於 14%"]),
+         ("2　窄題材原型", "6 個月內，3 人", ["愛情、推理、奇幻擇一二", "半年付費者約 1,800 人"]),
+         ("3　擴大", "前兩階段通過", ["以實際數字重算", "3 年內可打平才擴大"])]
 for i, (head, when, items) in enumerate(steps):
     x = 0.7 + i * 4.1
     box = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(1.9), Inches(3.8), Inches(3.5))
@@ -180,7 +180,7 @@ for i, (head, when, items) in enumerate(steps):
     text(s, x + 0.2, 2.1, 3.4, 0.7, head, 28, ACC if i == 0 else INK, True)
     text(s, x + 0.2, 2.95, 3.4, 0.5, when, 18, SUB)
     text(s, x + 0.2, 3.75, 3.5, 1.5, items, 19)
-text(s, 0.7, 5.8, 12, 0.7, "停止條件：創作者不願轉換、讀者不願付費、需求落在低情境，任一成立即不進入", 20, INK, True)
+text(s, 0.7, 5.8, 12, 0.7, "停止條件：找不到轉換條件、付費意願不足、需求落在低情境，任一成立即停", 20, INK, True)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 if os.path.exists(OUT) and "--force" not in sys.argv:

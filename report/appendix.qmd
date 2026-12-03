@@ -125,3 +125,33 @@ $$
 $p_j$ 是情境機率。EVPI 是驗證費用的上限。蒙地卡羅版本把加總換成 50,000 次抽樣的平均，損益兩平機率是 $R \ge F$ 的抽樣比例。
 
 PESTEL 與五力的強弱判斷，依各章證據做推論，不是量化結果。
+
+## 關卡門檻的倒推
+
+門檻由損益兩平反向推算（McGrath 與 MacMillan，1995）。損益兩平付費者 $N^* = F / v$，精簡成本下 $F$ 約 406 萬元、$v$ 約 249 元，$N^*$ 約 16,320 人，占中情境小說平台使用者（約 116 萬人）的 1.4%。
+
+原型門檻假設付費者依 Bass 擴散模型累積，累積比例為
+
+$$
+A(t) = \frac{1 - e^{-(p+q)t}}{1 + (q/p)\,e^{-(p+q)t}}
+$$
+
+以 $T$ 年達到 $N^*$ 為目標時，半年門檻是 $N^* \times A(0.5)/A(T)$。取 $p = 0.03$、$q = 0.38$（Mahajan 等，1995）、$T = 3$，約為 $N^*$ 的 10.9%，即 1,776 人；$p$ 在 0.01 至 0.03、$q$ 在 0.3 至 0.5 時為 8.5% 至 12.0%。這組參數來自一般新產品，沒有小說平台的實證值。
+
+讀者付費意願的門檻是 $N^* / (U c)$，$U$ 是可接觸的小說平台使用者，$c$ 是表示願意者中實際付費的比例。問卷意願與實際購買有落差（Morwitz，2014），$c$ 沒有資料，假設為 10%，得 14%；$c$ 為 5% 或 20% 時分別是 28% 與 7%。能接觸的人少於 116 萬時，門檻應提高。
+
+訪談以資訊飽和為準，同質群體約 12 次（Guest 等，2006）。比例的抽樣誤差為 $\pm 1.96\sqrt{p(1-p)/n}$，$p = 0.5$ 時 12 人約 ±28%，100 份約 ±10%。
+
+## 參考文獻
+
+Bansal, H. S., Taylor, S. F., & James, Y. (2005). "Migrating" to new service providers: Toward a unifying framework of consumers' switching behaviors. *Journal of the Academy of Marketing Science, 33*(1), 96–115.
+
+Cooper, R. G. (1990). Stage-gate systems: A new tool for managing new products. *Business Horizons, 33*(3), 44–54.
+
+Guest, G., Bunce, A., & Johnson, L. (2006). How many interviews are enough? An experiment with data saturation and variability. *Field Methods, 18*(1), 59–82.
+
+Mahajan, V., Muller, E., & Bass, F. M. (1995). Diffusion of new products: Empirical generalizations and managerial uses. *Marketing Science, 14*(3).
+
+McGrath, R. G., & MacMillan, I. C. (1995). Discovery-driven planning. *Harvard Business Review, 73*(4), 44–54.
+
+Morwitz, V. G. (2014). Consumers' purchase intentions and their behavior. *Foundations and Trends in Marketing.*

@@ -117,6 +117,10 @@ website:
             href: index.html#chA-s3
           - text: "決策分析的假設與算法"
             href: index.html#chA-s4
+          - text: "關卡門檻的倒推"
+            href: index.html#chA-s5
+          - text: "參考文獻"
+            href: index.html#chA-s6
 
 lang: zh-Hant
 language: _language-zh-Hant.yml
