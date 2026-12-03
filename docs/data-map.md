@@ -67,6 +67,7 @@
 | `scripts/d_cost_bottom_up.py` | 固定成本由下而上推估（薪資來源 `data_raw/mol/`，本機）→ `面向/D_商業環境/D_成本由下而上_20261201.csv`、`面向/D_商業環境/D_成本由下而上_20261201.md` |
 | `scripts/e_topic_sentiment.py` | NMF 主題、詞典法情緒、詞共現、熵新詞（探索）→ `data_processed/e_topics_nmf.csv`、`e_sentiment_by_topic.csv`、`e_cooccurrence.csv`、`e_newwords.csv`、`面向/E_網路討論/E_主題與情緒補充_20261201.md` |
 | `scripts/build_oral_ppt.py` | 期末上台簡報（5 分鐘）→ `簡報/期末上台簡報_v0.1.pptx` |
+| `scripts/d_gates.py` | 關卡門檻倒推與文獻查證程度 → `面向/D_商業環境/D_關卡門檻倒推_20261203.md` |
 | `scripts/d_monte_carlo.py` | 蒙地卡羅模擬（SAM、SOM、損益兩平機率、EVPI，四種假設變體）→ `面向/D_商業環境/D_蒙地卡羅_20261130.csv`、`面向/D_商業環境/D_蒙地卡羅_20261130.md`、`report/figures/fig14_montecarlo.png` |
 | `docs/course-usage-log.md` | 報告使用的課堂內容紀錄（用了什麼、怎麼用、刻意不用的理由） |
 | `docs/decision-tools.md` | 決策工具清單（策略管理與作業管理的資料型決策工具、來源、與本專案的對應） |
