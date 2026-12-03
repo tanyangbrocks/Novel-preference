@@ -25,16 +25,12 @@ website:
       - section: "1　研究動機與問題"
         href: index.html#ch01
         contents:
-          - text: "1.1　動機"
+          - text: "1.1　動機與主問題"
             href: index.html#ch01-s1
-          - text: "1.2　相關研究與背景"
+          - text: "1.2　相關研究"
             href: index.html#ch01-s2
-          - text: "1.3　成功標準"
+          - text: "1.3　判斷標準與研究範圍"
             href: index.html#ch01-s3
-          - text: "1.4　主問題與三個核心疑問"
-            href: index.html#ch01-s4
-          - text: "1.5　研究範圍與排除項目"
-            href: index.html#ch01-s5
       - section: "2　資料與方法"
         href: index.html#ch02
         contents:
@@ -54,98 +50,62 @@ website:
       - section: "4　創作者想法"
         href: index.html#ch04
         contents:
-          - text: "4.1　資料"
+          - text: "4.1　資料與主題分布"
             href: index.html#ch04-s1
-          - text: "4.2　結果"
+          - text: "4.2　對本土平台的態度與創作困難"
             href: index.html#ch04-s2
-          - text: "4.3　核心疑問：創作者對本土平台缺位的態度"
-            href: index.html#ch04-s3
-          - text: "4.4　平台選擇原因與創作困難"
-            href: index.html#ch04-s4
       - section: "5　平台供給與制度"
         href: index.html#ch05
         contents:
-          - text: "5.1　查核方法"
+          - text: "5.1　查核方法與基本功能"
             href: index.html#ch05-s1
-          - text: "5.2　臺灣平台的基本功能"
+          - text: "5.2　分潤與海外對照"
             href: index.html#ch05-s2
-          - text: "5.3　平台差異：分潤透明度與提領條件"
-            href: index.html#ch05-s3
-          - text: "5.4　海外對照"
-            href: index.html#ch05-s4
-          - text: "5.5　決策意涵與限制"
-            href: index.html#ch05-s5
       - section: "6　商業環境"
         href: index.html#ch06
         contents:
-          - text: "6.1　角色與金流"
+          - text: "6.1　角色、金流與營運公司"
             href: index.html#ch06-s1
-          - text: "6.2　營運公司與財務揭露"
+          - text: "6.2　市場規模與推估"
             href: index.html#ch06-s2
-          - text: "6.3　市場規模"
+          - text: "6.3　分潤與誘因"
             href: index.html#ch06-s3
-          - text: "6.4　市場規模推估"
-            href: index.html#ch06-s4
-          - text: "6.5　分潤與誘因"
-            href: index.html#ch06-s5
-          - text: "6.6　決策意涵與限制"
-            href: index.html#ch06-s6
       - section: "7　網路討論"
         href: index.html#ch07
         contents:
-          - text: "7.1　資料與樣本量"
+          - text: "7.1　資料與時間分布"
             href: index.html#ch07-s1
-          - text: "7.2　時間分布"
+          - text: "7.2　原因與用詞"
             href: index.html#ch07-s2
-          - text: "7.3　主題與原因"
+          - text: "7.3　其他社群的觀點"
             href: index.html#ch07-s3
-          - text: "7.4　文字分析"
+          - text: "7.4　對臺灣平台的態度"
             href: index.html#ch07-s4
-          - text: "7.5　Dcard 讀者觀點"
-            href: index.html#ch07-s5
-          - text: "7.6　巴哈姆特輕小說綜合版"
-            href: index.html#ch07-s6
-          - text: "7.7　新建臺灣平台之討論"
-            href: index.html#ch07-s7
-          - text: "7.8　對臺灣平台的態度"
-            href: index.html#ch07-s8
-          - text: "7.9　與創作者說法的對照"
-            href: index.html#ch07-s9
       - section: "8　證據對照與整合"
         href: index.html#ch08
         contents:
           - text: "8.1　證據對照表"
             href: index.html#ch08-s1
-          - text: "8.2　細項問題之回答程度"
+          - text: "8.2　回答程度與資料缺口"
             href: index.html#ch08-s2
-          - text: "8.3　資料缺口"
-            href: index.html#ch08-s3
       - section: "9　建議與待驗證假說"
         href: index.html#ch09
         contents:
-          - text: "9.1　對主問題的回答"
+          - text: "9.1　挑戰與機會"
             href: index.html#ch09-s1
-          - text: "9.2　挑戰：有資料支持者"
+          - text: "9.2　資訊不透明作為進入障礙"
             href: index.html#ch09-s2
-          - text: "9.3　機會：待驗證假說"
+          - text: "9.3　決策工具的分析"
             href: index.html#ch09-s3
-          - text: "9.4　資訊不透明作為進入障礙"
+          - text: "9.4　最終建議"
             href: index.html#ch09-s4
-          - text: "9.5　正反證據的對照"
-            href: index.html#ch09-s5
-          - text: "9.6　決策工具的分析"
-            href: index.html#ch09-s6
-          - text: "9.7　最終建議"
-            href: index.html#ch09-s7
       - section: "10　限制與後續"
         href: index.html#ch10
         contents:
-          - text: "10.1　推論限制"
+          - text: "10.1　研究限制"
             href: index.html#ch10-s1
-          - text: "10.2　資料與方法的限制"
+          - text: "10.2　後續研究"
             href: index.html#ch10-s2
-          - text: "10.3　後續研究"
-            href: index.html#ch10-s3
       - section: "附錄　方法與參數說明"
         href: index.html#chA
         contents:
