@@ -10,7 +10,7 @@ title: "創作者想法"
 
 這些說法談得最多的是出版與簽約機會，其次是跨平台經營、讀者規模與流量、稿酬與收益。盜文與平台的臺灣或非臺灣考量各有幾位談到。明確談「臺灣缺乏本土平台」的是零位，見 @fig-creators。
 
-![創作者公開說法談到哪些主題](figures/fig2_creators.png){#fig-creators}
+![29 位創作者各自談到的主題（研究者初判）](figures/pro_creators.png){#fig-creators}
 
 ## 對本土平台的態度與創作困難
 
