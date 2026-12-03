@@ -104,11 +104,11 @@ p3.save(P("report", "figures", "fig3_platforms.png"), dpi=160, verbose=False)
 fig, ax = plt.subplots(figsize=(12, 7))
 fig.patch.set_facecolor("white")
 ax.set_xlim(0, 12)
-ax.set_ylim(0, 7)
+ax.set_ylim(0.7, 6.55)
 ax.axis("off")
 
 
-def box(x, y, w, h, t, c="#DCE6F0", fs=10):
+def box(x, y, w, h, t, c="#DCE6F0", fs=13):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.05", fc=c, ec=MAIN))
     ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=fs)
 
@@ -116,7 +116,7 @@ def box(x, y, w, h, t, c="#DCE6F0", fs=10):
 def arrow(x1, y1, x2, y2, t="", dy=0.15):
     ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="->", color="#555"))
     if t:
-        ax.text((x1 + x2) / 2, (y1 + y2) / 2 + dy, t, ha="center", fontsize=8.5, color="#333")
+        ax.text((x1 + x2) / 2, (y1 + y2) / 2 + dy, t, ha="center", fontsize=10.5, color="#333")
 
 
 box(0.2, 3.0, 1.8, 1.2, "讀者")
@@ -130,12 +130,6 @@ arrow(7.3, 3.8, 10.0, 3.8, "分潤／稿酬（比例多不公開）")
 arrow(10.0, 3.4, 7.3, 3.4, "作品", -0.3)
 arrow(6.0, 4.2, 6.0, 5.4, "簽約／授權", 0.0)
 arrow(6.0, 1.9, 6.0, 3.0, "收入", 0.0)
-ax.text(0.2, 0.2,
-        "營運公司（經濟部商工登記，2026-11-29）：CxC＝創利內容（資本額 5,000 萬、2021 設立）；KadoKado＝臺灣角川（2.58 億、1999；日本 KADOKAWA 子公司）；\n"
-        "鏡文學＝鏡文學股份（10 億、2017）與精鏡傳媒（16 億、2016）；POPO＝城邦文化（8.55 億、1996；旗下城邦原創運營，使用者提供，未用官方頁面驗證）。\n"
-        "四家公司均不在上市、公開發行、上櫃、興櫃名單；POPO 母集團 TOM 2025 年報：臺灣出版集團營收 7.15 億港元（含全部出版業務）；可比公司：閱文集團 FY2025 收入約 73.7 億人民幣（一手，新聞稿）。",
-        fontsize=8, va="bottom")
-ax.text(6, 6.85, "商業關係圖（角色與金流；比例與金額多未公開）", ha="center", fontsize=12)
 fig.savefig(P("report", "figures", "fig4_business.png"), dpi=160, facecolor="white")
 plt.close(fig)
 

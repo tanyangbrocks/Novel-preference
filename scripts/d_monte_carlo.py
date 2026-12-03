@@ -45,7 +45,10 @@ rng = np.random.default_rng(20261130)
 N = 50_000
 POP = M.POP
 TAU, H = 0.30, 3
-COSTS = {"精簡": 300e4, "基準": 500e4, "擴大": 1000e4}
+import d_cost_bottom_up as C  # noqa: E402
+
+NET = TAU - C.PAY_FEE
+COSTS = {k: round(v["total"], -4) for k, v in C.res.items()}
 
 us = rng.beta(M.n_net + 0.5, M.n - M.n_net + 0.5, N)
 mask = (M.ebook & M.net).values
@@ -73,7 +76,7 @@ def simulate(mode, cap_par):
     novel = tri_ppf(u2, 0.2, 0.4, 0.6)
     cap = tri_ppf(u3, *cap_par)
     sam = POP * us * monthly * 12 * calib * novel
-    return sam, sam * cap, sam * cap * TAU, calib, novel, cap
+    return sam, sam * cap, sam * cap * NET, calib, novel, cap
 
 
 VARIANTS = {
@@ -87,7 +90,7 @@ sam, som, rev, calib, novel, cap = SIM["A 獨立，取得 2%／5%／19%"]
 
 pct = (5, 25, 50, 75, 95)
 rows = []
-for name, arr, unit, div in (("SAM（網路小說年消費）", sam, "億元", 1e8), ("SOM（新平台可取得）", som, "萬元", 1e4), ("平台年收入（SOM×30%）", rev, "萬元", 1e4)):
+for name, arr, unit, div in (("SAM（網路小說年消費）", sam, "億元", 1e8), ("SOM（新平台可取得）", som, "萬元", 1e4), ("平台年收入（SOM×27.25%）", rev, "萬元", 1e4)):
     q = np.percentile(arr, pct) / div
     rows.append([name, unit] + [f"{x:,.1f}" for x in q] + [f"{arr.mean() / div:,.1f}"])
 vr = []
@@ -134,7 +137,7 @@ d1 = hist(sam, 1e8, "SAM　網路小說年消費（億元）", MAIN)
 d2 = hist(som, 1e8, "SOM　新平台可取得（億元）", MAIN)
 dd = pd.concat([d1, d2])
 dd["面板"] = pd.Categorical(dd["面板"], categories=["SAM　網路小說年消費（億元）", "SOM　新平台可取得（億元）"], ordered=True)
-be = COSTS["基準"] / TAU / 1e8   # 基準成本的損益兩平消費額（億元）
+be = COSTS["基準"] / NET / 1e8   # 基準成本的損益兩平消費額（億元）
 vl = pd.DataFrame({"x": [np.log10(np.median(sam) / 1e8), np.log10(np.median(som) / 1e8), np.log10(be)],
                    "面板": pd.Categorical(["SAM　網路小說年消費（億元）", "SOM　新平台可取得（億元）", "SOM　新平台可取得（億元）"], categories=list(dd["面板"].cat.categories), ordered=True)})
 tick_vals = [0.01, 0.1, 1, 10, 100]
@@ -144,7 +147,7 @@ p = (ggplot(dd, aes("x", "密度", fill="fill")) + geom_col(width=0.04) + scale_
      + facet_wrap("~面板", scales="free", ncol=2)
      + scale_x_continuous(breaks=[np.log10(v) for v in tick_vals], labels=[f"{v:g}" for v in tick_vals])
      + labs(title="蒙地卡羅模擬：網路小說市場與新平台可取得的規模", x="億元新臺幣／年（對數座標）", y="抽樣比例",
-            caption=f"抽樣 {N:,} 次。橘線為中位數；黑色虛線是基準成本 500 萬元／年所需的消費額（{be * 1e4:,.0f} 萬元，平台抽成 30%）。" + chr(10) + "此為各參數獨立的情形（變體 A），其餘變體見第 9 章與附錄。")
+            caption=f"抽樣 {N:,} 次。橘線為中位數；黑色虛線是基準成本 {COSTS['基準']/1e4:,.0f} 萬元／年所需的消費額（{be * 1e4:,.0f} 萬元，抽成 30% 扣金流 2.75%）。" + chr(10) + "此為各參數獨立的情形（變體 A），其餘變體見第 9 章與附錄。")
      + theme_report((11, 4.6)) + theme(plot_caption=element_text(size=8, ha="left", linespacing=1.6, margin={"t": 10})))
 p.save(P("report", "figures", "fig14_montecarlo.png"), dpi=160, verbose=False)
 
@@ -154,7 +157,7 @@ vrt = chr(10).join(f"| {a} | {b:,.1f} | {c:,.1f} | {d:,.1f} |" for a, b, c, d in
 sn = "\n".join(f"| {k} | {v:.2f} |" for k, v in sens)
 md = f"""# D　蒙地卡羅模擬（2026-11-30）
 
-把市場推估的每個參數改成機率分布，抽樣 {N:,} 次。小說平台使用者占比與每月消費由調查資料推得（Beta 與自助法）；校正係數、網路小說占比、取得比例是三角分布的假設；抽成 30%、期間 {H} 年、固定成本是假設；各參數視為獨立。
+把市場推估的每個參數改成機率分布，抽樣 {N:,} 次。小說平台使用者占比與每月消費由調查資料推得（Beta 與自助法）；校正係數、網路小說占比、取得比例是三角分布的假設；抽成 30%（扣金流手續費 2.75%）與期間 {H} 年是假設，固定成本由薪資與編制推估；各參數視為獨立。
 
 ## 分布
 | 量 | 單位 | P5 | P25 | 中位數 | P75 | P95 | 平均 |
