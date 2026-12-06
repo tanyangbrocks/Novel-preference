@@ -73,6 +73,7 @@
 | `scripts/build_ppt_v3.py` | 以分析圖為主的簡報 → `簡報/期末上台簡報_v0.4.pptx` |
 | `scripts/build_oral_ppt.py` | 期末上台簡報（5 分鐘）→ `簡報/期末上台簡報_v0.2.pptx` |
 | `scripts/d_gates.py` | 關卡門檻倒推與文獻查證程度 → `面向/D_商業環境/D_關卡門檻倒推_20261203.md` |
+| `面向/D_商業環境/D_參數查證_20261207.md` | 假設參數的外部數字查證（校正係數、取得比例、編制），尚未寫進模型 |
 | `scripts/d_monte_carlo.py` | 蒙地卡羅模擬（SAM、SOM、損益兩平機率、EVPI，四種假設變體）→ `面向/D_商業環境/D_蒙地卡羅_20261130.csv`、`面向/D_商業環境/D_蒙地卡羅_20261130.md`、`report/figures/fig14_montecarlo.png` |
 | `docs/course-usage-log.md` | 報告使用的課堂內容紀錄（用了什麼、怎麼用、刻意不用的理由） |
 | `docs/decision-tools.md` | 決策工具清單（策略管理與作業管理的資料型決策工具、來源、與本專案的對應） |
