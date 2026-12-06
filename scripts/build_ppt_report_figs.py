@@ -1,5 +1,5 @@
 ﻿"""參考用簡報：每頁一張報告原圖（report/figures），順序與圖號同報告，不另外重畫。
-圖題取自各章 .qmd 的圖說。輸出：簡報/期末上台簡報_v0.6.pptx（已存在時加 --force 才覆蓋）。
+圖題取自各章 .qmd 的圖說。輸出：簡報/期末上台簡報_v0.7.pptx（已存在時加 --force 才覆蓋）。
 """
 import glob
 import os
@@ -13,10 +13,10 @@ from pptx.util import Inches, Pt
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORT = os.path.join(ROOT, "report")
-OUT = os.path.join(ROOT, "簡報", "期末上台簡報_v0.6.pptx")
+OUT = os.path.join(ROOT, "簡報", "期末上台簡報_v0.7.pptx")
 
 figs = []
-for path in sorted(glob.glob(os.path.join(REPORT, "[01]*.qmd"))):
+for path in sorted(glob.glob(os.path.join(REPORT, "[01]*.qmd"))) + [os.path.join(REPORT, "appendix.qmd")]:
     figs += re.findall(r"!\[([^\]]+)\]\((figures/[^)]+)\)", open(path, encoding="utf-8").read())
 
 prs = Presentation()
