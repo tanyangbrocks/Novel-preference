@@ -106,7 +106,7 @@ $N$ 是 15–64 歲人口，$p_e$、$p_n$ 是電子圖書讀者與小說平台�
 | 電子圖書讀者占比 | 34.7%（694／2,000） | 確切 | 消費趨勢調查，網路樣本、未加權 |
 | 用過小說相關平台者占比 | 7.3%（95% 區間 6.2–8.4%） | 確切（僅抽樣誤差） | 同上 |
 | 每月電子閱讀消費 | 小說平台使用者約 266 元，全體電子圖書讀者約 181 元 | 推估 | 金額組距中點換算，1,001 元以上設 1,200 元 |
-| 自述金額的校正係數 | 低 0.20、中 0.28、高 0.35 | 假設（有外部數字夾出範圍） | 兩端由兩個由上而下的電子書規模除以調查自述總額：文化部出版業者電子書收入約 24 億元，Statista 估計約 42 億元（商業估計，匯率以 32 計）；中值為平均 |
+| 自述金額的校正係數 | 低 0.20、中 0.28、高 0.35 | 假設（有外部數字夾出範圍） | 兩端由兩個由上而下的電子書規模除以調查自述總額：文化部報告換算的出版業者電子書收入約 20 至 29 億元（取約 24 億元），Statista 估計約 42 億元（商業估計，匯率以 32 計，未能核對原頁）；中值為平均 |
 | 網路小說占電子閱讀消費 | 低 20%、中 40%、高 60% | 假設 | 沒有資料 |
 | 新平台取得比例 | 低 2%、中 5%、高 19% | 假設 | 高值取 CxC 使用者占小說平台使用者的比例 |
 
@@ -152,7 +152,7 @@ PESTEL 與五力的強弱判斷，依各章證據做推論，不是量化結果�
 
 ## 關卡門檻的倒推
 
-門檻由損益兩平反向推算（McGrath 與 MacMillan，1995）。損益兩平付費者 $N^* = F / v$，精簡成本下 $F$ 約 406 萬元、$v$ 約 139 元，$N^*$ 約 29,143 人，占中情境小說平台使用者（約 116 萬人）的 2.5%。
+門檻由損益兩平反向推算。McGrath 與 MacMillan（1995）的做法是先定新事業必要的利潤（原文建議至少 10%），再算出需要的收入，並在里程碑檢驗假設後才投入下一步；本研究把必要利潤設為零，即損益兩平。損益兩平付費者 $N^* = F / v$，精簡成本下 $F$ 約 406 萬元、$v$ 約 139 元，$N^*$ 約 29,143 人，占中情境小說平台使用者（約 116 萬人）的 2.5%。
 
 原型門檻假設付費者依 Bass 擴散模型累積，累積比例為
 
@@ -160,22 +160,20 @@ $$
 A(t) = \frac{1 - e^{-(p+q)t}}{1 + (q/p)\,e^{-(p+q)t}}
 $$
 
-以 $T$ 年達到 $N^*$ 為目標時，半年門檻是 $N^* \times A(0.5)/A(T)$。取 $p = 0.03$、$q = 0.38$（Mahajan 等，1995）、$T = 3$，約為 $N^*$ 的 10.9%，即 3,171 人；$p$ 在 0.01 至 0.03、$q$ 在 0.3 至 0.5 時為 8.5% 至 12.0%。這組參數來自一般新產品，沒有小說平台的實證值。
+以 $T$ 年達到 $N^*$ 為目標時，半年門檻是 $N^* \times A(0.5)/A(T)$。取 $p = 0.03$、$q = 0.38$（常被引用的平均值，轉引自 Mahajan 等，1995）、$T = 3$，約為 $N^*$ 的 10.9%，即 3,171 人；$p$ 在 0.01 至 0.03、$q$ 在 0.3 至 0.5 時為 8.5% 至 12.0%。這組參數來自一般新產品，沒有小說平台的實證值。
 
-讀者付費意願的門檻是 $N^* / (U c)$，$U$ 是可接觸的小說平台使用者，$c$ 是表示願意者中實際付費的比例。問卷意願與實際購買有落差（Morwitz，2014），$c$ 沒有資料，假設為 10%，得 25%；$c$ 為 5% 或 20% 時分別是 50% 與 13%。能接觸的人少於 116 萬時，門檻應提高。
+讀者付費意願的門檻是 $N^* / (U c)$，$U$ 是可接觸的小說平台使用者，$c$ 是表示願意者中實際付費的比例。問卷意願與實際購買有落差，可能高估也可能低估，需以實際銷售校正（Armstrong 等，2000，引 Morrison 與 Manski 的研究），$c$ 沒有資料，假設為 10%，應由原型階段的實際銷售校正，得 25%；$c$ 為 5% 或 20% 時分別是 50% 與 13%。能接觸的人少於 116 萬時，門檻應提高。
 
-訪談以資訊飽和為準，同質群體約 12 次（Guest 等，2006）。比例的抽樣誤差為 $\pm 1.96\sqrt{p(1-p)/n}$，$p = 0.5$ 時 12 人約 ±28%，100 份約 ±10%。
+訪談以資訊飽和為準。Guest 等（2006）在相對同質、目標狹窄的樣本中發現，12 次訪談內達到飽和，6 次內已出現主要主題；他們引述的文獻對異質樣本建議 12 至 20 次。創作者來自不同平台與背景，12 次宜視為下限。比例的抽樣誤差為 $\pm 1.96\sqrt{p(1-p)/n}$，$p = 0.5$ 時 12 人約 ±28%，100 份約 ±10%。
 
 ## 參考文獻
 
-Bansal, H. S., Taylor, S. F., & James, Y. (2005). "Migrating" to new service providers: Toward a unifying framework of consumers' switching behaviors. *Journal of the Academy of Marketing Science, 33*(1), 96–115.
-
-Cooper, R. G. (1990). Stage-gate systems: A new tool for managing new products. *Business Horizons, 33*(3), 44–54.
+Armstrong, J. S., Morwitz, V. G., & Kumar, V. (2000). Sales forecasts for existing consumer products and services: Do purchase intentions contribute to accuracy? (MPRA Paper No. 81689). University Library of Munich.
 
 Guest, G., Bunce, A., & Johnson, L. (2006). How many interviews are enough? An experiment with data saturation and variability. *Field Methods, 18*(1), 59–82.
 
-Mahajan, V., Muller, E., & Bass, F. M. (1995). Diffusion of new products: Empirical generalizations and managerial uses. *Marketing Science, 14*(3).
+Mahajan, V., Muller, E., & Bass, F. M. (1995). Diffusion of new products: Empirical generalizations and managerial uses. *Marketing Science, 14*(3). （轉引自 Bass 擴散模型的英文維基百科條目，未讀原文。）
 
-McGrath, R. G., & MacMillan, I. C. (1995). Discovery-driven planning. *Harvard Business Review, 73*(4), 44–54.
+McGrath, R. G., & MacMillan, I. C. (1995). Discovery-driven planning. *Harvard Business Review, 73*(4), July–August.
 
-Morwitz, V. G. (2014). Consumers' purchase intentions and their behavior. *Foundations and Trends in Marketing.*
+文化部統計處（2025）。2024 年臺灣文化內容產業調查報告：圖書、雜誌、漫畫、原創圖像產業。

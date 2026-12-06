@@ -60,7 +60,7 @@ t4 = "、".join(f"n={n} 為 ±{v:.0%}" for n, v in moe.items())
 
 md = f"""# D　關卡門檻倒推（2026-12-03，草稿，門檻已寫進報告第 9 章與附錄）
 
-做法：先定「要打平必須成立什麼」，再倒推每一關的門檻（McGrath 與 MacMillan 1995 的反向損益表），分階段檢核（Cooper 1990）。
+做法：先定「要打平必須成立什麼」，再倒推每一關的門檻（McGrath 與 MacMillan 1995 的反向損益表），在里程碑檢驗假設後才投入下一步。
 
 ## 一、打平需要多少付費者
 每位付費者每年帶給平台 {PAYER:,.0f} 元；中情境小說平台使用者約 {USERS/1e4:,.0f} 萬人。
@@ -79,7 +79,7 @@ md = f"""# D　關卡門檻倒推（2026-12-03，草稿，門檻已寫進報告�
 原本寫的「一到兩成」落在目標 2 至 3 年的結果附近。
 
 ## 三、讀者付費意願門檻
-問卷的「願意付費」不等於實際付費（Morwitz 2014 回顧購買意圖與行為的落差）。精簡規模需要小說平台使用者的 {need_ratio['精簡']:.1%} 成為付費者。若表示願意的人中實際付費的比例為 c，問卷需要的願意比例是 {need_ratio['精簡']:.1%}／c。c 沒有資料，是假設：
+問卷的「願意付費」不等於實際付費，意圖資料可能高估或低估實際購買（Armstrong、Morwitz、Kumar 2000，引 Morrison 1979 與 Manski 1990），需以實際銷售校正。精簡規模需要小說平台使用者的 {need_ratio['精簡']:.1%} 成為付費者。若表示願意的人中實際付費的比例為 c，問卷需要的願意比例是 {need_ratio['精簡']:.1%}／c。c 沒有資料，是假設：
 
 | 願意者中實際付費比例 c | 問卷需要的願意比例 |
 |---|---|
@@ -98,16 +98,16 @@ md = f"""# D　關卡門檻倒推（2026-12-03，草稿，門檻已寫進報告�
 2. 原型：以精簡規模、3 年打平為目標，半年付費者約 {gate[('精簡', 3)]:,.0f} 人（未採用的 2 年打平為 {gate[('精簡', 2)]:,.0f} 人）。
 3. 擴大：實際付費人數與成本重新代入上表，打平年限仍在目標內才擴大。
 
-## 文獻與查證程度
+## 文獻與查證程度（2026-12-07 已讀可取得的全文）
 | 文獻 | 用途 | 查證程度 |
 |---|---|---|
-| McGrath, R. G., & MacMillan, I. C. (1995). Discovery-driven planning. Harvard Business Review, 73(4), 44–54. | 倒推法 | 書目與反向損益表概念由次級來源確認，原文未讀 |
-| Cooper, R. G. (1990). Stage-gate systems: A new tool for managing new products. Business Horizons, 33(3), 44–54. | 分階段關卡 | 書目確認，原文未讀 |
-| Bass, F. M. (1969). A new product growth for model consumer durables. Management Science, 15(5), 215–227. | 擴散曲線 | 公式由維基條目確認；本篇書目未另行查證 |
-| Mahajan, V., Muller, E., & Bass, F. M. (1995). Diffusion of new products: Empirical generalizations and managerial uses. Marketing Science, 14(3). | p、q 平均值 | 維基條目引註，原文未讀 |
-| Morwitz, V. G. (2014). Consumers' purchase intentions and their behavior. Foundations and Trends in Marketing. | 意願與行為落差 | 書目與主旨由搜尋摘要確認，原文未讀 |
-| Guest, G., Bunce, A., & Johnson, L. (2006). How many interviews are enough? Field Methods, 18(1), 59–82. | 訪談人數 | 摘要內容由索引頁確認，原文未讀 |
-| Bansal, H. S., Taylor, S. F., & James, Y. (2005). "Migrating" to new service providers. Journal of the Academy of Marketing Science, 33(1), 96–115. | 訪談題目架構（推力、拉力、牽絆） | 書目與架構由次級來源確認，原文未讀 |
+| McGrath, R. G., & MacMillan, I. C. (1995). Discovery-driven planning. Harvard Business Review, 73(4), July–August. | 倒推法、里程碑檢驗 | 已讀複印版全文：先定必要利潤（建議至少 10%）再算需要的收入；里程碑檢驗假設。本研究把必要利潤設為零 |
+| Guest, G., Bunce, A., & Johnson, L. (2006). How many interviews are enough? Field Methods, 18(1), 59–82. | 訪談人數 | 已讀全文：同質、目標狹窄的樣本在 12 次內飽和、6 次出現主要主題；異質樣本引述文獻建議 12 至 20 次 |
+| Armstrong, J. S., Morwitz, V. G., & Kumar, V. (2000). Sales forecasts for existing consumer products and services. MPRA Paper 81689. | 意願與實際購買的落差 | 已讀工作論文：意圖資料常高估或低估實際購買，應以銷售資料校正 |
+| Mahajan, V., Muller, E., & Bass, F. M. (1995). Diffusion of new products. Marketing Science, 14(3). | p、q 平均值 | 轉引自維基條目，原文未讀 |
+| 文化部統計處（2025）。2024 年臺灣文化內容產業調查報告：圖書、雜誌、漫畫、原創圖像產業。 | 校正係數低端與業者收入校驗 | 已讀：電子書占 12.75%（前一年 10.26%）、紙本營業額 138.18 與 200.12 億、收入結構等 |
+
+已移除未取得原文的 Cooper（1990）、Bansal 等（2005）、Morwitz（2014）。
 
 ## 限制
 - Bass 的參數來自一般新產品（多為耐久財），小說平台付費沒有實證參數。
@@ -116,13 +116,13 @@ md = f"""# D　關卡門檻倒推（2026-12-03，草稿，門檻已寫進報告�
 md += r"""
 ## 附錄草稿（已放入報告附錄，以報告為準）
 
-關卡門檻由損益兩平倒推（McGrath 與 MacMillan，1995），分階段檢核（Cooper，1990）。損益兩平付費者 $N^* = F / v$。付費者累積採用比例假設依 Bass 擴散模型：
+關卡門檻由損益兩平倒推（McGrath 與 MacMillan，1995）。損益兩平付費者 $N^* = F / v$。付費者累積採用比例假設依 Bass 擴散模型：
 
 $$
 A(t) = \frac{1 - e^{-(p+q)t}}{1 + (q/p)\,e^{-(p+q)t}}
 $$
 
-若目標是 $T$ 年達到 $N^*$，半年時的門檻是 $N^* \times A(0.5)/A(T)$，$p = 0.03$、$q = 0.38$（Mahajan、Muller、Bass，1995）。讀者付費意願門檻是 $N^* / (U c)$，$U$ 是可接觸的小說平台使用者，$c$ 是表示願意者中實際付費的比例（假設）。訪談人數依資訊飽和（Guest 等，2006），問卷誤差為 $\pm 1.96\sqrt{p(1-p)/n}$。
+若目標是 $T$ 年達到 $N^*$，半年時的門檻是 $N^* \times A(0.5)/A(T)$，$p = 0.03$、$q = 0.38$（常被引用的平均值，轉引自 Mahajan 等，1995）。讀者付費意願門檻是 $N^* / (U c)$，$U$ 是可接觸的小說平台使用者，$c$ 是表示願意者中實際付費的比例（假設）。訪談人數依資訊飽和（Guest 等，2006；異質樣本宜 12 至 20 次），問卷誤差為 $\pm 1.96\sqrt{p(1-p)/n}$。
 """
 open(os.path.join(ROOT, "面向", "D_商業環境", "D_關卡門檻倒推_20261203.md"), "w", encoding="utf-8").write(md)
 print(md)
