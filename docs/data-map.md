@@ -67,6 +67,7 @@
 | `scripts/d_cost_bottom_up.py` | 固定成本由下而上推估（薪資來源 `data_raw/mol/`，本機）→ `面向/D_商業環境/D_成本由下而上_20261201.csv`、`面向/D_商業環境/D_成本由下而上_20261201.md` |
 | `scripts/e_topic_sentiment.py` | NMF 主題、詞典法情緒、詞共現、熵新詞（探索）→ `data_processed/e_topics_nmf.csv`、`e_sentiment_by_topic.csv`、`e_cooccurrence.csv`、`e_newwords.csv`、`面向/E_網路討論/E_主題與情緒補充_20261201.md` |
 | `scripts/report_figs_pro.py` | 報告用分析圖（plotnine）→ `report/figures/pro_*.png` |
+| `scripts/build_ppt_faces.py` | 五面向結構簡報與講稿 → `簡報/期末上台簡報_v0.9.pptx`、`簡報/講稿大綱.md` |
 | `scripts/build_ppt_story.py` | 有主線的簡報與講稿 → `簡報/期末上台簡報_v0.8.pptx`、`簡報/講稿大綱.md` |
 | `scripts/build_ppt_report_figs.py` | 以報告原圖組成的參考簡報 → `簡報/期末上台簡報_v0.7.pptx` |
 | `scripts/build_ppt_v3.py` | 以分析圖為主的簡報 → `簡報/期末上台簡報_v0.4.pptx` |
