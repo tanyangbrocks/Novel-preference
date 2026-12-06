@@ -232,7 +232,7 @@ save(ggplot(tor) + geom_rect(aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ym
 # 11 損益兩平線
 net = 0.30 - C.PAY_FEE
 mid = M.res["中"][2]
-x = np.linspace(0, 0.12, 200)
+x = np.linspace(0, 0.21, 200)
 lines, marks = [], []
 for name, v in C.res.items():
     F = v["total"]
@@ -245,7 +245,7 @@ legend_order = list(dict.fromkeys(lines["成本"]))
 lines["成本"], marks["成本"] = cat(lines["成本"], legend_order), cat(marks["成本"], legend_order)
 save(ggplot(lines, aes("x", "y", color="成本")) + geom_hline(yintercept=0) + geom_vline(xintercept=5, linetype="dashed")
      + geom_line(size=1.6) + geom_point(marks, size=4) + geom_text(marks, aes(label="標"), nudge_x=-0.35, nudge_y=170, size=10.4, show_legend=False)
-     + annotate("text", x=5.15, y=-1800, label="假設可取得 5%", ha="left", size=8.9, family=FONT)
+     + annotate("text", x=5.2, y=-3300, label="假設可取得 5%", ha="left", size=8.9, family=FONT)
      + scale_color_manual(values=[ACC, BLUE, "#8A8A86"]) + labs(x="取得中情境市場的比例（%）", y="年淨額（萬元）", color="")
      + theme_slide(legend_position="top"), "11_breakeven")
 
