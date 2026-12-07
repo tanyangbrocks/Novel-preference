@@ -99,6 +99,8 @@ website:
             href: index.html#ch09-s3
           - text: "9.4　最終建議"
             href: index.html#ch09-s4
+          - text: "9.5　研究意義"
+            href: index.html#ch09-s5
       - section: "10　限制與後續"
         href: index.html#ch10
         contents:
