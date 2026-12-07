@@ -20,7 +20,7 @@ p = (ggplot(d, aes("元素", "比例", fill="色")) + geom_col(width=0.7) + scal
      + geom_text(aes(label="標"), nudge_y=2.6, size=10)
      + scale_x_discrete(limits=list(d["元素"])[::-1])
      + scale_y_continuous(limits=(0, 68))
-     + coord_flip() + labs(x="", y="列為前五重要的比例（%）")
+     + coord_flip() + labs(x="", y="列為前五重要的比例（%；調查的文學類讀者，含小說、散文、繪本）")
      + theme_minimal(base_family="Microsoft JhengHei", base_size=12)
      + theme(figure_size=(9, 4.8), panel_grid_minor=element_blank(), panel_grid_major_y=element_blank()))
 p.save(os.path.join(ROOT, "report", "figures", "a_elements.png"), dpi=200, verbose=False)

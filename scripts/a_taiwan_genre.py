@@ -21,7 +21,7 @@ DATA = [  # 類別, 題材, 臺灣 %, 非臺灣 %, 讀者數
 ]
 d = pd.DataFrame(DATA, columns=["類別", "題材", "臺灣", "非臺灣", "n"])
 d.to_csv(os.path.join(ROOT, "面向", "A_讀者偏好與消費", "A_臺灣與非臺灣題材_20261207.csv"), index=False, encoding="utf-8-sig")
-form = pd.DataFrame([("作品形式", "文學作品（占全體）", 39, 40, 2000), ("作品形式", "漫畫（占全體）", 22, 49, 2000)], columns=d.columns)
+form = pd.DataFrame([("作品形式", "調查的文學類（含小說）", 39, 40, 2000), ("作品形式", "漫畫", 22, 49, 2000)], columns=d.columns)
 d = pd.concat([form, d], ignore_index=True)
 d["差"] = d["臺灣"] - d["非臺灣"]
 d["差標"] = [f"{v:+d}" for v in d["差"]]
