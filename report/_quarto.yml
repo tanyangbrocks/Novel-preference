@@ -45,10 +45,12 @@ website:
             href: index.html#ch03-s1
           - text: "3.2　網路小說的界定"
             href: index.html#ch03-s2
-          - text: "3.3　使用者與付費者"
+          - text: "3.3　臺灣作品與非臺灣作品"
             href: index.html#ch03-s3
-          - text: "3.4　消費集中、平台重疊與選書因素"
+          - text: "3.4　使用者與付費者"
             href: index.html#ch03-s4
+          - text: "3.5　消費集中、平台重疊與選書因素"
+            href: index.html#ch03-s5
       - section: "4　創作者想法"
         href: index.html#ch04
         contents:
