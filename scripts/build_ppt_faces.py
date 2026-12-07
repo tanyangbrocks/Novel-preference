@@ -305,12 +305,12 @@ for fi, face in enumerate(FACES):
     text(s, 6.6, 1.45, 6.0, 0.5, "資料與方法", 22, ACC, True)
     text(s, 6.6, 2.05, 6.0, 4.2, face["做"], 18)
     if fi == 0:
-        s = new("文學到娛樂是光譜，用題材與流通方式判定", "", "套上這個區分，臺灣讀者讀不讀臺灣作品？", "第 3 章　自訂判准；題材與流通方式不一致者為中間地帶；不評作品高下")
-        define = [("判准", "文學", "娛樂（大眾小說、網路小說）"), ("閱讀目的", "審美與思想", "消遣與情緒滿足"),
-                  ("篩選方式", "編輯與獎項篩選後出版", "作者自行連載，由點閱、收藏與付費篩選"), ("作品形式", "單本完整作品", "連載，逐章更新"),
-                  ("題材", "不以類型為主", "類型公式（愛情、推理、奇幻、武俠等）"), ("收益", "版稅、獎金", "章節付費、打賞、廣告分潤與改編")]
-        t = s.shapes.add_table(len(define), 3, Inches(0.55), Inches(1.3), Inches(12.2), Inches(3.2)).table
-        for j, w in enumerate((2.2, 3.8, 6.2)):
+        s = new("兩個軸分開看：寫什麼、怎麼流通", "", "套上這個區分，臺灣讀者讀不讀臺灣作品？", "第 3 章　自訂判準；兩軸都是光譜；不評作品高下")
+        define = [("", "網路連載（逐章、自行發表、章節付費）", "傳統出版（單本、編輯篩選、版稅）"),
+                  ("娛樂（類型題材）", "網路小說 ← 本研究的對象", "大眾類型小說"),
+                  ("文學（非類型公式）", "網路上的文學創作", "傳統文學作品")]
+        t = s.shapes.add_table(len(define), 3, Inches(0.55), Inches(1.4), Inches(12.2), Inches(3.0)).table
+        for j, w in enumerate((3.0, 4.8, 4.4)):
             t.columns[j].width = Inches(w)
         for i, row in enumerate(define):
             for j, val in enumerate(row):
@@ -318,7 +318,7 @@ for fi, face in enumerate(FACES):
                 cell.text = ""
                 r = cell.text_frame.paragraphs[0].add_run()
                 r.text = val
-                set_font(r, 17, INK, i == 0 or j == 0)
+                set_font(r, 20, ACC if (i, j) == (1, 1) else INK, i == 0 or j == 0 or (i, j) == (1, 1))
         box(s, 0.55, 4.75, 12.2, 1.75)
         text(s, 0.75, 4.82, 11.8, 0.5, "調查沒有「網路小說」這一類，改用兩個算得出來的指標", 20, ACC, True)
         text(s, 0.75, 5.37, 11.8, 1.1, ["平台使用：近一年用過 POPO、鏡文學、CxC、起點、番茄等小說平台，占全體 7.3%",
