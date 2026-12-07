@@ -1,8 +1,8 @@
-"""五個面向結構的簡報（v0.9）。
+"""五個面向結構的簡報（v1.0）。
 動機 → 五個面向總覽 → 每個面向：想問的問題與做法一頁，之後每張圖一頁（圖＋「回答了／回答不了」）→ 證據對照 → 建議 → 我的想法。
 問題文字取自「三頁規劃簡報 v1.4」第 2 頁；做法與數字取自報告第 3–7、9 章。圖全部取自 report/figures。
 每張圖的「回答了」「回答不了」是逐題核對過的：圖能回答就寫答案，不能回答就寫原因（資料沒有、樣本限制或尚未做）。
-輸出：簡報/期末上台簡報_v0.9.pptx、簡報/講稿大綱.md（已存在 pptx 時加 --force 覆蓋）。
+輸出：簡報/期末上台簡報_v1.0.pptx（已存在 pptx 時加 --force 覆蓋）。
 """
 import os
 import re
@@ -17,7 +17,7 @@ from pptx.util import Inches, Pt
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(ROOT, "report", "figures")
-OUT = os.path.join(ROOT, "簡報", "期末上台簡報_v0.9.pptx")
+OUT = os.path.join(ROOT, "簡報", "期末上台簡報_v1.0.pptx")
 NOTE = os.path.join(ROOT, "簡報", "講稿大綱.md")
 FONT = "Microsoft JhengHei"
 INK, SUB, ACC, BLUE = RGBColor(0x1A, 0x1A, 0x1A), RGBColor(0x66, 0x66, 0x66), RGBColor(0xD9, 0x6C, 0x2C), RGBColor(0x2F, 0x5D, 0x8A)
