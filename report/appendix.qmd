@@ -177,3 +177,9 @@ Mahajan, V., Muller, E., & Bass, F. M. (1995). Diffusion of new products: Empiri
 McGrath, R. G., & MacMillan, I. C. (1995). Discovery-driven planning. *Harvard Business Review, 73*(4), July–August.
 
 文化部統計處（2025）。2024 年臺灣文化內容產業調查報告：圖書、雜誌、漫畫、原創圖像產業。
+
+## 閱讀出版作品的影響因素
+
+題目問的是閱讀出版作品（圖書、雜誌、漫畫）的影響因素，可複選，不限小說。@fig-reasons 列出小說平台使用者（146 人）勾選最多的十項，並與其他電子圖書讀者（548 人）比較。兩組平均勾選項數不同，閱讀差距時需一併考慮。
+
+![閱讀出版作品的影響因素（2025 年調查，未加權）](figures/a_reasons.png){#fig-reasons}
