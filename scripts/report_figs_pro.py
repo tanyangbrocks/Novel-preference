@@ -232,7 +232,7 @@ save(ggplot(tor) + geom_rect(aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ym
 # 11 損益兩平線
 net = 0.30 - C.PAY_FEE
 mid = M.res["中"][2]
-x = np.linspace(0, 0.21, 200)
+x = np.linspace(0, 0.26, 200)
 lines, marks = [], []
 for name, v in C.res.items():
     F = v["total"]
