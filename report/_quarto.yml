@@ -61,8 +61,10 @@ website:
         contents:
           - text: "5.1　查核方法與基本功能"
             href: index.html#ch05-s1
-          - text: "5.2　分潤與海外對照"
+          - text: "5.2　標配項目與公開程度"
             href: index.html#ch05-s2
+          - text: "5.3　分潤與海外對照"
+            href: index.html#ch05-s3
       - section: "6　商業環境"
         href: index.html#ch06
         contents:
