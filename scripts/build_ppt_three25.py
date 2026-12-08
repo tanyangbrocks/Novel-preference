@@ -1,8 +1,8 @@
-"""上台用三面向簡報 2.4：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
+"""上台用三面向簡報 2.5：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只畫規模；打平所需的取得比例寫在右欄（取得比例沒有資料，不畫成門檻線）。
-輸出：簡報/三面向_v2.4.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v2.5.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,10 +28,10 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v2.4.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v2.5.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
-INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x5F, 0x56, 0x38), RGBColor(0x7E, 0x67, 0x25)
+INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x3F, 0x38, 0x22), RGBColor(0x7E, 0x67, 0x25)
 if os.path.exists(OUT) and "--force" not in sys.argv:
     sys.exit("檔案已存在，加 --force 覆蓋")
 
@@ -185,21 +185,27 @@ frac = lambda v: float(fig.transFigure.inverted().transform(ax.transData.transfo
 for label, lo_, hi_ in (("創作者的期待", n_reader + 2, top), ("讀者的期待", 1, n_reader)):
     fig.text(0.022, (frac(lo_) + frac(hi_)) / 2, label, rotation=90, va="center", ha="center", fontsize=17, color=ORANGE, family=FONT, fontweight="bold")
     fig.add_artist(Line2D([0.048, 0.048], [frac(lo_ - 0.3), frac(hi_ + 0.3)], color=ORANGE, linewidth=2.5, transform=fig.transFigure))
+# 要講的幾項名稱加粗上色，其餘淡掉
+KEY = {name[k] for k in ("有足夠多的讀者", "收入夠作者維生", "持續改版、不擺爛", "介面好用、註冊容易、少廣告", "讀者連得上（不被封鎖）")}
+for t in ax.get_yticklabels():
+    hit = t.get_text() in KEY
+    t.set_color(INKHEX if hit else "#a8a296")
+    t.set_fontweight("bold" if hit else "normal")
 fig.savefig(os.path.join(FIG, "three_4_engage.png"), dpi=200)
 
 PAGES = [
     ("臺灣人有讀臺灣的類型作品，但非臺灣讀得更多", "three_1_genre.png",
      "臺灣人讀不讀臺灣的類型作品？", "2022 年跨域閱聽調查，15 至 49 歲網路問卷 2,000 人；22 個題材中取 12 個",
-     ["題材比例含漫畫，不能直接代表小說", "漫畫的落差遠大於文字作品", "樣本排除只接觸圖書的人"]),
+     ["題材比例含漫畫，不能直接代表小說", "漫畫 22% 對 49%，文學 39% 對 40%", "樣本排除只接觸圖書的人"]),
     ("網路小說市場約 3 億元", "three_2_market.png",
      "網路小說市場有多大？", "戶籍人口、官方調查、文化部資料推估",
-     ["網路小說占比為間接推估", f"3–7 人須取得 {need_share:.1%}–11%", "超過 10 平台中的 7 個"]),
+     ["網路小說占比為間接推估", "SOM 是讀者消費，平台約得 27%", "10 平台僅 3 個使用率超過 11%"]),
     ("最大的不確定是沒有資料的「網路小說占比」", "three_3_tornado.png",
      "市場估計最怕哪個假設猜錯？", "同上一頁；一次只改一個參數，其餘固定中值",
-     ["參數高低範圍由研究者設定"]),
+     ["高低範圍依調查或研究者設定"]),
     ("創作者最要讀者與收入；讀者要持續改版、好用又連得上", "three_4_engage.png",
      "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有具體期待的 174 則（金點為 40 字內、綠點為長文），另加具名創作者 13 位（藍菱形）",
-     ["橘線已扣除長短比例；各類差異不顯著", "名稱後為 PTT 則數", "分類與評分含 AI 判斷，未核對"]),
+     ["投入程度各類無顯著差異，看則數", "名稱後為 PTT 則數", "分類與評分含 AI 判斷，未核對"]),
 ]
 
 
@@ -226,8 +232,22 @@ for title, fig, question, source, limits in PAGES:
     text(s, 0.5, 0.35, 12.4, 0.8, title, 30, INK, True)
     path = os.path.join(FIG, fig)
     wpx, hpx = Image.open(path).size
-    k = min(9.0 / wpx, 5.85 / hpx)
-    s.shapes.add_picture(path, Inches(0.4 + (9.0 - wpx * k) / 2), Inches(1.4 + (5.85 - hpx * k) / 2), Inches(wpx * k), Inches(hpx * k))
+    high = 4.7 if fig == "three_2_market.png" else 5.85
+    k = min(9.0 / wpx, high / hpx)
+    s.shapes.add_picture(path, Inches(0.4 + (9.0 - wpx * k) / 2), Inches(1.3 + (high - hpx * k) / 2), Inches(wpx * k), Inches(hpx * k))
+    if fig == "three_2_market.png":
+        som = [round(C.res[n]["total"] / net / 1e6) * 100 for n in ("精簡", "基準")]
+        boxes = [("TAM　整個電子圖書消費", f"約 {M.res['中'][1] / 1e8:.0f} 億元"),
+                 ("SAM　網路小說（上圖）", f"約 {M.res['中'][2] / 1e8:.1f} 億元"),
+                 ("SOM　打平需要（3–7 人）", f"{som[0]:,}–{som[1]:,} 萬元")]
+        for i, (head, value) in enumerate(boxes):
+            bx = 0.5 + i * 3.02
+            r = s.shapes.add_shape(1, Inches(bx), Inches(6.12), Inches(2.88), Inches(1.05))
+            r.fill.solid()
+            r.fill.fore_color.rgb = RGBColor(0xF3, 0xEE, 0xDC) if i != 1 else RGBColor(0xE6, 0xDB, 0xB4)
+            r.line.fill.background()
+            text(s, bx + 0.08, 6.18, 2.75, 0.35, head, 13, ACC, True, 0)
+            text(s, bx + 0.08, 6.55, 2.75, 0.5, value, 22, INK, True, 0)
     x = 9.75
     text(s, x, 1.65, 3.2, 0.4, "想知道什麼", 16, ACC, True)
     text(s, x, 2.1, 3.2, 1.1, question, 20)
