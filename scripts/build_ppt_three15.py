@@ -1,8 +1,8 @@
-"""上台用三面向簡報 1.4：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
+"""上台用三面向簡報 1.5：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 門檻線＝精簡成本在取得 5% 時損益兩平所需的市場規模（成本不含作者補貼）。
-輸出：簡報/三面向_v1.4.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v1.5.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -27,7 +27,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v1.4.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v1.5.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x5F, 0x56, 0x38), RGBColor(0x7E, 0x67, 0x25)
@@ -121,6 +121,8 @@ save(ggplot(tor) + geom_rect(aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ym
 ex = pd.read_csv(os.path.join(ROOT, "data_processed", "e_expectations_fine.csv"), encoding="utf-8-sig")
 ex = ex[ex["臺灣"] & ~ex["期待"].str.startswith("籠統")]
 sc = pd.read_csv(os.path.join(ROOT, "data_processed", "e_engagement.csv"), encoding="utf-8-sig")
+sc["平衡分"] = sc["平衡分"] + sc["分數"].mean()  # 換回 1 至 10 的刻度，平衡效果不變
+base = float(sc["分數"].mean())
 m = ex.merge(sc[["列號", "平衡分"]], on="列號")
 cnt = m.groupby("期待")["列號"].nunique().sort_values(ascending=False)
 SHORT = {"介面好用、註冊容易、少廣告": "介面好用", "讀者連得上（不被封鎖）": "讀者連得上", "有資金、能長期經營不倒": "有資金能撐住",
@@ -136,12 +138,12 @@ mean = m.groupby("期待")["平衡分"].mean()
 mm = pd.DataFrame({"x": mean.values, "y": [pos[name[k]] for k in mean.index]})
 print("點數", len(m))
 save(ggplot(m, aes("x", "y"))
-     + geom_vline(xintercept=0, linetype="dashed", color=GRAY)
+     + geom_vline(xintercept=base, linetype="dashed", color=GRAY)
      + geom_point(size=3.8, alpha=0.45, color=GOLD, stroke=0)
      + geom_point(mm, shape="|", size=6, color=ORANGE, stroke=2)
      + scale_y_continuous(breaks=list(range(1, len(order) + 1)), labels=order, limits=(0.4, len(order) + 0.6))
-     + scale_x_continuous(breaks=[-4, -2, 0, 2, 4])
-     + labs(x="投入分數（和長度相近的留言相比；0＝一般）", y="")
+     + scale_x_continuous(breaks=list(range(1, 11)), limits=(0.6, 10.4))
+     + labs(x=f"投入分數 1 至 10（已按留言長度平衡；虛線為全體平均 {base:.1f}）", y="")
      + theme_minimal(base_family=FONT, base_size=13)
      + theme(figure_size=(9, 6.6), panel_grid_minor=element_blank(), panel_grid_major_y=element_blank()), "three_4_engage.png")
 
