@@ -2,7 +2,7 @@
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只講市場：SAM 分布圖、SOM（取 5%）分布曲線與 TAM／SAM／SOM 三格，不放成本與打平。
-輸出：簡報/三面向_v3.5.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v3.6.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -27,7 +27,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v3.5.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v3.6.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x3F, 0x38, 0x22), RGBColor(0x7E, 0x67, 0x25)
@@ -160,11 +160,9 @@ cr = cr[cr["期待"].isin(name)].copy()
 cr["y"] = cr["期待"].map(name).map(pos) + rng.uniform(-0.28, 0.28, len(cr))
 cr["x"] = cr["分數"] + rng.uniform(-0.28, 0.28, len(cr))
 print("創作者點", len(cr), "位", cr["作者"].nunique(), "範圍", round(cr["分數"].min(), 1), round(cr["分數"].max(), 1))
-# 橘線：扣掉長短比例後的各類平均；虛線改為同一批點的平均
-from e_adjusted_means import adj, overall
+# 虛線為同一批點的平均
+from e_adjusted_means import overall
 base = float(overall)
-mean = adj.set_index("期待")["調整後"]
-mm = pd.DataFrame({"x": mean.values, "y": [pos[name[k]] for k in mean.index]})
 print("點數", len(m), "讀者類", n_reader, "創作者類", len(order) - n_reader)
 top = len(order) + 1
 # 要講的幾項名稱加粗，其餘淡掉（順序與座標由下而上一致）
@@ -178,7 +176,6 @@ p4 = (ggplot(m, aes("x", "y"))
       + geom_point(m[m["組"] == "短"], size=3.6, alpha=0.4, color=GOLD, stroke=0)
       + geom_point(m[m["組"] == "長"], size=3.8, alpha=0.6, color="#4f7a3a", stroke=0)
       + geom_point(cr, shape="D", size=3.6, alpha=0.55, color="#2e5c8a", stroke=0)
-      + geom_point(mm, shape="|", size=6, color=ORANGE, stroke=2)
       + scale_y_continuous(limits=(0.4, top + 0.6))
       + scale_x_continuous(breaks=list(range(1, 11)), limits=(-4.3, 10.4))
       + labs(x=f"投入分數 1 至 10（虛線為全體平均 {base:.1f}）", y="")
