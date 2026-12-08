@@ -2,7 +2,7 @@
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只講市場：SAM 分布圖、SOM（取 5%）分布曲線與 TAM／SAM／SOM 三格，不放成本與打平。
-輸出：簡報/三面向_v3.1.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v3.2.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -12,7 +12,6 @@ import sys
 
 import numpy as np
 import pandas as pd
-from matplotlib.lines import Line2D
 from PIL import Image
 from plotnine import (aes, annotate, coord_flip, element_blank, element_text, facet_grid, geom_col, geom_errorbar,
                       geom_area, geom_hline, geom_label, geom_line, geom_point, geom_rect, geom_segment, geom_text, geom_vline, ggplot, labs,
@@ -28,7 +27,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v3.1.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v3.2.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x3F, 0x38, 0x22), RGBColor(0x7E, 0x67, 0x25)
@@ -168,32 +167,24 @@ mean = adj.set_index("期待")["調整後"]
 mm = pd.DataFrame({"x": mean.values, "y": [pos[name[k]] for k in mean.index]})
 print("點數", len(m), "讀者類", n_reader, "創作者類", len(order) - n_reader)
 top = len(order) + 1
+ZONES = ["創作者的期待", "讀者的期待"]
+zone = {pos[name[k]]: ZONES[k in READER] for k in cnt.index}
+for df in (m, cr, mm):
+    df["區"] = pd.Categorical(df["y"].round().astype(int).map(zone), ZONES)
 p4 = (ggplot(m, aes("x", "y"))
       + geom_vline(xintercept=base, linetype="dashed", color=GRAY)
-      + geom_hline(yintercept=n_reader + 1, color=PALE, size=1.4)
+      + facet_grid("區 ~ .", scales="free_y", space="free")
       + geom_point(m[m["組"] == "短"], size=3.6, alpha=0.4, color=GOLD, stroke=0)
       + geom_point(m[m["組"] == "長"], size=3.8, alpha=0.6, color="#4f7a3a", stroke=0)
       + geom_point(cr, shape="D", size=3.6, alpha=0.55, color="#2e5c8a", stroke=0)
       + geom_point(mm, shape="|", size=6, color=ORANGE, stroke=2)
-      + scale_y_continuous(breaks=[pos[n] for n in order], labels=order, limits=(0.4, top + 0.6))
+      + scale_y_continuous(breaks=[pos[n] for n in order], labels=order)
       + scale_x_continuous(breaks=list(range(1, 11)), limits=(0.6, 10.4))
       + labs(x=f"投入分數 1 至 10（虛線為全體平均 {base:.1f}）", y="")
       + theme_minimal(base_family=FONT, base_size=14)
-      + theme(figure_size=(9, 6.6), panel_grid_minor=element_blank(), panel_grid_major_y=element_blank(), plot_margin_left=0.075))
-fig = p4.draw()
-fig.canvas.draw()
-ax = fig.axes[0]
-frac = lambda v: float(fig.transFigure.inverted().transform(ax.transData.transform((1, v)))[1])
-for label, lo_, hi_ in (("創作者的期待", n_reader + 2, top), ("讀者的期待", 1, n_reader)):
-    fig.text(0.022, (frac(lo_) + frac(hi_)) / 2, label, rotation=90, va="center", ha="center", fontsize=17, color=ORANGE, family=FONT, fontweight="bold")
-    fig.add_artist(Line2D([0.048, 0.048], [frac(lo_ - 0.3), frac(hi_ + 0.3)], color=ORANGE, linewidth=2.5, transform=fig.transFigure))
-# 要講的幾項名稱加粗上色，其餘淡掉
-KEY = {name[k] for k in ("有足夠多的讀者", "收入夠作者維生", "持續改版、不擺爛", "介面好用、註冊容易、少廣告", "讀者連得上（不被封鎖）")}
-for t in ax.get_yticklabels():
-    hit = t.get_text() in KEY
-    t.set_color(INKHEX if hit else "#a8a296")
-    t.set_fontweight("bold" if hit else "normal")
-fig.savefig(os.path.join(FIG, "three_4_engage.png"), dpi=200)
+      + theme(figure_size=(9, 6.6), panel_grid_minor=element_blank(), panel_grid_major_y=element_blank(),
+              strip_text_y=element_text(size=15, color=INKHEX)))
+save(p4, "three_4_engage.png")
 
 PAGES = [
     ("臺灣人有讀臺灣的類型作品，但非臺灣讀得更多", "three_1_genre.png",
