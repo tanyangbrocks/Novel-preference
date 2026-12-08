@@ -162,6 +162,18 @@ $p_j$ 是情境機率。EVPI 是驗證費用的上限。蒙地卡羅版本把加
 
 PESTEL 與五力的強弱判斷，依各章證據做推論，不是量化結果。
 
+## 假設參數的旁證
+
+以下旁證用來檢查假設的量級，沒有改動模型參數。除本調查的計算外，多出自其他產業或國家，且多只讀到摘要，引用強度有限。
+
+取得比例方面，除第 6 章的平台使用率外，進入順序的經驗法則指出第 $n$ 個進入者相對首進者的占有率約為 $1/\sqrt{n}$（Kalyanaram 等，1995）。以第 11 家、各家占有率加總為 1 換算約 5.7%，但該法則得自包裝消費品與藥品。
+
+需求情境機率方面，決策分析常用的三點權重是 30、40、30（Swanson 法則），本研究為 30、50、20。改用前者時，精簡成本直接進入的 3 年期望值由 231 萬元升為約 450 萬元，基準成本仍為負值，結論方向不變。
+
+原型期間與費用方面，軟體業者估計最小可行產品多需 2 至 4 個月，複雜者 4 至 8 個月；一般軟體服務業的主機與行銷支出中位數約占年營收 5% 與 8%，本研究的原型期間與精簡成本的雲端、行銷費用屬同一量級。評估期間則可能偏短：上市軟體服務公司約在第 6 年才接近損益兩平。
+
+其餘假設的旁證更弱。網路小說占電子閱讀消費只有電子書店讀墨的文學小說銷售約四分之一可參照，對象不是網路小說。願意付費者的實付比例，現有研究量的是自述估值的高估倍數或免費使用者的付費率，都不是同一個量。作者保底金額、第一階段的費用與期間查無資料。
+
 ## 關卡門檻的倒推
 
 門檻由損益兩平反向推算。McGrath 與 MacMillan（1995）的做法是先定新事業必要的利潤（原文建議至少 10%），再算出需要的收入，並在里程碑檢驗假設後才投入下一步；本研究把必要利潤設為零，即損益兩平。損益兩平付費者 $N^* = F / v$，精簡成本下 $F$ 約 406 萬元、$v$ 約 104 元，$N^*$ 約 38,857 人，占中情境小說平台使用者（約 116 萬人）的 3.3%。
@@ -185,6 +197,8 @@ Armstrong, J. S., Morwitz, V. G., & Kumar, V. (2000). Sales forecasts for existi
 Guest, G., Bunce, A., & Johnson, L. (2006). How many interviews are enough? An experiment with data saturation and variability. *Field Methods, 18*(1), 59–82.
 
 Mahajan, V., Muller, E., & Bass, F. M. (1995). Diffusion of new products: Empirical generalizations and managerial uses. *Marketing Science, 14*(3). （轉引自 Bass 擴散模型的英文維基百科條目，未讀原文。）
+
+Kalyanaram, G., Robinson, W. T., & Urban, G. L. (1995). Order of market entry: Established empirical generalizations, emerging empirical generalizations, and future research. *Marketing Science, 14*(3). （僅讀摘要。）
 
 McGrath, R. G., & MacMillan, I. C. (1995). Discovery-driven planning. *Harvard Business Review, 73*(4), July–August.
 
