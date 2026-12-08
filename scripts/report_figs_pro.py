@@ -199,11 +199,15 @@ save(ggplot(cr, aes("作者", "主題", fill="談到")) + geom_tile(color="white
 mc = quiet_import("d_monte_carlo")
 sam = mc.sam / 1e8
 lo, med, hi = np.percentile(sam, [5, 50, 95])
-h_, e_ = np.histogram(sam, bins=90, range=(0, 25))
+h_, e_ = np.histogram(sam, bins=40, range=(0.5, 7.5))
 hist = pd.DataFrame({"x": (e_[:-1] + e_[1:]) / 2, "y": h_ / len(sam) * 100})
 hist["色"] = np.where((hist["x"] >= lo) & (hist["x"] <= hi), BLUE, GRAY)
 top_y = hist["y"].max()
+_c = quiet_import("d_cost_bottom_up")
+need = _c.res["精簡"]["total"] / ((0.30 - _c.PAY_FEE) * 0.05) / 1e8
 save(ggplot(hist, aes("x", "y", fill="色")) + geom_col(width=e_[1] - e_[0]) + scale_fill_identity()
+     + geom_vline(xintercept=need, linetype="dashed", size=1)
+     + annotate("text", x=need - 0.9, y=top_y * 0.97, label=f"打平需要 {need:.1f} 億", ha="right", size=10, family=FONT)
      + geom_vline(xintercept=med, color=ACC, size=1.5)
      + annotate("text", x=med + 0.4, y=top_y * 0.97, label=f"中位數 {med:.1f} 億", color=ACC, ha="left", size=11.1, family=FONT)
      + annotate("text", x=hi + 0.6, y=top_y * 0.5, label=f"90% 區間\n{lo:.1f} 至 {hi:.1f} 億", color=BLUE, ha="left", size=11.1, family=FONT)
