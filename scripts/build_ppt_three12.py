@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 from plotnine import (aes, annotate, coord_flip, element_blank, element_text, facet_grid, geom_col, geom_errorbar,
-                      geom_hline, geom_point, geom_rect, geom_segment, geom_text, geom_vline, ggplot, labs,
+                      geom_hline, geom_label, geom_point, geom_rect, geom_segment, geom_text, geom_vline, ggplot, labs,
                       scale_color_manual, scale_fill_identity, scale_fill_manual, scale_x_continuous,
                       scale_x_discrete, scale_y_continuous, theme, theme_minimal)
 from pptx import Presentation
@@ -63,14 +63,14 @@ pts = d.melt(id_vars=["類別", "題材"], value_vars=["臺灣", "非臺灣"], v
 mean = d.groupby("類別", observed=True)[["臺灣", "非臺灣"]].mean().reset_index().melt(id_vars="類別", var_name="作品", value_name="值")
 print(mean.to_string(index=False))
 save(ggplot(d, aes(y="題材"))
-     + geom_vline(mean, aes(xintercept="值", color="作品"), linetype="dashed", size=0.9, show_legend=False)
+     + geom_vline(mean, aes(xintercept="值", color="作品"), linetype="dashed", size=0.9, alpha=0.7, show_legend=False)
      + geom_segment(aes(x="左", xend="右", yend="題材"), color=PALE, size=3.5)
      + geom_point(pts, aes(x="值", color="作品"), size=5.5)
-     + geom_text(aes(x="左", label="左標"), nudge_x=-2.0, ha="right", size=14, color=INKHEX)
-     + geom_text(aes(x="右", label="右標"), nudge_x=2.0, ha="left", size=14, color=INKHEX)
+     + geom_label(aes(x="左", label="左標"), nudge_x=-3.4, size=13, color=INKHEX, fill="white", label_size=0, label_padding=0.1)
+     + geom_label(aes(x="右", label="右標"), nudge_x=3.4, size=13, color=INKHEX, fill="white", label_size=0, label_padding=0.1)
      + facet_grid("類別 ~ .", scales="free_y", space="free_y")
      + scale_x_continuous(limits=(34, 96), breaks=[40, 50, 60, 70, 80, 90], labels=lambda v: [f"{a:.0f}%" for a in v])
-     + scale_color_manual(values={"臺灣": GOLD, "非臺灣": GRAY}, breaks=["臺灣", "非臺灣"], labels=["讀臺灣作品", "讀非臺灣作品"])
+     + scale_color_manual(values={"臺灣": ORANGE, "非臺灣": "#2e5c8a"}, breaks=["臺灣", "非臺灣"], labels=["讀臺灣作品", "讀非臺灣作品"])
      + labs(x="該題材讀者中的比例（虛線：該區平均）", y="", color="")
      + base_theme(legend_position="top", panel_grid_major_y=element_blank(), strip_text_y=element_text(size=15, color=GOLD)),
      "three_1_genre.png")
@@ -111,7 +111,7 @@ print("低值低於門檻的參數數：", sum(span[k]["低"] < need for k in or
 save(ggplot(tor) + geom_rect(aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ymax", fill="取值"))
      + geom_text(aes("位", "y", label="標"), size=14) + geom_vline(xintercept=need, linetype="dashed", size=1.3)
      + annotate("text", x=need + 0.08, y=len(order) + 0.65, label=f"打平需要 {need:.1f} 億", ha="left", size=14, family=FONT)
-     + scale_fill_manual(values={"取低值": ORANGE, "取高值": GOLD})
+     + scale_fill_manual(values={"取低值": "#c4c4c0", "取高值": ORANGE})
      + scale_y_continuous(breaks=list(range(1, len(order) + 1)), labels=[nm[k] for k in order][::-1], limits=(0.5, len(order) + 0.9))
      + scale_x_continuous(limits=(1.0, 5.3), breaks=[1, 2, 3, 4, 5])
      + labs(x=f"只改一個參數時的市場規模（億元；中值 {base:.1f}）", y="", fill="")
