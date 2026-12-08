@@ -1,8 +1,8 @@
-"""上台用三面向簡報 2.3：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
+"""上台用三面向簡報 2.4：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只畫規模；打平所需的取得比例寫在右欄（取得比例沒有資料，不畫成門檻線）。
-輸出：簡報/三面向_v2.3.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v2.4.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v2.3.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v2.4.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x5F, 0x56, 0x38), RGBColor(0x7E, 0x67, 0x25)
@@ -102,7 +102,7 @@ for key, level, v in M.sens:
     span.setdefault(key, {})[level] = v / 1e8
 nm = {"users_share": "使用者占比", "monthly": "每月消費", "calib": "校正係數", "novel_share": "網路小說占比"}
 rng_txt = {"users_share": f"{M.SC['users_share'][0]:.1%}–{M.SC['users_share'][2]:.1%}", "monthly": f"{M.SC['monthly'][0]:.0f}–{M.SC['monthly'][2]:.0f} 元",
-           "calib": "0.17–0.24", "novel_share": "20%–60%（假設）"}
+           "calib": "0.17–0.24", "novel_share": "20%–60%（無直接資料）"}
 order = sorted(span, key=lambda k: span[k]["高"] - span[k]["低"], reverse=True)
 tor = pd.DataFrame([{"y": len(order) - i, "end": span[k][lv], "取值": f"取{lv}值"} for i, k in enumerate(order) for lv in ("低", "高")])
 tor["xmin"], tor["xmax"] = np.minimum(tor["end"], base), np.maximum(tor["end"], base)
@@ -193,7 +193,7 @@ PAGES = [
      ["題材比例含漫畫，不能直接代表小說", "漫畫的落差遠大於文字作品", "樣本排除只接觸圖書的人"]),
     ("網路小說市場約 3 億元", "three_2_market.png",
      "網路小說市場有多大？", "戶籍人口、官方調查、文化部資料推估",
-     ["網路小說占比、校正係數是假設", f"3 人團隊要打平，須取得約 {need_share:.1%}（不含作者補貼）", "依使用人數類比，超過 10 個平台中的 7 個"]),
+     ["網路小說占比為間接推估", f"3–7 人須取得 {need_share:.1%}–11%", "超過 10 平台中的 7 個"]),
     ("最大的不確定是沒有資料的「網路小說占比」", "three_3_tornado.png",
      "市場估計最怕哪個假設猜錯？", "同上一頁；一次只改一個參數，其餘固定中值",
      ["參數高低範圍由研究者設定"]),
