@@ -2,7 +2,7 @@
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只講市場：SAM 分布圖、SOM（取 5%）分布曲線與 TAM／SAM／SOM 三格，不放成本與打平。
-輸出：簡報/三面向_v2.8.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v2.9.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v2.8.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v2.9.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x3F, 0x38, 0x22), RGBColor(0x7E, 0x67, 0x25)
@@ -76,7 +76,7 @@ save(ggplot(d, aes(y="題材"))
      + base_theme(legend_position="top", panel_grid_major_y=element_blank(), strip_text_y=element_text(size=15, color=GOLD)),
      "three_1_genre.png")
 
-# 2 市場：上為 SAM 直方圖，下為 SOM（取 5%）分布曲線
+# 2 市場：SAM 直方圖
 net = 0.30 - C.PAY_FEE
 sam = MC.sam / 1e8
 lo, med, hi = np.percentile(sam, [5, 50, 95])
@@ -84,27 +84,13 @@ h, e = np.histogram(sam, bins=40, range=(0.5, 7.0))
 hist = pd.DataFrame({"x": (e[:-1] + e[1:]) / 2, "y": h})
 hist["色"] = np.where((hist["x"] >= lo) & (hist["x"] <= hi), GOLD, PALE)
 top = h.max()
-small = theme(figure_size=(9, 2.45), axis_text_y=element_blank(), panel_grid_major_y=element_blank())
 save(ggplot(hist, aes("x", "y", fill="色")) + geom_col(width=(e[1] - e[0]) * 0.92) + scale_fill_identity()
-     + annotate("text", x=5.6, y=top * 0.7, label=f"SAM 中位數 {med:.1f} 億", color=INKHEX, size=17, family=FONT)
+     + geom_vline(xintercept=med, linetype="dashed", size=1, color=INKHEX)
+     + annotate("text", x=5.6, y=top * 0.8, label=f"中位數 {med:.1f} 億", color=INKHEX, size=17, family=FONT)
+     + annotate("text", x=5.6, y=top * 0.55, label="深色：90% 區間" + chr(10) + f"{lo:.1f} 至 {hi:.1f} 億", color=GOLD, size=14, family=FONT)
      + scale_x_continuous(breaks=list(range(1, 8)))
-     + labs(x="網路小說市場 SAM（億元）", y="") + base_theme() + small, "three_2_market.png")
-som = sam * 0.05 * 1e4  # 萬元
-sh, se = np.histogram(som, bins=260, range=(250, 3500))
-k = np.exp(-0.5 * (np.arange(-12, 13) / 4.0) ** 2)
-sd = pd.DataFrame({"x": (se[:-1] + se[1:]) / 2, "y": np.convolve(sh, k / k.sum(), mode="same")})
-peak = sd.loc[sd["y"].idxmax()]
-slo, shi = lo * 500, hi * 500
-print(f"SOM 最可能 {peak['x']:.0f} 萬；90% {slo:.0f}–{shi:.0f} 萬")
-save(ggplot(sd, aes("x", "y"))
-     + geom_area(fill=PALE, alpha=0.7) + geom_area(sd[(sd["x"] >= slo) & (sd["x"] <= shi)], fill=ORANGE, alpha=0.55)
-     + geom_line(color=ORANGE, size=1.6)
-     + annotate("point", x=peak["x"], y=peak["y"], color=ORANGE, size=4)
-     + annotate("text", x=2800, y=peak["y"] * 0.75, label=f"SOM 最可能約 {round(peak['x'], -2):,.0f} 萬", color=INKHEX, size=17, family=FONT)
-     + annotate("text", x=2800, y=peak["y"] * 0.42, label=f"90% 區間 {round(slo, -1):,.0f}–{round(shi, -1):,.0f} 萬", color=GOLD, size=14, family=FONT)
-     + scale_x_continuous(breaks=[500, 1000, 1500, 2000, 2500, 3000, 3500], limits=(250, 3500))
-     + scale_y_continuous(limits=(0, peak["y"] * 1.15))
-     + labs(x="新平台可取得 SOM（萬元，假設取得 5%）", y="") + base_theme() + small, "three_2_som.png")
+     + labs(x="網路小說年消費 SAM（億元）", y="模擬次數") + base_theme()
+     + theme(figure_size=(9, 4.8), axis_text_y=element_blank(), panel_grid_major_y=element_blank()), "three_2_market.png")
 
 # 3 龍捲風圖（標出各參數範圍）
 base = M.res["中"][2] / 1e8
@@ -244,15 +230,13 @@ for title, fig, question, source, limits in PAGES:
     path = os.path.join(FIG, fig)
     wpx, hpx = Image.open(path).size
     if fig == "three_2_market.png":
-        for n, (f, y) in enumerate(((fig, 1.2), ("three_2_som.png", 3.65))):
-            wpx, hpx = Image.open(os.path.join(FIG, f)).size
-            s.shapes.add_picture(os.path.join(FIG, f), Inches(0.4), Inches(y), Inches(9.0), Inches(9.0 * hpx / wpx))
+        s.shapes.add_picture(path, Inches(0.4), Inches(1.2), Inches(9.0), Inches(9.0 * hpx / wpx))
     else:
         k = min(9.0 / wpx, 5.85 / hpx)
         s.shapes.add_picture(path, Inches(0.4 + (9.0 - wpx * k) / 2), Inches(1.3 + (5.85 - hpx * k) / 2), Inches(wpx * k), Inches(hpx * k))
     if fig == "three_2_market.png":
         boxes = [("TAM　整個電子圖書消費", f"約 {M.res['中'][1] / 1e8:.0f} 億元"),
-                 ("SAM　網路小說（上圖）", f"約 {M.res['中'][2] / 1e8:.1f} 億元"),
+                 ("SAM　網路小說（圖）", f"約 {M.res['中'][2] / 1e8:.1f} 億元"),
                  ("SOM　新平台可取得（5%）", "約 1,500 萬元")]
         for i, (head, value) in enumerate(boxes):
             bx = 0.5 + i * 3.02
