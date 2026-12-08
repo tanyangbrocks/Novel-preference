@@ -1,8 +1,8 @@
-"""上台用三面向簡報 1.7：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
+"""上台用三面向簡報 1.8：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 門檻線＝精簡成本在取得 5% 時損益兩平所需的市場規模（成本不含作者補貼）。
-輸出：簡報/三面向_v1.7.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v1.8.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v1.7.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v1.8.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x5F, 0x56, 0x38), RGBColor(0x7E, 0x67, 0x25)
@@ -155,7 +155,15 @@ n_reader = sum(k in READER for k in cnt.index)
 pos = {n: (i + 1 if i < n_reader else i + 2) for i, n in enumerate(order)}
 m["y"] = m["期待"].map(name).map(pos) + rng.uniform(-0.28, 0.28, len(m))
 m["x"] = m["平衡分"] + rng.uniform(-0.12, 0.12, len(m))
-mean = m.groupby("期待")["平衡分"].mean()
+# 具名創作者長文：一位一類一點，長文自成一組平衡後換回同一刻度
+cr = pd.read_csv(os.path.join(ROOT, "data_processed", "e_creator_longform.csv"), encoding="utf-8-sig")
+cr = cr[cr["期待"].isin(name)].copy()
+cr_mean = cr.drop_duplicates("作者")["分數"].mean()
+cr["平衡分"] = cr["分數"] - cr_mean + base
+cr["y"] = cr["期待"].map(name).map(pos) + rng.uniform(-0.28, 0.28, len(cr))
+cr["x"] = cr["平衡分"] + rng.uniform(-0.12, 0.12, len(cr))
+print("創作者點", len(cr), "位", cr["作者"].nunique(), "長文平均分", round(cr_mean, 1))
+mean = pd.concat([m[["期待", "平衡分"]], cr[["期待", "平衡分"]]]).groupby("期待")["平衡分"].mean()
 mm = pd.DataFrame({"x": mean.values, "y": [pos[name[k]] for k in mean.index]})
 print("點數", len(m), "讀者類", n_reader, "創作者類", len(order) - n_reader)
 top = len(order) + 1
@@ -163,6 +171,7 @@ p4 = (ggplot(m, aes("x", "y"))
       + geom_vline(xintercept=base, linetype="dashed", color=GRAY)
       + geom_hline(yintercept=n_reader + 1, color=PALE, size=1.4)
       + geom_point(size=3.8, alpha=0.45, color=GOLD, stroke=0)
+      + geom_point(cr, shape="D", size=3.6, alpha=0.55, color="#2e5c8a", stroke=0)
       + geom_point(mm, shape="|", size=6, color=ORANGE, stroke=2)
       + scale_y_continuous(breaks=[pos[n] for n in order], labels=order, limits=(0.4, top + 0.6))
       + scale_x_continuous(breaks=list(range(1, 11)), limits=(0.6, 10.4))
@@ -189,8 +198,8 @@ PAGES = [
      "市場估計最怕哪個假設猜錯？", "同上一頁；一次只改一個參數，其餘固定中值",
      ["參數高低範圍由研究者設定"]),
     ("創作者最要讀者與收入；讀者要好用、作品多又好", "three_4_engage.png",
-     "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有期待的 185 則；兩區各自依重要性由上到下",
-     ["分區看期待關係到誰，不是留言者身分", "重要性＝缺了的後果＋與臺灣的關係＋則數", "一點＝一則的一項期待；分類與評分含 AI 判斷，未核對"]),
+     "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有期待的 185 則（圓點），另加具名創作者長文 13 位（藍菱形）",
+     ["名稱後為 PTT 則數", "長文只讀相關句子，另組平衡", "分類與評分含 AI 判斷，未核對"]),
 ]
 
 
