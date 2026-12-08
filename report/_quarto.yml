@@ -89,6 +89,8 @@ website:
             href: index.html#ch07-s3
           - text: "7.4　對臺灣平台的態度"
             href: index.html#ch07-s4
+          - text: "7.5　對平台的期待"
+            href: index.html#ch07-s5
       - section: "8　證據對照與整合"
         href: index.html#ch08
         contents:
@@ -123,18 +125,20 @@ website:
             href: index.html#chA-s1
           - text: "指標與模型的定義"
             href: index.html#chA-s2
-          - text: "文字分析補充"
+          - text: "期待分類與投入程度"
             href: index.html#chA-s3
-          - text: "市場推估的參數"
+          - text: "文字分析補充"
             href: index.html#chA-s4
-          - text: "決策分析的假設與算法"
+          - text: "市場推估的參數"
             href: index.html#chA-s5
-          - text: "關卡門檻的倒推"
+          - text: "決策分析的假設與算法"
             href: index.html#chA-s6
-          - text: "參考文獻"
+          - text: "關卡門檻的倒推"
             href: index.html#chA-s7
-          - text: "閱讀出版作品的影響因素"
+          - text: "參考文獻"
             href: index.html#chA-s8
+          - text: "閱讀出版作品的影響因素"
+            href: index.html#chA-s9
 
 lang: zh-Hant
 language: _language-zh-Hant.yml

@@ -1,8 +1,8 @@
-"""上台用三面向簡報 1.3：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
+"""上台用三面向簡報 1.4：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 門檻線＝精簡成本在取得 5% 時損益兩平所需的市場規模（成本不含作者補貼）。
-輸出：簡報/三面向_v1.3.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v1.4.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -27,7 +27,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v1.3.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v1.4.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x5F, 0x56, 0x38), RGBColor(0x7E, 0x67, 0x25)
@@ -117,36 +117,33 @@ save(ggplot(tor) + geom_rect(aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ym
      + labs(x=f"只改一個參數時的市場規模（億元；中值 {base:.1f}）", y="", fill="")
      + base_theme(legend_position="top"), "three_3_tornado.png")
 
-# 4 期待：散布圖（普遍程度 × 則數），半透明、中位數線、每串平均則數參考線
+# 4 期待：一點是一則留言提到的一項期待；橫軸為按長度平衡後的投入分數（e_engagement.py）
 ex = pd.read_csv(os.path.join(ROOT, "data_processed", "e_expectations_fine.csv"), encoding="utf-8-sig")
 ex = ex[ex["臺灣"] & ~ex["期待"].str.startswith("籠統")]
-pt = ex.groupby("期待").agg(則=("列號", "nunique"), 串=("討論串", "nunique")).reset_index()
-mx, my = float(pt["串"].median()), float(pt["則"].median())
-print(len(pt), "類；中位數", mx, my)
-print(pt.sort_values(["串", "則"], ascending=False).to_string(index=False))
-# 標籤：（文字, 點x, 點y, 標籤x, 標籤y, 對齊）
-LAB = [("有足夠讀者", "有足夠多的讀者", 0.18, 0, "left"), ("維生收入", "收入夠作者維生", 0.2, 0.15, "left"),
-       ("持續改版", "持續改版、不擺爛", -0.2, 0.2, "right"), ("介面好用", "介面好用、註冊容易、少廣告", 0.18, 0, "left"),
-       ("讀者連得上", "讀者連得上（不被封鎖）", -0.2, 0, "right"), ("內容尺度自由", "內容尺度自由", -0.2, 0.25, "right"),
-       ("資金能撐住", "有資金、能長期經營不倒", 0.18, 0.25, "left"), ("讀者互動", "讀者回饋與互動", 0.18, 0.35, "left"),
-       ("打賞分潤管道", "有打賞、分潤、提領的管道", 0.0, -1.75, "center"), ("跨境匯款", "跨境匯款能到作者手上", -0.2, 0.2, "right"),
-       ("版權、防盜版", "版權不被買斷或轉讓", -0.18, 0, "right")]
-lab = pd.DataFrame([{"標": t, "x": float(pt.loc[pt["期待"] == k, "串"].iloc[0]) + dx, "y": float(pt.loc[pt["期待"] == k, "則"].iloc[0]) + dy, "ha": h}
-                    for t, k, dx, dy, h in LAB])
-p4 = (ggplot(pt, aes("串", "則"))
-      + geom_vline(xintercept=mx, linetype="dashed", color=GRAY) + geom_hline(yintercept=my, linetype="dashed", color=GRAY)
-      + annotate("segment", x=0.8, y=0.8, xend=10.3, yend=10.3, color=PALE, size=1)
-      + annotate("segment", x=0.8, y=2.4, xend=6.9, yend=20.7, color=PALE, size=1)
-      + annotate("text", x=10.2, y=11.0, label="每串 1 則", ha="right", size=11, color=GOLD, family=FONT)
-      + annotate("text", x=6.9, y=21.4, label="每串 3 則", ha="center", size=11, color=GOLD, family=FONT)
-      + annotate("text", x=1.0, y=21.4, label="少數串集中", ha="left", size=13, color=ORANGE, family=FONT)
-      + annotate("text", x=10.4, y=21.4, label="普遍", ha="right", size=13, color=ORANGE, family=FONT)
-      + geom_point(size=7, alpha=0.45, color=GOLD, stroke=0))
-for r in lab.itertuples():
-    p4 = p4 + annotate("text", x=r.x, y=r.y, label=r.標, ha=r.ha, size=12.5, color=INKHEX, family=FONT)
-save(p4 + scale_x_continuous(limits=(0.5, 10.5), breaks=list(range(1, 11)))
-     + scale_y_continuous(limits=(0, 22), breaks=[0, 5, 10, 15, 20])
-     + labs(x="提到它的討論串數（愈右愈普遍）", y="留言則數") + base_theme(), "three_4_expect.png")
+sc = pd.read_csv(os.path.join(ROOT, "data_processed", "e_engagement.csv"), encoding="utf-8-sig")
+m = ex.merge(sc[["列號", "平衡分"]], on="列號")
+cnt = m.groupby("期待")["列號"].nunique().sort_values(ascending=False)
+SHORT = {"介面好用、註冊容易、少廣告": "介面好用", "讀者連得上（不被封鎖）": "讀者連得上", "有資金、能長期經營不倒": "有資金能撐住",
+         "有打賞、分潤、提領的管道": "打賞分潤管道", "讀者付款方便（小額支付）": "小額支付", "保底、稿費有保障不倒帳": "保底不倒帳",
+         "跨境匯款能到作者手上": "跨境匯款", "持續改版、不擺爛": "持續改版", "價格合理、可免費試閱": "價格與試閱"}
+name = {k: f"{SHORT.get(k, k)}  {v}" for k, v in cnt.items()}
+order = [name[k] for k in cnt.index][::-1]
+rng = np.random.default_rng(2026)
+pos = {n: i + 1 for i, n in enumerate(order)}
+m["y"] = m["期待"].map(name).map(pos) + rng.uniform(-0.28, 0.28, len(m))
+m["x"] = m["平衡分"] + rng.uniform(-0.12, 0.12, len(m))
+mean = m.groupby("期待")["平衡分"].mean()
+mm = pd.DataFrame({"x": mean.values, "y": [pos[name[k]] for k in mean.index]})
+print("點數", len(m))
+save(ggplot(m, aes("x", "y"))
+     + geom_vline(xintercept=0, linetype="dashed", color=GRAY)
+     + geom_point(size=3.8, alpha=0.45, color=GOLD, stroke=0)
+     + geom_point(mm, shape="|", size=6, color=ORANGE, stroke=2)
+     + scale_y_continuous(breaks=list(range(1, len(order) + 1)), labels=order, limits=(0.4, len(order) + 0.6))
+     + scale_x_continuous(breaks=[-4, -2, 0, 2, 4])
+     + labs(x="投入分數（和長度相近的留言相比；0＝一般）", y="")
+     + theme_minimal(base_family=FONT, base_size=13)
+     + theme(figure_size=(9, 6.6), panel_grid_minor=element_blank(), panel_grid_major_y=element_blank()), "three_4_engage.png")
 
 PAGES = [
     ("臺灣人有讀臺灣的類型作品，但非臺灣讀得更多", "three_1_genre.png",
@@ -158,9 +155,9 @@ PAGES = [
     ("最大的不確定是沒有資料的「網路小說占比」", "three_3_tornado.png",
      "市場估計最怕哪個假設猜錯？", "同上一頁；一次只改一個參數，其餘固定中值",
      ["參數高低範圍由研究者設定"]),
-    ("期待很多樣，最普遍的是有讀者、介面好用、撐得下去", "three_4_expect.png",
-     "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有期待的 186 則，23 串",
-     ["一點是一種期待，顏色愈深代表重疊", "虛線是兩軸中位數", "AI 單一判讀，尚未人工核對"]),
+    ("最多人要的是讀者；各種期待的投入程度差不多", "three_4_engage.png",
+     "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有期待的 185 則；名稱後為則數",
+     ["一點是一則留言提到的一項期待；橘線是該項平均", "投入分數 10 項各 1 分，其中 6 項由 AI 判讀、未核對", "量的是講得多投入，不等於多在意"]),
 ]
 
 
