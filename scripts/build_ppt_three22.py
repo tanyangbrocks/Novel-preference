@@ -1,8 +1,8 @@
-"""上台用三面向簡報 2.1：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
+"""上台用三面向簡報 2.2：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
-門檻線＝精簡成本在取得 5% 時損益兩平所需的市場規模（成本不含作者補貼）。
-輸出：簡報/三面向_v2.1.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+市場頁只畫規模；打平所需的取得比例寫在右欄（取得比例沒有資料，不畫成門檻線）。
+輸出：簡報/三面向_v2.2.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v2.1.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v2.2.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x5F, 0x56, 0x38), RGBColor(0x7E, 0x67, 0x25)
@@ -76,44 +76,43 @@ save(ggplot(d, aes(y="題材"))
      + base_theme(legend_position="top", panel_grid_major_y=element_blank(), strip_text_y=element_text(size=15, color=GOLD)),
      "three_1_genre.png")
 
-# 2 市場直方圖（加損益兩平門檻）
+# 2 市場直方圖（只畫規模）
 net = 0.30 - C.PAY_FEE
-need = C.res["精簡"]["total"] / (net * 0.05) / 1e8
 sam = MC.sam / 1e8
 lo, med, hi = np.percentile(sam, [5, 50, 95])
-below = float((sam < need).mean())
-print(f"門檻 {need:.2f} 億；中位數 {med:.2f}；低於門檻 {below:.0%}")
+need_share = C.res["精簡"]["total"] / (net * M.res["中"][2])
+print(f"中位數 {med:.2f}；90% {lo:.2f}–{hi:.2f}；打平需取得 {need_share:.1%}")
 h, e = np.histogram(sam, bins=40, range=(0.5, 7.0))
-hist = pd.DataFrame({"x": (e[:-1] + e[1:]) / 2, "y": h / len(sam) * 100})
-hist["色"] = np.where(hist["x"] < need, ORANGE, GOLD)
-top = hist["y"].max()
+hist = pd.DataFrame({"x": (e[:-1] + e[1:]) / 2, "y": h})
+hist["色"] = np.where((hist["x"] >= lo) & (hist["x"] <= hi), GOLD, PALE)
+top = h.max()
 save(ggplot(hist, aes("x", "y", fill="色")) + geom_col(width=(e[1] - e[0]) * 0.92) + scale_fill_identity()
-     + geom_vline(xintercept=need, size=1.3, linetype="dashed")
-     + annotate("text", x=need - 0.12, y=top * 1.12, label=f"打平需要 {need:.1f} 億", ha="right", size=15, family=FONT)
-     + annotate("text", x=1.0, y=top * 0.75, label=f"不足\n約 {below:.0%}", color=ORANGE, ha="center", size=15, family=FONT)
-     + annotate("text", x=5.4, y=top * 0.6, label=f"中位數 {med:.1f} 億\n90% 區間\n{lo:.1f} 至 {hi:.1f} 億", color=GOLD, ha="center", size=15, family=FONT)
+     + geom_vline(xintercept=med, size=1.3, linetype="dashed")
+     + annotate("text", x=5.4, y=top * 0.85, label=f"中位數 {med:.1f} 億", color=INKHEX, size=22, family=FONT)
+     + annotate("text", x=5.4, y=top * 0.66, label=f"深色：90% 區間\n{lo:.1f} 至 {hi:.1f} 億", color=GOLD, size=17, family=FONT)
      + scale_x_continuous(breaks=list(range(1, 8)))
-     + scale_y_continuous(limits=(0, top * 1.2))
-     + labs(x="網路小說年消費（億元）", y="模擬次數占比（%）") + base_theme(), "three_2_market.png")
+     + scale_y_continuous(limits=(0, top * 1.1))
+     + labs(x="網路小說年消費 SAM（億元）", y="模擬次數")
+     + base_theme(axis_text_y=element_blank(), panel_grid_major_y=element_blank()), "three_2_market.png")
 
-# 3 龍捲風圖（加同一條門檻）
+# 3 龍捲風圖（標出各參數範圍）
 base = M.res["中"][2] / 1e8
 span = {}
 for key, level, v in M.sens:
     span.setdefault(key, {})[level] = v / 1e8
 nm = {"users_share": "使用者占比", "monthly": "每月消費", "calib": "校正係數", "novel_share": "網路小說占比"}
+rng_txt = {"users_share": f"{M.SC['users_share'][0]:.1%}–{M.SC['users_share'][2]:.1%}", "monthly": f"{M.SC['monthly'][0]:.0f}–{M.SC['monthly'][2]:.0f} 元",
+           "calib": "0.17–0.24", "novel_share": "20%–60%（假設）"}
 order = sorted(span, key=lambda k: span[k]["高"] - span[k]["低"], reverse=True)
 tor = pd.DataFrame([{"y": len(order) - i, "end": span[k][lv], "取值": f"取{lv}值"} for i, k in enumerate(order) for lv in ("低", "高")])
 tor["xmin"], tor["xmax"] = np.minimum(tor["end"], base), np.maximum(tor["end"], base)
 tor["ymin"], tor["ymax"] = tor["y"] - 0.34, tor["y"] + 0.34
 tor["位"] = tor["end"] + np.where(tor["end"] < base, -0.25, 0.25)
 tor["標"] = tor["end"].map("{:.1f}".format)
-print("低值低於門檻的參數數：", sum(span[k]["低"] < need for k in order))
 save(ggplot(tor) + geom_rect(aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ymax", fill="取值"))
-     + geom_text(aes("位", "y", label="標"), size=14) + geom_vline(xintercept=need, linetype="dashed", size=1.3)
-     + annotate("text", x=need + 0.08, y=len(order) + 0.65, label=f"打平需要 {need:.1f} 億", ha="left", size=14, family=FONT)
-     + scale_fill_manual(values={"取低值": "#c4c4c0", "取高值": ORANGE})
-     + scale_y_continuous(breaks=list(range(1, len(order) + 1)), labels=[nm[k] for k in order][::-1], limits=(0.5, len(order) + 0.9))
+     + geom_text(aes("位", "y", label="標"), size=14) + geom_vline(xintercept=base, linetype="dashed", size=1.1)
+     + scale_fill_manual(values={"取低值": "#c4c4c0", "取高值": GOLD})
+     + scale_y_continuous(breaks=list(range(1, len(order) + 1)), labels=[f"{nm[k]}\n{rng_txt[k]}" for k in order][::-1], limits=(0.5, len(order) + 0.5))
      + scale_x_continuous(limits=(1.0, 5.3), breaks=[1, 2, 3, 4, 5])
      + labs(x=f"只改一個參數時的市場規模（億元；中值 {base:.1f}）", y="", fill="")
      + base_theme(legend_position="top"), "three_3_tornado.png")
@@ -190,16 +189,16 @@ fig.savefig(os.path.join(FIG, "three_4_engage.png"), dpi=200)
 
 PAGES = [
     ("臺灣人有讀臺灣的類型作品，但非臺灣讀得更多", "three_1_genre.png",
-     "臺灣人讀不讀臺灣的類型作品？", "2022 年跨域閱聽調查，15 至 49 歲，2,000 人",
-     ["題材比例含漫畫，不能直接代表小說", "漫畫的落差遠大於文字作品"]),
-    ("網路小說市場約數億元，剛好卡在打平門檻上", "three_2_market.png",
+     "臺灣人讀不讀臺灣的類型作品？", "2022 年跨域閱聽調查，15 至 49 歲網路問卷 2,000 人；22 個題材中取 12 個",
+     ["題材比例含漫畫，不能直接代表小說", "漫畫的落差遠大於文字作品", "樣本排除只接觸圖書的人"]),
+    ("網路小說市場約 3 億元", "three_2_market.png",
      "網路小說市場有多大？", "戶籍人口、官方調查、文化部資料推估",
-     ["網路小說占比、校正係數是假設", "門檻：3 人團隊、取得 5%、不含作者補貼"]),
+     ["網路小說占比、校正係數是假設", f"3 人團隊要打平，須取得約 {need_share:.1%}（不含作者補貼）", "依使用人數類比，超過 10 個平台中的 7 個"]),
     ("最大的不確定是沒有資料的「網路小說占比」", "three_3_tornado.png",
      "市場估計最怕哪個假設猜錯？", "同上一頁；一次只改一個參數，其餘固定中值",
      ["參數高低範圍由研究者設定"]),
     ("創作者最要讀者與收入；讀者要好用、作品多又好", "three_4_engage.png",
-     "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有期待的 185 則（金點為 40 字內、綠點為長文），另加具名創作者 13 位（藍菱形）",
+     "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有具體期待的 174 則（金點為 40 字內、綠點為長文），另加具名創作者 13 位（藍菱形）",
      ["橘線已扣除長短比例；各類差異不顯著", "名稱後為 PTT 則數", "分類與評分含 AI 判斷，未核對"]),
 ]
 
