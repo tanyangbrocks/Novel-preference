@@ -1,17 +1,12 @@
-"""上台用三面向簡報：讀者、商業、網路討論，各一頁一張圖。沒有封面與結尾。
+"""上台用三面向簡報：讀者、商業、網路討論，讀者一頁、商業兩頁（市場與敏感度）、討論一頁。沒有封面與結尾。
 
 每頁固定：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。口頭內容不放進檔案。
-討論頁的圖另畫單欄版（只放原因類別），數字由第一輪編碼資料計算，與 make_figures.py 同源。
-輸出：簡報/三面向_v1.0.pptx（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v1.1.pptx（已存在時加 --force 覆蓋）。
 """
-import collections
 import os
 import sys
 
-import pandas as pd
 from PIL import Image
-from plotnine import (aes, coord_flip, element_blank, geom_col, geom_text, ggplot, labs, scale_fill_identity,
-                      scale_x_discrete, scale_y_continuous, theme, theme_minimal)
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.oxml.ns import qn
@@ -20,38 +15,26 @@ from pptx.util import Inches, Pt
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(ROOT, "report", "figures")
-OUT = os.path.join(ROOT, "簡報", "三面向_v1.0.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v1.1.pptx")
 FONT = "Microsoft JhengHei"
 INK, SUB, GOLD = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x5F, 0x56, 0x38), RGBColor(0x7E, 0x67, 0x25)
 
 if os.path.exists(OUT) and "--force" not in sys.argv:
     sys.exit("檔案已存在，加 --force 覆蓋")
 
-fp = pd.read_csv(os.path.join(ROOT, "data_processed", "e_coding_firstpass.csv"))
-fp = fp[fp["relevant_firstpass"] == "Y"]
-count = collections.Counter(t for r in fp["reasons"].dropna() for t in r.split("|") if t)
-count = collections.Counter({k.split(" ", 1)[-1]: v for k, v in count.items()})
-d = pd.DataFrame(count.most_common(), columns=["原因", "則數"])
-d["色"] = ["#d96c2c" if "作品品質" in a else "#7E6725" for a in d["原因"]]
-p = (ggplot(d, aes("原因", "則數", fill="色")) + geom_col(width=0.7) + scale_fill_identity()
-     + geom_text(aes(label="則數"), nudge_y=4, size=12)
-     + scale_x_discrete(limits=list(d["原因"])[::-1]) + scale_y_continuous(limits=(0, d["則數"].max() * 1.12))
-     + coord_flip() + labs(x="", y="提到該原因的留言數（可多選）")
-     + theme_minimal(base_family=FONT, base_size=14)
-     + theme(figure_size=(9, 5.2), panel_grid_minor=element_blank(), panel_grid_major_y=element_blank()))
-p.save(os.path.join(FIG, "ppt_reasons.png"), dpi=200, verbose=False)
-print(len(fp), dict(count))
-
 PAGES = [
     ("臺灣人有讀臺灣的類型作品，但非臺灣讀得更多", "a_taiwan_genre.png",
      "臺灣人讀不讀臺灣的類型作品？", "2022 年跨域閱聽調查，15 至 49 歲，2,000 人",
      ["含漫畫，不能直接推到小說"]),
     ("網路小說市場在數億元量級，不確定性很大", "pro_montecarlo.png",
-     "網路小說的市場有多大？", "戶籍人口、官方調查、文化部資料推估",
+     "網路小說市場有多大？", "戶籍人口、官方調查、文化部資料推估",
      ["網路小說占比、校正係數是假設", "只能看量級，不預測營收"]),
-    ("網路上多把原因歸給產業與通路，少怪作品", "ppt_reasons.png",
-     "大家認為問題出在哪？", "PTT 相關留言 340 則",
-     ["AI 初分，尚未人工核對", "單一討論串占 31%"]),
+    ("市場估計的不確定，主要來自沒有資料的「網路小說占比」", "pro_tornado.png",
+     "市場估計最怕哪個假設猜錯？", "同上一頁；一次只改一個參數，其餘固定中值",
+     ["各參數的高低範圍由研究者設定", "指出下一步問卷最該查什麼"]),
+    ("表態的人裡，期待臺灣平台的只有約 14%", "pro_stance.png",
+     "讀者和創作者對小說平台有什麼期待？", "PTT 提到臺灣平台的 105 則，其中表態 58 則",
+     ["按討論串重抽樣 95% 區間 7% 至 22%", "AI 單一判讀，尚未人工核對"]),
 ]
 
 
