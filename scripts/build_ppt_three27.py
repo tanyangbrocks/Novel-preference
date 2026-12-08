@@ -1,8 +1,8 @@
-"""上台用三面向簡報 2.6：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
+"""上台用三面向簡報 2.7：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
-市場頁橫軸兩排：SAM 與取得 5% 時的 SOM；橘線是 3 人團隊打平所需的 SOM（5% 是假設）。
-輸出：簡報/三面向_v2.6.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+市場頁只講市場：分布圖與 TAM／SAM／SOM 三格，不放成本與打平。
+輸出：簡報/三面向_v2.7.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v2.6.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v2.7.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x3F, 0x38, 0x22), RGBColor(0x7E, 0x67, 0x25)
@@ -80,8 +80,7 @@ save(ggplot(d, aes(y="題材"))
 net = 0.30 - C.PAY_FEE
 sam = MC.sam / 1e8
 lo, med, hi = np.percentile(sam, [5, 50, 95])
-need_share = C.res["精簡"]["total"] / (net * M.res["中"][2])
-print(f"中位數 {med:.2f}；90% {lo:.2f}–{hi:.2f}；打平需取得 {need_share:.1%}")
+print(f"中位數 {med:.2f}；90% {lo:.2f}–{hi:.2f}")
 h, e = np.histogram(sam, bins=40, range=(0.5, 7.0))
 hist = pd.DataFrame({"x": (e[:-1] + e[1:]) / 2, "y": h})
 hist["色"] = np.where((hist["x"] >= lo) & (hist["x"] <= hi), GOLD, PALE)
@@ -90,12 +89,9 @@ save(ggplot(hist, aes("x", "y", fill="色")) + geom_col(width=(e[1] - e[0]) * 0.
      + geom_vline(xintercept=med, size=1.3, linetype="dashed")
      + annotate("text", x=5.4, y=top * 0.85, label=f"中位數 {med:.1f} 億", color=INKHEX, size=22, family=FONT)
      + annotate("text", x=5.4, y=top * 0.66, label=f"深色：90% 區間\n{lo:.1f} 至 {hi:.1f} 億", color=GOLD, size=17, family=FONT)
-     + geom_vline(xintercept=C.res["精簡"]["total"] / (net * 0.05) / 1e8, size=1.8, color=ORANGE)
-     + annotate("text", x=C.res["精簡"]["total"] / (net * 0.05) / 1e8 - 0.12, y=top * 1.12, ha="right", color=ORANGE, size=16, family=FONT,
-                label=f"打平的 SOM {C.res['精簡']['total'] / net / 1e4:,.0f} 萬")
-     + scale_x_continuous(breaks=list(range(1, 8)), labels=[str(v) + " 億" + chr(10) + f"{v * 500:,} 萬" for v in range(1, 8)])
-     + scale_y_continuous(limits=(0, top * 1.2))
-     + labs(x="上排：SAM 網路小說市場　下排：SOM（假設取得 5%）", y="模擬次數")
+     + scale_x_continuous(breaks=list(range(1, 8)))
+     + scale_y_continuous(limits=(0, top * 1.1))
+     + labs(x="網路小說年消費 SAM（億元）", y="模擬次數")
      + base_theme(axis_text_y=element_blank(), panel_grid_major_y=element_blank()), "three_2_market.png")
 
 # 3 龍捲風圖（標出各參數範圍）
@@ -202,7 +198,7 @@ PAGES = [
      ["題材比例含漫畫，不能直接代表小說", "漫畫 22% 對 49%，文學 39% 對 40%", "樣本排除只接觸圖書的人"]),
     ("網路小說市場約 3 億元", "three_2_market.png",
      "網路小說市場有多大？", "戶籍人口、官方調查、文化部資料推估",
-     ["網路小說占比為間接推估", "SOM 是讀者消費，平台約得 27%", "取得 5% 是假設，沒有資料"]),
+     ["網路小說占比為間接推估", "取得比例 5% 是假設", "三者都是讀者的年消費額"]),
     ("最大的不確定是沒有資料的「網路小說占比」", "three_3_tornado.png",
      "市場估計最怕哪個假設猜錯？", "同上一頁；一次只改一個參數，其餘固定中值",
      ["高低範圍依調查或研究者設定"]),
@@ -239,10 +235,9 @@ for title, fig, question, source, limits in PAGES:
     k = min(9.0 / wpx, high / hpx)
     s.shapes.add_picture(path, Inches(0.4 + (9.0 - wpx * k) / 2), Inches(1.3 + (high - hpx * k) / 2), Inches(wpx * k), Inches(hpx * k))
     if fig == "three_2_market.png":
-        som = [round(C.res[n]["total"] / net / 1e6) * 100 for n in ("精簡", "基準")]
         boxes = [("TAM　整個電子圖書消費", f"約 {M.res['中'][1] / 1e8:.0f} 億元"),
                  ("SAM　網路小說（上圖）", f"約 {M.res['中'][2] / 1e8:.1f} 億元"),
-                 ("SOM　打平需要（3–7 人）", f"{som[0]:,}–{som[1]:,} 萬元")]
+                 ("SOM　新平台可取得（5%）", f"約 {M.res['中'][3] / 1e4:,.0f} 萬元")]
         for i, (head, value) in enumerate(boxes):
             bx = 0.5 + i * 3.02
             r = s.shapes.add_shape(1, Inches(bx), Inches(6.12), Inches(2.88), Inches(1.05))
