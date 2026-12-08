@@ -2,7 +2,7 @@
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只講市場：SAM 分布圖、SOM（取 5%）分布曲線與 TAM／SAM／SOM 三格，不放成本與打平。
-輸出：簡報/三面向_v3.0.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v3.1.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v3.0.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v3.1.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x3F, 0x38, 0x22), RGBColor(0x7E, 0x67, 0x25)
@@ -87,8 +87,11 @@ top = h.max()
 save(ggplot(hist, aes("x", "y", fill="色")) + geom_col(width=(e[1] - e[0]) * 0.92) + scale_fill_identity()
      + geom_vline(xintercept=med, linetype="dashed", size=1, color=INKHEX)
      + annotate("text", x=5.6, y=top * 0.8, label=f"中位數 {med:.1f} 億", color=INKHEX, size=17, family=FONT)
-     + annotate("text", x=5.6, y=top * 0.55, label="深色：90% 區間" + chr(10) + f"{lo:.1f} 至 {hi:.1f} 億", color=GOLD, size=14, family=FONT)
-     + annotate("text", x=e[h.argmax()] - 0.05, y=top * 1.06, label=f"最高 {top:,} 次（{e[h.argmax()]:.1f}–{e[h.argmax() + 1]:.1f} 億）", color=INKHEX, size=13, family=FONT, ha="right")
+     + geom_vline(xintercept=[lo, hi], size=1, color=INKHEX)
+     + annotate("label", x=(lo + hi) / 2, y=top * 0.4, label="90%", color=GOLD, fill="white", size=22, family=FONT)
+     + annotate("text", x=lo - 0.06, y=top * 0.75, label=f"{lo:.1f} 億", color=INKHEX, size=14, family=FONT, ha="right")
+     + annotate("text", x=hi + 0.06, y=top * 0.55, label=f"{hi:.1f} 億", color=INKHEX, size=14, family=FONT, ha="left")
+     + annotate("text", x=med + 0.1, y=top * 1.06, label=f"最高 {top:,} 次", color=INKHEX, size=13, family=FONT, ha="left")
      + scale_y_continuous(breaks=list(range(0, int(top) + 1, 1000)), labels=lambda v: [f"{int(i):,}" for i in v], limits=(0, top * 1.1))
      + scale_x_continuous(breaks=list(range(1, 8)))
      + labs(x="網路小說年消費 SAM（億元）", y="模擬次數（共 50,000 次）") + base_theme()
