@@ -1,8 +1,8 @@
-"""上台用三面向簡報 1.6：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
+"""上台用三面向簡報 1.7：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 門檻線＝精簡成本在取得 5% 時損益兩平所需的市場規模（成本不含作者補貼）。
-輸出：簡報/三面向_v1.6.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v1.7.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -12,6 +12,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+from matplotlib.lines import Line2D
 from PIL import Image
 from plotnine import (aes, annotate, coord_flip, element_blank, element_text, facet_grid, geom_col, geom_errorbar,
                       geom_hline, geom_label, geom_point, geom_rect, geom_segment, geom_text, geom_vline, ggplot, labs,
@@ -27,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v1.6.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v1.7.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x5F, 0x56, 0x38), RGBColor(0x7E, 0x67, 0x25)
@@ -142,24 +143,40 @@ pd.DataFrame([{"期待": k, "缺了會怎樣": IMP[k][0], "與臺灣平台的關
 SHORT = {"介面好用、註冊容易、少廣告": "介面好用", "讀者連得上（不被封鎖）": "讀者連得上", "有資金、能長期經營不倒": "有資金能撐住",
          "有打賞、分潤、提領的管道": "打賞分潤管道", "讀者付款方便（小額支付）": "小額支付", "保底、稿費有保障不倒帳": "保底不倒帳",
          "跨境匯款能到作者手上": "跨境匯款", "持續改版、不擺爛": "持續改版", "價格合理、可免費試閱": "價格與試閱"}
-name = {k: f"{SHORT.get(k, k)}  {total[k]}分·{v}則" for k, v in cnt.items()}
+# 依這項期待主要關係到誰分區（不是留言者身分，留言認不出身分）
+READER = {"持續改版、不擺爛", "介面好用、註冊容易、少廣告", "作品數量多", "作品品質好", "讀者付款方便（小額支付）", "讀者連得上（不被封鎖）",
+          "題材多元", "更新穩定、寫到完結", "價格合理、可免費試閱", "推薦與找書機制"}
+cnt = cnt.loc[sorted(cnt.index, key=lambda k: (k in READER, -total[k], -cnt[k]))]
+name = {k: f"{SHORT.get(k, k)}  {v}則" for k, v in cnt.items()}
 order = [name[k] for k in cnt.index][::-1]
 rng = np.random.default_rng(2026)
-pos = {n: i + 1 for i, n in enumerate(order)}
+n_reader = sum(k in READER for k in cnt.index)
+# 讀者區在下，創作者區在上，中間留一格
+pos = {n: (i + 1 if i < n_reader else i + 2) for i, n in enumerate(order)}
 m["y"] = m["期待"].map(name).map(pos) + rng.uniform(-0.28, 0.28, len(m))
 m["x"] = m["平衡分"] + rng.uniform(-0.12, 0.12, len(m))
 mean = m.groupby("期待")["平衡分"].mean()
 mm = pd.DataFrame({"x": mean.values, "y": [pos[name[k]] for k in mean.index]})
-print("點數", len(m))
-save(ggplot(m, aes("x", "y"))
-     + geom_vline(xintercept=base, linetype="dashed", color=GRAY)
-     + geom_point(size=3.8, alpha=0.45, color=GOLD, stroke=0)
-     + geom_point(mm, shape="|", size=6, color=ORANGE, stroke=2)
-     + scale_y_continuous(breaks=list(range(1, len(order) + 1)), labels=order, limits=(0.4, len(order) + 0.6))
-     + scale_x_continuous(breaks=list(range(1, 11)), limits=(0.6, 10.4))
-     + labs(x=f"投入分數 1 至 10（已按留言長度平衡；虛線為全體平均 {base:.1f}）", y="")
-     + theme_minimal(base_family=FONT, base_size=13)
-     + theme(figure_size=(9, 6.6), panel_grid_minor=element_blank(), panel_grid_major_y=element_blank()), "three_4_engage.png")
+print("點數", len(m), "讀者類", n_reader, "創作者類", len(order) - n_reader)
+top = len(order) + 1
+p4 = (ggplot(m, aes("x", "y"))
+      + geom_vline(xintercept=base, linetype="dashed", color=GRAY)
+      + geom_hline(yintercept=n_reader + 1, color=PALE, size=1.4)
+      + geom_point(size=3.8, alpha=0.45, color=GOLD, stroke=0)
+      + geom_point(mm, shape="|", size=6, color=ORANGE, stroke=2)
+      + scale_y_continuous(breaks=[pos[n] for n in order], labels=order, limits=(0.4, top + 0.6))
+      + scale_x_continuous(breaks=list(range(1, 11)), limits=(0.6, 10.4))
+      + labs(x=f"投入分數 1 至 10（已按留言長度平衡；虛線為全體平均 {base:.1f}）", y="")
+      + theme_minimal(base_family=FONT, base_size=14)
+      + theme(figure_size=(9, 6.6), panel_grid_minor=element_blank(), panel_grid_major_y=element_blank(), plot_margin_left=0.075))
+fig = p4.draw()
+fig.canvas.draw()
+ax = fig.axes[0]
+frac = lambda v: float(fig.transFigure.inverted().transform(ax.transData.transform((1, v)))[1])
+for label, lo_, hi_ in (("創作者的期待", n_reader + 2, top), ("讀者的期待", 1, n_reader)):
+    fig.text(0.022, (frac(lo_) + frac(hi_)) / 2, label, rotation=90, va="center", ha="center", fontsize=17, color=ORANGE, family=FONT, fontweight="bold")
+    fig.add_artist(Line2D([0.048, 0.048], [frac(lo_ - 0.3), frac(hi_ + 0.3)], color=ORANGE, linewidth=2.5, transform=fig.transFigure))
+fig.savefig(os.path.join(FIG, "three_4_engage.png"), dpi=200)
 
 PAGES = [
     ("臺灣人有讀臺灣的類型作品，但非臺灣讀得更多", "three_1_genre.png",
@@ -171,9 +188,9 @@ PAGES = [
     ("最大的不確定是沒有資料的「網路小說占比」", "three_3_tornado.png",
      "市場估計最怕哪個假設猜錯？", "同上一頁；一次只改一個參數，其餘固定中值",
      ["參數高低範圍由研究者設定"]),
-    ("最重要的是讀者與收入；各種期待的投入程度差不多", "three_4_engage.png",
-     "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有期待的 185 則；由上到下依重要性",
-     ["重要性＝缺了的後果＋與臺灣的關係＋則數", "一點＝一則的一項期待；橘線是平均", "評分含 AI 判斷，未核對"]),
+    ("創作者最要讀者與收入；讀者要好用、作品多又好", "three_4_engage.png",
+     "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有期待的 185 則；兩區各自依重要性由上到下",
+     ["分區看期待關係到誰，不是留言者身分", "重要性＝缺了的後果＋與臺灣的關係＋則數", "一點＝一則的一項期待；分類與評分含 AI 判斷，未核對"]),
 ]
 
 
