@@ -1,8 +1,8 @@
-"""上台用三面向簡報 1.8：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
+"""上台用三面向簡報 1.9：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 門檻線＝精簡成本在取得 5% 時損益兩平所需的市場規模（成本不含作者補貼）。
-輸出：簡報/三面向_v1.8.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v1.9.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v1.8.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v1.9.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x5F, 0x56, 0x38), RGBColor(0x7E, 0x67, 0x25)
@@ -122,8 +122,15 @@ save(ggplot(tor) + geom_rect(aes(xmin="xmin", xmax="xmax", ymin="ymin", ymax="ym
 ex = pd.read_csv(os.path.join(ROOT, "data_processed", "e_expectations_fine.csv"), encoding="utf-8-sig")
 ex = ex[ex["臺灣"] & ~ex["期待"].str.startswith("籠統")]
 sc = pd.read_csv(os.path.join(ROOT, "data_processed", "e_engagement.csv"), encoding="utf-8-sig")
-sc["平衡分"] = sc["平衡分"] + sc["分數"].mean()  # 換回 1 至 10 的刻度，平衡效果不變
-base = float(sc["分數"].mean())
+# 具名創作者長文併入長文組（同一套規則）：一位算一則，組平均與全體平均一起重算
+cr = pd.read_csv(os.path.join(ROOT, "data_processed", "e_creator_longform.csv"), encoding="utf-8-sig")
+who = cr.drop_duplicates("作者")[["作者", "分數"]].assign(組="長")
+allu = pd.concat([sc[["分數", "組"]], who[["分數", "組"]]])
+gm = allu.groupby("組")["分數"].mean()
+base = float(allu["分數"].mean())
+sc["平衡分"] = sc["分數"] - sc["組"].map(gm) + base  # 換回 1 至 10 的刻度
+cr["平衡分"] = cr["分數"] - gm["長"] + base
+print("組平均", gm.round(2).to_dict(), "全體", round(base, 2), "長組人數", int((allu["組"] == "長").sum()))
 m = ex.merge(sc[["列號", "平衡分"]], on="列號")
 cnt = m.groupby("期待")["列號"].nunique().sort_values(ascending=False)
 # 重要性＝缺了會怎樣＋與研究目標的關係（AI 依使用者同意的標準給分，1 至 3，未核對）＋多少人提（10 則以上 3、5 至 9 則 2、4 則以下 1）
@@ -155,14 +162,11 @@ n_reader = sum(k in READER for k in cnt.index)
 pos = {n: (i + 1 if i < n_reader else i + 2) for i, n in enumerate(order)}
 m["y"] = m["期待"].map(name).map(pos) + rng.uniform(-0.28, 0.28, len(m))
 m["x"] = m["平衡分"] + rng.uniform(-0.12, 0.12, len(m))
-# 具名創作者長文：一位一類一點，長文自成一組平衡後換回同一刻度
-cr = pd.read_csv(os.path.join(ROOT, "data_processed", "e_creator_longform.csv"), encoding="utf-8-sig")
+# 具名創作者長文：一位一類一點
 cr = cr[cr["期待"].isin(name)].copy()
-cr_mean = cr.drop_duplicates("作者")["分數"].mean()
-cr["平衡分"] = cr["分數"] - cr_mean + base
 cr["y"] = cr["期待"].map(name).map(pos) + rng.uniform(-0.28, 0.28, len(cr))
 cr["x"] = cr["平衡分"] + rng.uniform(-0.12, 0.12, len(cr))
-print("創作者點", len(cr), "位", cr["作者"].nunique(), "長文平均分", round(cr_mean, 1))
+print("創作者點", len(cr), "位", cr["作者"].nunique(), "範圍", round(cr["平衡分"].min(), 1), round(cr["平衡分"].max(), 1))
 mean = pd.concat([m[["期待", "平衡分"]], cr[["期待", "平衡分"]]]).groupby("期待")["平衡分"].mean()
 mm = pd.DataFrame({"x": mean.values, "y": [pos[name[k]] for k in mean.index]})
 print("點數", len(m), "讀者類", n_reader, "創作者類", len(order) - n_reader)
@@ -199,7 +203,7 @@ PAGES = [
      ["參數高低範圍由研究者設定"]),
     ("創作者最要讀者與收入；讀者要好用、作品多又好", "three_4_engage.png",
      "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有期待的 185 則（圓點），另加具名創作者長文 13 位（藍菱形）",
-     ["名稱後為 PTT 則數", "長文只讀相關句子，另組平衡", "分類與評分含 AI 判斷，未核對"]),
+     ["名稱後為 PTT 則數", "長文只讀相關句子", "分類與評分含 AI 判斷，未核對"]),
 ]
 
 
