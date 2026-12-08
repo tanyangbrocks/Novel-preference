@@ -1,8 +1,8 @@
-"""上台用三面向簡報 2.2：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
+"""上台用三面向簡報 2.3：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只畫規模；打平所需的取得比例寫在右欄（取得比例沒有資料，不畫成門檻線）。
-輸出：簡報/三面向_v2.2.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v2.3.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v2.2.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v2.3.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x5F, 0x56, 0x38), RGBColor(0x7E, 0x67, 0x25)
@@ -197,7 +197,7 @@ PAGES = [
     ("最大的不確定是沒有資料的「網路小說占比」", "three_3_tornado.png",
      "市場估計最怕哪個假設猜錯？", "同上一頁；一次只改一個參數，其餘固定中值",
      ["參數高低範圍由研究者設定"]),
-    ("創作者最要讀者與收入；讀者要好用、作品多又好", "three_4_engage.png",
+    ("創作者最要讀者與收入；讀者要持續改版、好用又連得上", "three_4_engage.png",
      "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有具體期待的 174 則（金點為 40 字內、綠點為長文），另加具名創作者 13 位（藍菱形）",
      ["橘線已扣除長短比例；各類差異不顯著", "名稱後為 PTT 則數", "分類與評分含 AI 判斷，未核對"]),
 ]
