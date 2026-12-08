@@ -1,8 +1,8 @@
-"""上台用三面向簡報 2.0：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
+"""上台用三面向簡報 2.1：讀者一頁、商業兩頁（市場與敏感度）、網路討論一頁。沒有封面與結尾。
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 門檻線＝精簡成本在取得 5% 時損益兩平所需的市場規模（成本不含作者補貼）。
-輸出：簡報/三面向_v2.0.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v2.1.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v2.0.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v2.1.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x5F, 0x56, 0x38), RGBColor(0x7E, 0x67, 0x25)
@@ -160,7 +160,10 @@ cr = cr[cr["期待"].isin(name)].copy()
 cr["y"] = cr["期待"].map(name).map(pos) + rng.uniform(-0.28, 0.28, len(cr))
 cr["x"] = cr["分數"] + rng.uniform(-0.28, 0.28, len(cr))
 print("創作者點", len(cr), "位", cr["作者"].nunique(), "範圍", round(cr["分數"].min(), 1), round(cr["分數"].max(), 1))
-mean = pd.concat([m[["期待", "分數"]], cr[["期待", "分數"]]]).groupby("期待")["分數"].mean()
+# 橘線：扣掉長短比例後的各類平均；虛線改為同一批點的平均
+from e_adjusted_means import adj, overall
+base = float(overall)
+mean = adj.set_index("期待")["調整後"]
 mm = pd.DataFrame({"x": mean.values, "y": [pos[name[k]] for k in mean.index]})
 print("點數", len(m), "讀者類", n_reader, "創作者類", len(order) - n_reader)
 top = len(order) + 1
@@ -197,7 +200,7 @@ PAGES = [
      ["參數高低範圍由研究者設定"]),
     ("創作者最要讀者與收入；讀者要好用、作品多又好", "three_4_engage.png",
      "讀者和創作者對小說平台有什麼期待？", "PTT 針對臺灣平台、有期待的 185 則（金點為 40 字內、綠點為長文），另加具名創作者 13 位（藍菱形）",
-     ["短、長兩級各用七項計分，只宜同級比較", "名稱後為 PTT 則數", "分類與評分含 AI 判斷，未核對"]),
+     ["橘線已扣除長短比例；各類差異不顯著", "名稱後為 PTT 則數", "分類與評分含 AI 判斷，未核對"]),
 ]
 
 
