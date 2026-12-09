@@ -2,7 +2,7 @@
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只講市場：SAM 分布圖、SOM（取 5%）分布曲線與 TAM／SAM／SOM 三格，不放成本與打平。
-輸出：簡報/三面向_v3.6.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v3.7.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -12,6 +12,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+from matplotlib.patheffects import withStroke
 from PIL import Image
 from plotnine import (aes, annotate, coord_flip, element_blank, element_text, facet_grid, geom_col, geom_errorbar,
                       geom_area, geom_hline, geom_label, geom_line, geom_point, geom_rect, geom_segment, geom_text, geom_vline, ggplot, labs,
@@ -27,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v3.6.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v3.7.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x3F, 0x38, 0x22), RGBColor(0x7E, 0x67, 0x25)
@@ -87,7 +88,8 @@ save(ggplot(hist, aes("x", "y", fill="色")) + geom_col(width=(e[1] - e[0]) * 0.
      + annotate("segment", x=[med, med], xend=[med, med], y=[0, top * 0.43], yend=[top * 0.21, top * 1.1], linetype="dashed", size=1, color=INKHEX)
      + annotate("text", x=5.6, y=top * 0.8, label=f"中位數 {med:.1f} 億", color=INKHEX, size=17, family=FONT)
      + annotate("segment", x=[lo, hi], xend=[lo, hi], y=0, yend=top * 0.55, size=1, color=INKHEX)
-     + annotate("text", x=(lo + hi) / 2 + 0.12, y=top * 0.32, label="90%", color="white", size=30, family="Arial", fontweight="black")
+     + annotate("text", x=(lo + hi) / 2 + 0.12, y=top * 0.32, label="90%", color="white", size=30, family="Arial", fontweight="black",
+                path_effects=[withStroke(linewidth=7, foreground="#D96C2C")])
      + annotate("text", x=lo - 0.06, y=top * 0.55, label=f"{lo:.1f} 億", color=INKHEX, size=14, family=FONT, ha="right")
      + annotate("text", x=hi + 0.06, y=top * 0.55, label=f"{hi:.1f} 億", color=INKHEX, size=14, family=FONT, ha="left")
      + annotate("text", x=med + 0.1, y=top * 1.06, label=f"最高 {top:,} 次", color=INKHEX, size=13, family=FONT, ha="left")
