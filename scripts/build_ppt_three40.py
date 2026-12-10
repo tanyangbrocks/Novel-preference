@@ -70,6 +70,7 @@ mean["字"] = [f"平均 {v:.0f}%" for v in mean["值"]]
 ZONE = {"類型題材": "娛樂題材", "生活題材": "生活題材"}
 d["類別"] = d["類別"].cat.rename_categories(ZONE)
 mean["類別"] = mean["類別"].cat.rename_categories(ZONE)
+pts["類別"] = pts["類別"].cat.rename_categories(ZONE)
 save(ggplot(d, aes(y="題材"))
      + geom_vline(mean, aes(xintercept="值", color="作品"), linetype="dashed", size=0.9, alpha=0.7, show_legend=False)
      + geom_segment(aes(x="左", xend="右", yend="題材"), color=PALE, size=3.5)
