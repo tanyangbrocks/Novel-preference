@@ -2,7 +2,7 @@
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只講市場：SAM 分布圖、SOM（取 5%）分布曲線與 TAM／SAM／SOM 三格，不放成本與打平。
-輸出：簡報/三面向_v3.7.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v3.8.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.patheffects import withStroke
 from PIL import Image
-from plotnine import (aes, annotate, coord_flip, element_blank, element_text, facet_grid, geom_col, geom_errorbar,
+from plotnine import (scale_y_discrete, aes, annotate, coord_flip, element_blank, element_text, facet_grid, geom_col, geom_errorbar,
                       geom_area, geom_hline, geom_label, geom_line, geom_point, geom_rect, geom_segment, geom_text, geom_vline, ggplot, labs,
                       scale_color_manual, scale_fill_identity, scale_fill_manual, scale_x_continuous,
                       scale_x_discrete, scale_y_continuous, theme, theme_minimal)
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v3.7.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v3.8.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x3F, 0x38, 0x22), RGBColor(0x7E, 0x67, 0x25)
@@ -63,16 +63,22 @@ d["左標"], d["右標"] = d["左"].astype(str) + "%", d["右"].astype(str) + "%
 pts = d.melt(id_vars=["類別", "題材"], value_vars=["臺灣", "非臺灣"], var_name="作品", value_name="值")
 mean = d.groupby("類別", observed=True)[["臺灣", "非臺灣"]].mean().reset_index().melt(id_vars="類別", var_name="作品", value_name="值")
 print(mean.to_string(index=False))
+mean["題材"] = pd.Categorical([d.loc[d["類別"] == k, "題材"].max() for k in mean["類別"]], d["題材"].cat.categories, ordered=True)
+mean["類別"] = pd.Categorical(mean["類別"], ["類型題材", "生活題材"])
+mean["位"] = mean["值"] + 0.7
+mean["字"] = [f"平均 {v:.0f}%" for v in mean["值"]]
 save(ggplot(d, aes(y="題材"))
      + geom_vline(mean, aes(xintercept="值", color="作品"), linetype="dashed", size=0.9, alpha=0.7, show_legend=False)
      + geom_segment(aes(x="左", xend="右", yend="題材"), color=PALE, size=3.5)
      + geom_point(pts, aes(x="值", color="作品"), size=5.5)
      + geom_label(aes(x="左", label="左標"), nudge_x=-3.4, size=13, color=INKHEX, fill="white", label_size=0, label_padding=0.1)
      + geom_label(aes(x="右", label="右標"), nudge_x=3.4, size=13, color=INKHEX, fill="white", label_size=0, label_padding=0.1)
+     + geom_text(mean, aes(x="位", y="題材", label="字", color="作品"), nudge_y=0.75, ha="left", size=11, family=FONT, show_legend=False)
+     + scale_y_discrete(expand=(0, 0.6, 0, 1.1))
      + facet_grid("類別 ~ .", scales="free_y", space="free_y")
      + scale_x_continuous(limits=(34, 96), breaks=[40, 50, 60, 70, 80, 90], labels=lambda v: [f"{a:.0f}%" for a in v])
      + scale_color_manual(values={"臺灣": ORANGE, "非臺灣": "#2e5c8a"}, breaks=["臺灣", "非臺灣"], labels=["讀臺灣作品", "讀非臺灣作品"])
-     + labs(x="該題材讀者中的比例（虛線：該區平均）", y="", color="")
+     + labs(x="該題材讀者中的比例", y="", color="")
      + base_theme(legend_position="top", panel_grid_major_y=element_blank(), strip_text_y=element_text(size=15, color=GOLD)),
      "three_1_genre.png")
 
@@ -86,7 +92,7 @@ hist["色"] = np.where((hist["x"] >= lo) & (hist["x"] <= hi), GOLD, PALE)
 top = h.max()
 save(ggplot(hist, aes("x", "y", fill="色")) + geom_col(width=(e[1] - e[0]) * 0.85) + scale_fill_identity()
      + annotate("segment", x=[med, med], xend=[med, med], y=[0, top * 0.43], yend=[top * 0.21, top * 1.1], linetype="dashed", size=1, color=INKHEX)
-     + annotate("text", x=5.6, y=top * 0.8, label=f"中位數 {med:.1f} 億", color=INKHEX, size=17, family=FONT)
+     + annotate("text", x=med - 0.1, y=top * 1.06, label=f"中位數 {med:.1f} 億", color=INKHEX, size=13, family=FONT, ha="right")
      + annotate("segment", x=[lo, hi], xend=[lo, hi], y=0, yend=top * 0.55, size=1, color=INKHEX)
      + annotate("text", x=(lo + hi) / 2 + 0.12, y=top * 0.32, label="90%", color="white", size=30, family="Arial", fontweight="black",
                 path_effects=[withStroke(linewidth=7, foreground="#D96C2C")])
@@ -178,9 +184,10 @@ p4 = (ggplot(m, aes("x", "y"))
       + geom_point(m[m["組"] == "短"], size=3.6, alpha=0.4, color=GOLD, stroke=0)
       + geom_point(m[m["組"] == "長"], size=3.8, alpha=0.6, color="#4f7a3a", stroke=0)
       + geom_point(cr, shape="D", size=3.6, alpha=0.55, color="#2e5c8a", stroke=0)
-      + scale_y_continuous(limits=(0.4, top + 0.6))
+      + scale_y_continuous(limits=(0.4, top + 1.4))
       + scale_x_continuous(breaks=list(range(1, 11)), limits=(-4.3, 10.4))
-      + labs(x=f"投入分數 1 至 10（虛線為全體平均 {base:.1f}）", y="")
+      + labs(x="投入分數 1 至 10", y="")
+      + annotate("text", x=base + 0.08, y=top + 1.05, label=f"平均 {base:.1f}", ha="left", color="#6f6a5e", size=11, family=FONT)
       + theme_minimal(base_family=FONT, base_size=14)
       + theme(figure_size=(9, 6.6), panel_grid_minor=element_blank(), panel_grid_major_y=element_blank(),
               axis_text_y=element_blank()))
