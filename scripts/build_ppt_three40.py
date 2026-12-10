@@ -2,7 +2,7 @@
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只講市場：SAM 分布圖、SOM（取 5%）分布曲線與 TAM／SAM／SOM 三格，不放成本與打平。
-輸出：簡報/三面向_v3.9.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v4.0.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v3.9.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v4.0.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x3F, 0x38, 0x22), RGBColor(0x7E, 0x67, 0x25)
@@ -67,6 +67,9 @@ mean["題材"] = pd.Categorical([d.loc[d["類別"] == k, "題材"].min() for k i
 mean["類別"] = pd.Categorical(mean["類別"], ["類型題材", "生活題材"])
 mean["位"] = mean["值"] + 0.7
 mean["字"] = [f"平均 {v:.0f}%" for v in mean["值"]]
+ZONE = {"類型題材": "娛樂題材", "生活題材": "生活題材"}
+d["類別"] = d["類別"].cat.rename_categories(ZONE)
+mean["類別"] = mean["類別"].cat.rename_categories(ZONE)
 save(ggplot(d, aes(y="題材"))
      + geom_vline(mean, aes(xintercept="值", color="作品"), linetype="dashed", size=0.9, alpha=0.7, show_legend=False)
      + geom_segment(aes(x="左", xend="右", yend="題材"), color=PALE, size=3.5)
