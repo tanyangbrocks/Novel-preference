@@ -2,7 +2,7 @@
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只講市場：SAM 分布圖、SOM（取 5%）分布曲線與 TAM／SAM／SOM 三格，不放成本與打平。
-輸出：簡報/三面向_v4.0.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v4.1.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v4.0.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v4.1.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x3F, 0x38, 0x22), RGBColor(0x7E, 0x67, 0x25)
@@ -63,9 +63,13 @@ d["左標"], d["右標"] = d["左"].astype(str) + "%", d["右"].astype(str) + "%
 pts = d.melt(id_vars=["類別", "題材"], value_vars=["臺灣", "非臺灣"], var_name="作品", value_name="值")
 mean = d.groupby("類別", observed=True)[["臺灣", "非臺灣"]].mean().reset_index().melt(id_vars="類別", var_name="作品", value_name="值")
 print(mean.to_string(index=False))
-mean["題材"] = pd.Categorical([d.loc[d["類別"] == k, "題材"].min() for k in mean["類別"]], d["題材"].cat.categories, ordered=True)
+# 平均文字放在既有各列的空白處（題材列, x 位置），以顏色對應虛線
+SPOT = {("類型題材", "臺灣"): ("校園青春成長", 53, "right"), ("類型題材", "非臺灣"): ("校園青春成長", 83, "left"),
+        ("生活題材", "非臺灣"): ("心靈治癒勵志", 57, "right"), ("生活題材", "臺灣"): ("心靈治癒勵志", 83, "left")}
+spot = [SPOT[(k, w)] for k, w in zip(mean["類別"], mean["作品"])]
+mean["題材"] = pd.Categorical([v[0] for v in spot], d["題材"].cat.categories, ordered=True)
 mean["類別"] = pd.Categorical(mean["類別"], ["類型題材", "生活題材"])
-mean["位"] = mean["值"] + 0.7
+mean["位"], mean["齊"] = [v[1] for v in spot], [v[2] for v in spot]
 mean["字"] = [f"平均 {v:.0f}%" for v in mean["值"]]
 ZONE = {"類型題材": "娛樂題材", "生活題材": "生活題材"}
 d["類別"] = d["類別"].cat.rename_categories(ZONE)
@@ -77,8 +81,8 @@ save(ggplot(d, aes(y="題材"))
      + geom_point(pts, aes(x="值", color="作品"), size=5.5)
      + geom_label(aes(x="左", label="左標"), nudge_x=-3.4, size=13, color=INKHEX, fill="white", label_size=0, label_padding=0.1)
      + geom_label(aes(x="右", label="右標"), nudge_x=3.4, size=13, color=INKHEX, fill="white", label_size=0, label_padding=0.1)
-     + geom_text(mean, aes(x="位", y="題材", label="字", color="作品"), nudge_y=-0.72, ha="left", size=11, family=FONT, show_legend=False)
-     + scale_y_discrete(expand=(0, 1.0, 0, 0.5))
+     + geom_text(mean[mean["齊"] == "left"], aes(x="位", y="題材", label="字", color="作品"), ha="left", size=11, family=FONT, show_legend=False)
+     + geom_text(mean[mean["齊"] == "right"], aes(x="位", y="題材", label="字", color="作品"), ha="right", size=11, family=FONT, show_legend=False)
      + facet_grid("類別 ~ .", scales="free_y", space="free_y")
      + scale_x_continuous(limits=(34, 96), breaks=[40, 50, 60, 70, 80, 90], labels=lambda v: [f"{a:.0f}%" for a in v])
      + scale_color_manual(values={"臺灣": ORANGE, "非臺灣": "#2e5c8a"}, breaks=["臺灣", "非臺灣"], labels=["讀臺灣作品", "讀非臺灣作品"])
