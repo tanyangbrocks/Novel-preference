@@ -78,7 +78,7 @@ Webnovel／起點,作品發現,題材或標籤分類,資訊不足,webnovel.com �
 Webnovel／起點,作品發現,站內搜尋,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
 Webnovel／起點,作者端,作者自行發表,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
 Webnovel／起點,作者端,作者收費設定,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
-Webnovel／起點,作者端,分潤或分成比例,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
+Webnovel／起點,作者端,分潤或分成比例,已確認提供,起點中文網（非 Webnovel）：標準分成作品的自有平台訂閱分成 50%；互動道具淨收益 50%。2020-10 起實施的作家星計划頁面，以合同為準,https://acts.qidian.com/2020/2020_09/index.html,2026-12-12,2026-12-12 重查
 Webnovel／起點,作者端,提領門檻,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
 Webnovel／起點,作者端,徵文與出版機會,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
 Webnovel／起點,作者端,改編或 IP 授權,資訊不足,webnovel.com 回 HTTP 403、qidian.com 讀到空內容，不繞過；不可解讀為未提供,https://www.webnovel.com/,2026-11-29,
@@ -95,10 +95,10 @@ Webnovel／起點,營運方式,客服管道,資訊不足,webnovel.com 回 HTTP 4
 晉江文學城,作品發現,站內搜尋,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
 晉江文學城,作者端,作者自行發表,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
 晉江文學城,作者端,作者收費設定,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
-晉江文學城,作者端,分潤或分成比例,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,作者端,分潤或分成比例,資訊不足,簽約作者福利頁未寫 VIP 訂閱分成比例（簽約年限調高分成仍在方案制定中）；有全勤獎為當月收益 7%／12%。原首頁亂碼為編碼問題,https://www.jjwxc.net/sp/welfare_system/page2.html,2026-12-12,2026-12-12 重查
 晉江文學城,作者端,提領門檻,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
 晉江文學城,作者端,徵文與出版機會,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
-晉江文學城,作者端,改編或 IP 授權,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
+晉江文學城,作者端,改編或 IP 授權,已確認提供,影視分成合約訂網站 50%，符合資格的簽約作者網站最低可讓至 20%（頁面未標日期）,https://www.jjwxc.net/sp/welfare_system/page2.html,2026-12-12,2026-12-12 重查
 晉江文學城,營運方式,內容規範與成人內容,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
 晉江文學城,營運方式,客服管道,資訊不足,首頁可連線但文字亂碼，無法可靠判讀；不可解讀為未提供,https://www.jjwxc.net/,2026-11-29,
 Tapas,基本,官網可開,已確認提供,tapas.io 首頁回傳 HTTP 200 並可讀取內容,https://tapas.io,2026-11-30,未核對（工具摘要，網頁讀取）
@@ -146,7 +146,7 @@ Inkitt,營運方式,客服管道,資訊不足,首頁與 /about 回 403，未能�
 番茄小說,作品發現,站內搜尋,資訊不足,首頁未見搜尋功能說明,https://fanqienovel.com/,2026-11-30,
 番茄小說,作者端,作者自行發表,已確認提供,首頁作家專區可建立作品；幫助中心列有創建作品主題（僅標題）,https://fanqienovel.com/writer/zone/help,2026-11-30,未核對（工具摘要，網頁讀取）
 番茄小說,作者端,作者收費設定,資訊不足,幫助中心僅列標題，未見收費設定內容；/writer 回 404,https://fanqienovel.com/writer/zone/help,2026-11-30,
-番茄小說,作者端,分潤或分成比例,資訊不足,幫助中心僅列「稿費收益說明」標題，未見分成比例內容,https://fanqienovel.com/writer/zone/help,2026-11-30,
+番茄小說,作者端,分潤或分成比例,已確認提供,僅部分項目有比例：讀者禮物收益扣除渠道費後作者得 70%；獨家分成簽約的作品收益比例依合約，未寫數字,https://fanqienovel.com/welfare,2026-12-12,2026-12-12 重查
 番茄小說,作者端,提領門檻,資訊不足,幫助中心僅列「稿費發放提現」標題，未見門檻內容,https://fanqienovel.com/writer/zone/help,2026-11-30,
 番茄小說,作者端,徵文與出版機會,已確認提供,首頁最新資訊列有徵文獲獎公示與 IP 回響計劃等活動公告,https://fanqienovel.com/,2026-11-30,未核對（工具摘要，網頁讀取）
 番茄小說,作者端,改編或 IP 授權,資訊不足,首頁宣傳版權改編，但未見對作者的授權條件說明,https://fanqienovel.com/,2026-11-30,
