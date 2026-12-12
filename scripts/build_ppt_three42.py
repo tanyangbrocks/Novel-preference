@@ -2,7 +2,7 @@
 
 四張圖都是投影用版本（字較大），報告的圖不動。每頁：標題寫結論、左邊圖、右欄寫想知道什麼／資料來源／限制與預設。
 市場頁只講市場：SAM 分布圖、SOM（取 5%）分布曲線與 TAM／SAM／SOM 三格，不放成本與打平。
-輸出：簡報/三面向_v4.1.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
+輸出：簡報/三面向_v4.2.pptx、簡報/figs/three_*.png（已存在時加 --force 覆蓋）。
 """
 import contextlib
 import importlib
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.stdout.reconfigure(encoding="utf-8")
 FIG = os.path.join(ROOT, "簡報", "figs")
-OUT = os.path.join(ROOT, "簡報", "三面向_v4.1.pptx")
+OUT = os.path.join(ROOT, "簡報", "三面向_v4.2.pptx")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, PALE, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d8cda6", "#d96c2c", "#1f1c14"
 INK, SUB, ACC = RGBColor(0x1F, 0x1C, 0x14), RGBColor(0x3F, 0x38, 0x22), RGBColor(0x7E, 0x67, 0x25)
@@ -264,5 +264,25 @@ for title, fig, question, source, limits in PAGES:
     text(s, x, 3.9, 3.2, 1.0, source, 16, SUB)
     text(s, x, 5.1, 3.2, 0.4, "限制與預設", 16, ACC, True)
     text(s, x, 5.55, 3.2, 1.7, limits, 16, SUB)
+# 第 5 頁：建議
+s = prs.slides.add_slide(prs.slide_layouts[6])
+text(s, 0.5, 0.35, 12.4, 0.8, "建議：分階段做，從小型原型開始", 30, INK, True)
+cards = [("怎麼做", ["愛情、推理、奇幻", "選一到兩類", "做 6 個月原型", "每年成本約 400 萬元"]),
+         ("靠什麼吸引人", ["作者曝光機會", "比賽獎金或保底", "分潤比照同業七成"]),
+         ("做之前要確認", ["作者願不願意換平台", "讀者願不願意付費", "問卷與訪談"])]
+for i, (head, lines) in enumerate(cards):
+    bx = 0.5 + i * 4.16
+    r = s.shapes.add_shape(1, Inches(bx), Inches(1.55), Inches(4.0), Inches(4.0))
+    r.fill.solid()
+    r.fill.fore_color.rgb = RGBColor(0xF3, 0xEE, 0xDC)
+    r.line.fill.background()
+    text(s, bx + 0.2, 1.8, 3.6, 0.6, head, 24, ACC, True, 0)
+    text(s, bx + 0.2, 2.75, 3.6, 2.6, lines, 24, INK, False, 24)
+r = s.shapes.add_shape(1, Inches(0.5), Inches(5.85), Inches(12.32), Inches(1.25))
+r.fill.solid()
+r.fill.fore_color.rgb = RGBColor(0xE6, 0xDB, 0xB4)
+r.line.fill.background()
+text(s, 0.7, 6.0, 12.0, 0.5, "打平需要拿到 4.8% 的市場，假設能拿到 5%", 24, INK, True, 0)
+text(s, 0.7, 6.55, 12.0, 0.4, "幾乎沒有餘裕，成本再高就打不平", 18, SUB, False, 0)
 prs.save(OUT)
 print("輸出", OUT)
