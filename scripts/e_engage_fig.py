@@ -66,7 +66,7 @@ base = float(overall)
 print("點數", len(m), "讀者類", n_reader, "創作者類", len(order) - n_reader)
 top = len(order) + 1
 # 要講的幾項名稱加粗，其餘淡掉（順序與座標由下而上一致）
-KEY = {name[k] for k in ("有足夠多的讀者", "收入夠作者維生", "持續改版、不擺爛", "介面好用、註冊容易、少廣告", "讀者連得上（不被封鎖）")}
+KEY = {name[k] for k in ("有足夠多的讀者", "收入夠作者維生", "持續改版、不擺爛", "介面好用、註冊容易、少廣告", "讀者連得上（不被封鎖）", "讀者回饋與互動")}
 lab = pd.DataFrame({"x": 0.25, "y": [pos[n] for n in order], "名": order, "重點": [n in KEY for n in order]})
 p4 = (ggplot(m, aes("x", "y"))
       + geom_vline(xintercept=base, linetype="dashed", color=GRAY)
