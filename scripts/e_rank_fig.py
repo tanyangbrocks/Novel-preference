@@ -8,6 +8,8 @@ import pandas as pd
 from plotnine import (aes, annotate, element_blank, element_text, geom_rect, geom_text, ggplot, labs,
                       scale_fill_manual, scale_x_continuous, scale_y_continuous, theme, theme_minimal)
 
+from e_expectations_dcard import read_all
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = "Microsoft JhengHei"
 READER = {"持續改版、不擺爛", "介面好用、註冊容易、少廣告", "作品數量多", "作品品質好", "讀者付款方便（小額支付）",
@@ -18,9 +20,9 @@ def read(name):
     return pd.read_csv(os.path.join(ROOT, "data_processed", name), encoding="utf-8-sig")
 
 
-ex = read("e_expectations_fine.csv")
+ex = read_all("e_expectations_fine.csv")
 ex = ex[ex["臺灣"] & ~ex["期待"].str.startswith("籠統")]
-m = ex.merge(read("e_engagement.csv")[["列號", "分數"]], on="列號")
+m = ex.merge(read_all("e_engagement.csv")[["列號", "分數"]], on="列號")
 cr = read("e_creator_longform.csv")
 cr = cr[cr["期待"].isin(m["期待"])]
 t = pd.DataFrame({"PTT則數": m.groupby("期待")["列號"].nunique(), "PTT分": m.groupby("期待")["分數"].sum(),
@@ -54,7 +56,7 @@ def draw(t, path, height):
                     color="#D96C2C", size=13, fontweight="bold", family=FONT)
          + scale_fill_manual(values={"PTT 討論": "#8a6d1d", "具名創作者長文": "#2e5c8a"})
          + scale_y_continuous(breaks=list(t["y"]), labels=list(t["名"]), limits=(0.4, top + 1.6))
-         + scale_x_continuous(limits=(0, 132))
+         + scale_x_continuous(limits=(0, full['總分'].max() * 1.1))
          + labs(x="總分（各區內排名，兩區不互比）", y="", fill="")
          + theme_minimal(base_family=FONT, base_size=12)
          + theme(figure_size=(9, height), legend_position="top", panel_grid_minor=element_blank(),

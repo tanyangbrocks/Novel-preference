@@ -113,3 +113,4 @@ Auto-archived from 實作進度.md by docs/archive-done.ps1.
 | HTML 專案移回原位置、改為 website | `report/_quarto.yml`（自動產生）、`report/main.qmd`（產物）、`scripts/build_single_report.py`、`scripts/render_report.ps1` | 單頁 HTML 專案回到 report/，輸出仍是 report/_output/index.html；刪除 report/single；DOCX、PDF 不再渲染；簡化與最後輸出列入待辦 |
 | 報告補齊五處 | 第 2、6、8、9、10 章、市場圖門檻線 | 期待分析方法與結果、打平門檻 3.0 億（46% 不足）寫入正文 |
 | 漫畫對照、作者補貼情境、讀者在意元素 | 啞鈴圖、`scripts/a_reader_elements.py`、第 3、7、8、9、10 章、簡報 | 文學 39／40、漫畫 22／49；補貼 120／240 萬時精簡需 6.2%／7.6%；故事吸引人 61% |
+| 移除引述字卡與假說編號；最終建議分階段子標 | 報告第 1、9 章、規則 22 | 主問題與第 9 章回答改為一般段落；假說改以內容稱呼；最終建議的三階段與不進入條件各設子標、拆成條列 |
