@@ -112,3 +112,4 @@ Auto-archived from 實作進度.md by docs/archive-done.ps1.
 | 單頁報告：左側小節展開、離線搜尋、右側目錄 | `scripts/build_single_report.py`、`report/reveal.html`、`report/custom.scss` | 左側章節可展開成 5.1、5.2 小節並隨捲動自動展開；Quarto 內建搜尋在 file:// 會跳錯誤視窗，改為離線搜尋（點結果跳轉並標示）；右側本頁目錄強制展開（原本被 Bootstrap collapse 隱藏）；側邊欄加作者 |
 | HTML 專案移回原位置、改為 website | `report/_quarto.yml`（自動產生）、`report/main.qmd`（產物）、`scripts/build_single_report.py`、`scripts/render_report.ps1` | 單頁 HTML 專案回到 report/，輸出仍是 report/_output/index.html；刪除 report/single；DOCX、PDF 不再渲染；簡化與最後輸出列入待辦 |
 | 報告補齊五處 | 第 2、6、8、9、10 章、市場圖門檻線 | 期待分析方法與結果、打平門檻 3.0 億（46% 不足）寫入正文 |
+| 漫畫對照、作者補貼情境、讀者在意元素 | 啞鈴圖、`scripts/a_reader_elements.py`、第 3、7、8、9、10 章、簡報 | 文學 39／40、漫畫 22／49；補貼 120／240 萬時精簡需 6.2%／7.6%；故事吸引人 61% |
