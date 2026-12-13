@@ -62,6 +62,8 @@
 | `scripts/d_market_estimate.py` | 市場規模推估（TAM、SAM、SOM，低中高情境與敏感度）→ `面向/D_商業環境/D_市場規模推估_20261130.csv`、`面向/D_商業環境/D_市場規模推估_20261130.md`、`report/figures/fig11_market.png` |
 | `scripts/e_platform_stance.py` | 提到平台的 105 則留言的態度歸類（AI 判讀）→ `面向/E_網路討論/E_對臺灣平台的態度_20261130.md`、`report/figures/fig12_stance.png` |
 | `scripts/a_genre_index.py` | 題材類型化程度（網路小說與文學的操作型區別）→ `面向/A_讀者偏好與消費/A_類型化指數_20261130.csv` |
+| `scripts/d_sequential_tree.py` | 多階段決策樹（五種策略、三種團隊規模、8 個情境、最大後悔值；第 9 章最終建議的依據）→ `面向/D_商業環境/D_多階段決策樹_20261213.csv`、`面向/D_商業環境/D_多階段決策樹_20261213.md`、`report/figures/pro_seqtree.png`、`簡報/figs/seqtree.png` |
+| `scripts/build_ppt_three43.py` | 三面向簡報 v4.3（沿用 v4.2 前 4 頁，加決策推導與建議兩頁）→ `簡報/三面向_v4.3.pptx` |
 | `scripts/d_decision_analysis.py` | 決策分析（損益兩平、決策樹與 EVPI、敏感度）→ `面向/D_商業環境/D_決策分析_20261130.csv`、`面向/D_商業環境/D_決策分析_20261130.md`、`report/figures/fig13_breakeven.png` |
 | `scripts/a_logit.py` | 邏輯迴歸（誰是小說平台使用者與付費者；numpy IRLS）→ `面向/A_讀者偏好與消費/A_邏輯迴歸_20261130.csv`、`面向/A_讀者偏好與消費/A_邏輯迴歸_20261130.md` |
 | `scripts/d_cost_bottom_up.py` | 固定成本由下而上推估（薪資來源 `data_raw/mol/`，本機）→ `面向/D_商業環境/D_成本由下而上_20261201.csv`、`面向/D_商業環境/D_成本由下而上_20261201.md` |

@@ -133,14 +133,18 @@ website:
             href: index.html#chA-s5
           - text: "決策分析的假設與算法"
             href: index.html#chA-s6
-          - text: "假設參數的旁證"
+          - text: "多階段決策樹"
             href: index.html#chA-s7
-          - text: "關卡門檻的倒推"
+          - text: "完全資訊的價值"
             href: index.html#chA-s8
-          - text: "參考文獻"
+          - text: "假設參數的旁證"
             href: index.html#chA-s9
-          - text: "閱讀出版作品的影響因素"
+          - text: "關卡門檻的倒推"
             href: index.html#chA-s10
+          - text: "參考文獻"
+            href: index.html#chA-s11
+          - text: "閱讀出版作品的影響因素"
+            href: index.html#chA-s12
 
 lang: zh-Hant
 language: _language-zh-Hant.yml

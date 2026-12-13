@@ -271,8 +271,8 @@ save(ggplot(ev, aes("低", "高", fill="v")) + geom_tile(color="white", size=1) 
 t = np.linspace(0, 3, 200)
 N = G.NEED["精簡"]
 curve = pd.DataFrame({"月": t * 12, "人": [G.bass(v) / G.bass(3) * N for v in t]})
-g6 = G.bass(0.5) / G.bass(3) * N
-pts = pd.DataFrame({"月": [6, 36], "人": [g6, N], "標": [f"半年門檻 {g6:,.0f} 人", f"3 年打平 {N:,.0f} 人"], "lx": [6, 34.8], "ly": [g6 + 2300, N + 600]})
+g6 = G.bass(0.25) / G.bass(3) * N
+pts = pd.DataFrame({"月": [3, 36], "人": [g6, N], "標": [f"第 3 個月門檻 {g6:,.0f} 人", f"3 年打平 {N:,.0f} 人"], "lx": [3, 34.8], "ly": [g6 + 7500, N + 600]})
 save(ggplot(curve, aes("月", "人")) + geom_line(color=BLUE, size=1.6)
      + geom_segment(pts, aes(x="月", xend="月", y=0, yend="人"), color=ACC, linetype="dashed")
      + geom_point(pts, color=ACC, size=5) + geom_text(pts.iloc[:1], aes("lx", "ly", label="標"), color=ACC, size=11.5, ha="left")
