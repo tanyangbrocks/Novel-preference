@@ -48,3 +48,18 @@ op(80.5, 3, "=")
 box(83, 3, 16, "網路小說市場", "3.1 億", ORANGE, "white", "white")
 
 p.save(os.path.join(ROOT, "簡報", "figs", "sam_formula.png"), dpi=160, verbose=False)
+
+# 窄版：放在投影片左下「推估方式」下方，3.3 × 1.62 吋，插入後不需縮放
+NAVY = "#0A3A6E"
+ROWS = [("", "15–64 歲人口", "1,594 萬人"), ("×", "用過小說平台", "7.3%"), ("×", "每人一年花費", "3,192 元"),
+        ("×", "問卷偏高折扣", "0.21"), ("×", "網路小說占比", "40%"), ("=", "網路小說市場", "3.1 億元")]
+q = ggplot(pd.DataFrame({"x": [0], "y": [0]}), aes("x", "y")) + theme_void() + theme(figure_size=(3.3, 1.62), plot_margin=0)
+q += coord_cartesian(xlim=(0, 100), ylim=(0, 60), expand=False)
+q += annotate("rect", xmin=0, xmax=100, ymin=0, ymax=10, fill="#E6DBB4", color="none")
+for i, (sign, label, value) in enumerate(ROWS):
+    y = 55 - i * 10
+    bold = "bold" if sign == "=" else "normal"
+    q += annotate("text", x=3, y=y, label=sign or " ", size=12, color=NAVY, ha="left", family=FONT, fontweight="bold")
+    q += annotate("text", x=11, y=y, label=label, size=11.5, color=INK, ha="left", family=FONT, fontweight=bold)
+    q += annotate("text", x=97, y=y, label=value, size=12, color=INK, ha="right", family=FONT, fontweight="bold")
+q.save(os.path.join(ROOT, "簡報", "figs", "sam_formula_side.png"), dpi=300, transparent=True, verbose=False)
