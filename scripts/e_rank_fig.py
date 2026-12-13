@@ -9,6 +9,7 @@ from plotnine import (aes, annotate, element_blank, element_text, geom_rect, geo
                       scale_fill_manual, scale_x_continuous, scale_y_continuous, theme, theme_minimal)
 
 from e_expectations_dcard import read_all
+from e_points import point_scores
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = "Microsoft JhengHei"
@@ -22,7 +23,7 @@ def read(name):
 
 ex = read_all("e_expectations_fine.csv")
 ex = ex[ex["臺灣"] & ~ex["期待"].str.startswith("籠統")]
-m = ex.merge(read_all("e_engagement.csv")[["列號", "分數"]], on="列號")
+m = ex.merge(point_scores(), on=["列號", "期待"])
 cr = read("e_creator_longform.csv")
 cr = cr[cr["期待"].isin(m["期待"])]
 t = pd.DataFrame({"PTT則數": m.groupby("期待")["列號"].nunique(), "PTT分": m.groupby("期待")["分數"].sum(),
@@ -43,7 +44,7 @@ def draw(t, path, height):
     top = len(t) + 2
     t["y"] = [top - r.名次 + 1 if r.區 == "創作者的期待" else n_reader - r.名次 + 1 for r in t.itertuples()]
     t["名"] = [f"{r.名次}. {k}" for k, r in zip(t.index, t.itertuples())]
-    bars = pd.concat([t.assign(來源="PTT 討論", xmin=0, xmax=t["PTT分"]),
+    bars = pd.concat([t.assign(來源="PTT 與 Dcard 討論", xmin=0, xmax=t["PTT分"]),
                       t.assign(來源="具名創作者長文", xmin=t["PTT分"], xmax=t["總分"])])
     bars["ymin"], bars["ymax"] = bars["y"] - 0.38, bars["y"] + 0.38
     t["字"] = t["總分"].round().astype(int).astype(str)
@@ -54,7 +55,7 @@ def draw(t, path, height):
          + geom_text(t, aes("tx", "y", label="字"), ha="left", size=9, family=FONT)
          + annotate("text", x=0, y=[top + 1, n_reader + 1], label=["創作者的期待", "讀者的期待"], ha="left",
                     color="#D96C2C", size=13, fontweight="bold", family=FONT)
-         + scale_fill_manual(values={"PTT 討論": "#8a6d1d", "具名創作者長文": "#2e5c8a"})
+         + scale_fill_manual(values={"PTT 與 Dcard 討論": "#8a6d1d", "具名創作者長文": "#2e5c8a"})
          + scale_y_continuous(breaks=list(t["y"]), labels=list(t["名"]), limits=(0.4, top + 1.6))
          + scale_x_continuous(limits=(0, full['總分'].max() * 1.1))
          + labs(x="總分（各區內排名，兩區不互比）", y="", fill="")

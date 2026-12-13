@@ -11,19 +11,20 @@ from plotnine import (aes, annotate, element_blank, geom_point, geom_text, geom_
                       scale_x_continuous, scale_y_continuous, theme, theme_minimal)
 
 from e_expectations_dcard import read_all
+from e_points import point_scores
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(ROOT, "簡報", "figs")
 FONT = "Microsoft JhengHei"
 GOLD, GRAY, ORANGE, INKHEX = "#7E6725", "#9a958a", "#d96c2c", "#1f1c14"
 
-# 4 期待：一點是一則留言提到的一項期待；橫軸為兩級投入分數（e_engagement.py）
+# 4 期待：一點是一則留言提到的一項期待；橫軸為那項期待的投入分數（e_points.py）
 ex = read_all("e_expectations_fine.csv")
 ex = ex[ex["臺灣"] & ~ex["期待"].str.startswith("籠統")]
 sc = read_all("e_engagement.csv")
 cr = pd.read_csv(os.path.join(ROOT, "data_processed", "e_creator_longform.csv"), encoding="utf-8-sig")
 base = float(pd.concat([sc["分數"], cr.drop_duplicates("作者")["分數"]]).mean())
-m = ex.merge(sc[["列號", "分數", "組"]], on="列號")
+m = ex.merge(point_scores(), on=["列號", "期待"])
 cnt = m.groupby("期待")["列號"].nunique().sort_values(ascending=False)
 # 重要性＝缺了會怎樣＋與研究目標的關係（AI 依使用者同意的標準給分，1 至 3，未核對）＋多少人提（10 則以上 3、5 至 9 則 2、4 則以下 1）
 IMP = {  # 期待: (缺了會怎樣, 與臺灣平台的關係)

@@ -10,6 +10,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 
 from e_expectations_dcard import read_all
+from e_points import point_scores
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, "data_processed")
@@ -17,7 +18,7 @@ read = lambda f: pd.read_csv(os.path.join(P, f), encoding="utf-8-sig")
 
 ex = read_all("e_expectations_fine.csv")
 ex = ex[ex["臺灣"] & ~ex["期待"].str.startswith("籠統")]
-m = ex.merge(read_all("e_engagement.csv")[["列號", "分數", "組"]], on="列號")
+m = ex.merge(point_scores(), on=["列號", "期待"])
 m["人"] = m["列號"].astype(str)
 cr = read("e_creator_longform.csv")
 cr = cr[cr["期待"].isin(m["期待"])].assign(組="長").rename(columns={"作者": "人"})

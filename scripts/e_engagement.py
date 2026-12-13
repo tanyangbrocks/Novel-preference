@@ -65,8 +65,10 @@ for i in ids:
 d = pd.DataFrame(rows)
 d.to_csv(os.path.join(ROOT, "data_processed", "e_engagement.csv"), index=False, encoding="utf-8-sig")
 
-m = ex.merge(d[["列號", "分數"]], on="列號")
-m = m[~m["期待"].str.startswith("籠統")]
+from e_points import point_scores
+
+m = point_scores()
+m = m[m["列號"] < 900000]  # 本表只列 PTT
 g = m.groupby("期待").agg(則=("列號", "nunique"), 平均=("分數", "mean")).sort_values("則", ascending=False)
 out = ["# E　期待留言的投入程度（2026-12-08，兩級各七項；AI 判讀部分未核對）", "", "做法見 scripts/e_engagement.py。", "",
        f"留言 {len(d)} 則：短 {int((d['組'] == '短').sum())} 則（平均 {d.loc[d['組'] == '短', '分數'].mean():.1f} 分）、"
