@@ -63,3 +63,15 @@ for i, (sign, label, value) in enumerate(ROWS):
     q += annotate("text", x=11, y=y, label=label, size=11.5, color=INK, ha="left", family=FONT, fontweight=bold)
     q += annotate("text", x=97, y=y, label=value, size=12, color=INK, ha="right", family=FONT, fontweight="bold")
 q.save(os.path.join(ROOT, "簡報", "figs", "sam_formula_side.png"), dpi=300, transparent=True, verbose=False)
+
+# 只寫公式、不放數字的窄版（3.3 × 1.62 吋）
+TERMS = [("=", "15–64 歲人口"), ("×", "用過小說平台的比例"), ("×", "每人一年花費"), ("×", "校正係數（問卷金額偏高）"), ("×", "網路小說占比")]
+f = ggplot(pd.DataFrame({"x": [0], "y": [0]}), aes("x", "y")) + theme_void() + theme(figure_size=(3.3, 1.62), plot_margin=0)
+f += coord_cartesian(xlim=(0, 100), ylim=(0, 60), expand=False)
+f += annotate("rect", xmin=0, xmax=100, ymin=50, ymax=60, fill="#E6DBB4", color="none")
+f += annotate("text", x=3, y=55, label="網路小說市場（SAM）", size=12, color=INK, ha="left", family=FONT, fontweight="bold")
+for i, (sign, label) in enumerate(TERMS):
+    y = 45 - i * 10
+    f += annotate("text", x=3, y=y, label=sign, size=12, color=NAVY, ha="left", family=FONT, fontweight="bold")
+    f += annotate("text", x=11, y=y, label=label, size=11.5, color=INK, ha="left", family=FONT)
+f.save(os.path.join(ROOT, "簡報", "figs", "sam_formula_text.png"), dpi=300, transparent=True, verbose=False)
